@@ -16,11 +16,14 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-6 text-balance font-display text-5xl font-black leading-[1.05] tracking-tight text-white animate-fade-up sm:text-7xl">
-            {site.gameName.split(" ").map((w, i) => (
-              <span key={i} className={i === 1 ? "text-gradient" : ""}>
-                {w}{" "}
-              </span>
-            ))}
+            {site.gameName.includes(":") ? (
+              <>
+                {site.gameName.split(":")[0]}
+                <span className="text-gradient">:{site.gameName.split(":")[1]}</span>
+              </>
+            ) : (
+              site.gameName
+            )}
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-balance text-base text-white/60 animate-fade-up sm:text-lg">

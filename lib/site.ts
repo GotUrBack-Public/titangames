@@ -1,6 +1,6 @@
 export const site = {
   studioName: process.env.NEXT_PUBLIC_STUDIO_NAME ?? "Titan Games",
-  gameName: process.env.NEXT_PUBLIC_GAME_NAME ?? "Project Titan",
+  gameName: process.env.NEXT_PUBLIC_GAME_NAME ?? "Outbreak:Zero",
   domain: "titangames.store",
   released: (process.env.NEXT_PUBLIC_GAME_RELEASED ?? "false") === "true",
   price: process.env.NEXT_PUBLIC_GAME_PRICE ?? "19.99",

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchPreregCount, preregisterEmail } from "@/lib/preregister";
 import { isFirebaseConfigured } from "@/lib/firebase";
+import { site } from "@/lib/site";
 
 type Status = "idle" | "loading" | "success" | "duplicate" | "error";
 
@@ -82,9 +83,8 @@ export default function PreRegister() {
               Sichere dir deinen Beta-Platz
             </h2>
             <p className="mt-2 max-w-md text-sm text-white/60">
-              Trage dich ein und teste {""}
-              <span className="text-white/80">bald</span> vor allen anderen. Kostenlos,
-              unverbindlich, jederzeit kündbar.
+              Trage dich ein und teste <span className="text-white/80">{site.gameName}</span>{" "}
+              vor allen anderen. Kostenlos, unverbindlich, jederzeit kündbar.
             </p>
           </div>
 
