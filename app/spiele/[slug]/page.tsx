@@ -9,6 +9,7 @@ import {
   isDownloadable,
 } from "@/content/games";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 import { GameHero } from "@/components/GameHero";
 import { PreregisterForm } from "@/components/PreregisterForm";
 import { Trailer } from "@/components/Trailer";
@@ -122,7 +123,7 @@ export default async function GamePage({ params }: Params) {
               {game.media.map((m, i) => (
                 <li key={m.src} className={i === 0 ? "sm:col-span-2" : ""}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.src} alt={m.alt} loading="lazy" className="w-full border border-g-line" />
+                  <img src={asset(m.src)} alt={m.alt} loading="lazy" className="w-full border border-g-line" />
                 </li>
               ))}
             </ul>

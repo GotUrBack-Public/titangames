@@ -4,17 +4,17 @@
  */
 export const site = {
   name: "Titan Games",
-  domain: "titangames.store",
-  url: "https://titangames.store",
+  domain: "titan-games.de",
+  url: "https://titan-games.de",
   description:
     "Titan Games ist ein unabhängiges Spielestudio. Hier findest du unsere Spiele, kannst dich für kommende Titel vorregistrieren und veröffentlichte Spiele direkt herunterladen.",
   locale: "de_DE",
 
   /** Öffentliche Kontaktadressen */
   contact: {
-    general: "hallo@titangames.store",
-    support: "support@titangames.store",
-    press: "presse@titangames.store",
+    general: "hallo@titan-games.de",
+    support: "support@titan-games.de",
+    press: "presse@titan-games.de",
   },
 
   /** Social-Links: leere Einträge werden nicht angezeigt. */
@@ -36,7 +36,7 @@ export const site = {
     street: "",
     city: "", // z. B. "12345 Musterstadt"
     country: "Deutschland",
-    email: "hallo@titangames.store",
+    email: "hallo@titan-games.de",
     phone: "",
     register: "", // z. B. "Amtsgericht Musterstadt, HRB 12345" – leer lassen, falls nicht vorhanden
     vatId: "", // USt-IdNr. – leer lassen, falls nicht vorhanden

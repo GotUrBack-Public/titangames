@@ -24,7 +24,7 @@ export type GameTheme = {
 };
 
 export type GameDownload = {
-  /** Direkter Link zur Datei, z. B. in Cloudflare R2: https://downloads.titangames.store/outbreak-zero/1.0.0/Setup.exe */
+  /** Direkter Link zur Datei, z. B. in Cloudflare R2: https://downloads.titan-games.de/outbreak-zero/1.0.0/Setup.exe */
   url: string;
   fileName: string;
   sizeBytes: number;

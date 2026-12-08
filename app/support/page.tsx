@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "Ich habe keine Bestätigungs-Mail bekommen.",
-    a: "Schau im Spam- oder Werbung-Ordner nach. Die Mail kommt von einer Adresse mit @titangames.store. Ist sie nach 15 Minuten nicht da, registriere dich einfach noch einmal oder schreib uns.",
+    a: "Schau im Spam- oder Werbung-Ordner nach. Die Mail kommt von einer Adresse mit @titan-games.de. Ist sie nach 15 Minuten nicht da, registriere dich einfach noch einmal oder schreib uns.",
   },
   {
     q: "Wie melde ich mich von den E-Mails ab?",
@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: "Windows warnt beim Start des Installers.",
-    a: "Lade Spiele nur von titangames.store herunter. Erscheint die Meldung trotzdem, kannst du unter „Weitere Informationen“ prüfen, dass Titan Games als Herausgeber angegeben ist.",
+    a: "Lade Spiele nur von titan-games.de herunter. Erscheint die Meldung trotzdem, kannst du unter „Weitere Informationen“ prüfen, dass Titan Games als Herausgeber angegeben ist.",
   },
   {
     q: "Wie bekomme ich Updates?",
