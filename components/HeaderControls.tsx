@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { langs, switchLangPath, ui, type Lang } from "@/lib/i18n";
+import { useEffect, useState } from "react";
+import { langs, paths, switchLangPath, ui, type Lang } from "@/lib/i18n";
+import { hasStoredSession } from "@/lib/supabase";
 import { useTheme } from "@/lib/theme";
 
 /** Sprachwahl DE | EN – springt auf dieselbe Seite in der anderen Sprache. */
@@ -73,5 +75,51 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
         />
       </svg>
     </button>
+  );
+}
+
+/** Konto-Symbol: „Anmelden“ bzw. „Konto“ mit Punkt, wenn im Browser eine Anmeldung gespeichert ist. */
+export function AccountButton({ lang, className = "" }: { lang: Lang; className?: string }) {
+  const t = ui[lang].account;
+  const pathname = usePathname();
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const check = () => setSignedIn(hasStoredSession());
+    check();
+    window.addEventListener("storage", check);
+    window.addEventListener("tg-auth", check);
+    return () => {
+      window.removeEventListener("storage", check);
+      window.removeEventListener("tg-auth", check);
+    };
+  }, [pathname]);
+
+  const label = signedIn ? t.headerAccount : t.headerLogin;
+  return (
+    <Link
+      href={paths.account[lang]}
+      aria-label={label}
+      title={label}
+      className={`relative h-9 w-9 place-items-center border border-graphite/20 text-graphite transition-colors hover:bg-graphite/[0.06] sm:h-10 sm:w-10 ${className}`}
+    >
+      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" aria-hidden="true">
+        <circle cx="10" cy="6.5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3 18c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+      {signedIn && <span className="absolute right-1 top-1 h-2 w-2 bg-heat" aria-hidden="true" />}
+    </Link>
+  );
+}
+
+/** „Konto erstellen“ bzw. „Mein Konto“ – je nachdem, ob im Browser eine Anmeldung liegt. */
+export function AccountCta({ lang, className = "btn-ink" }: { lang: Lang; className?: string }) {
+  const t = ui[lang].store;
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => setSignedIn(hasStoredSession()), []);
+  return (
+    <Link href={paths.account[lang]} className={className}>
+      {signedIn ? t.accountCtaIn : t.accountCta}
+    </Link>
   );
 }

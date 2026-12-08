@@ -37,6 +37,8 @@ export const site = {
    * Die Umgebungsvariable NEXT_PUBLIC_PREREG_ENDPOINT hat Vorrang, z. B. für Tests.
    */
   preregEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/preregister",
+  /** Öffentliche Zugangsdaten für die Konto-Anmeldung (Code in supabase/functions/public-config/) */
+  publicConfigEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/public-config",
   /** Feedback-Formular (Code in supabase/functions/feedback/) */
   feedbackEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/feedback",
   /**

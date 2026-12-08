@@ -136,6 +136,38 @@ Feedback kannst du mit einem Datum in `handled_at` markieren. Code: `supabase/fu
 **Geheime Schlüssel** stehen nur in Supabase unter Edge Functions → Secrets
 (`RESEND_API_KEY`), nie im Code.
 
+## Store und Benutzerkonten
+
+**Store** (`/store/`, `/en/store/`): zeigt alle Spiele aus `content/games.ts` mit Status, Version,
+Plattform, Größe, Release und Preis. Felder dafür in `content/games.ts`:
+
+| Feld                      | Wirkung                                                              |
+| ------------------------- | -------------------------------------------------------------------- |
+| `price`                   | `{ eur: 19.99 }` oder `"free"`; ohne Feld steht „Preis folgt“        |
+| `checkoutUrl`             | Link zur Bezahlseite (z. B. Paddle, Lemon Squeezy, Stripe Payment Link). Ohne Link steht „Kauf bald möglich“ (inaktiv) |
+| `versionLabel`            | Text für „Version“, solange es noch keinen Download gibt             |
+| `downloadRequiresAccount` | Download-Button führt erst zur Anmeldung                             |
+
+**Konten** (`/konto/`, `/en/account/`) laufen über **Supabase Auth**: Registrieren mit
+Bestätigungs-Mail, Anmelden, Passwort vergessen (`/konto/passwort/`), Bibliothek, Vorregistrierung
+mit einem Klick, Anzeigename, Passwort ändern, Konto löschen.
+
+| Datei                                           | Inhalt                                                     |
+| ----------------------------------------------- | ---------------------------------------------------------- |
+| `supabase/migrations/20261208160000_accounts.sql` | Tabellen `profiles`, `entitlements` (Bibliothek), Funktionen fürs Konto, tägliches Aufräumen |
+| `supabase/functions/public-config/`             | gibt der Website Projekt-URL und Publishable Key           |
+| `supabase/templates/`                           | E-Mail-Vorlagen (Deutsch/Englisch) zum Einfügen im Dashboard |
+| `lib/supabase.ts`, `components/AccountApp.tsx`  | Konto-Seiten im Browser                                    |
+
+**Spiel in die Bibliothek eines Kontos legen** (z. B. Tester-Zugang oder Geschenk):
+Supabase → Table Editor → `entitlements` → Insert row: `user_id` (aus Authentication → Users),
+`game` (Slug, z. B. `outbreak-zero`), `kind` (`tester`, `gift`, `purchase` oder `free`).
+
+**Aufräumen:** Jede Nacht löscht die Datenbank Anmelde-Protokolle älter als 30 Tage und Konten,
+die nach 7 Tagen noch nicht bestätigt sind (Job `titan-cleanup-accounts`, siehe Integrations → Cron).
+
+Einmalige Einstellungen im Supabase-Dashboard: siehe [docs/LIVEGANG.md](docs/LIVEGANG.md#7-benutzerkonten-einschalten).
+
 ## Design
 
 - **Studio-Ebene:** gebürstetes Titan (hell), Graphit als Schriftfarbe. Die Signatur sind

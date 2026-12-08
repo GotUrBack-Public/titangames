@@ -52,6 +52,16 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   {f.allGames}
                 </Link>
               </li>
+              <li>
+                <Link href={paths.store[lang]} className={link}>
+                  {ui[lang].nav.store}
+                </Link>
+              </li>
+              <li>
+                <Link href={paths.account[lang]} className={link}>
+                  {ui[lang].account.title}
+                </Link>
+              </li>
             </ul>
           </nav>
 

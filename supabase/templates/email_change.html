@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  Supabase-E-Mail-Vorlage „Change email address“ für titan-games.de (Deutsch und Englisch).
+  Einfügen im Supabase-Dashboard: Authentication → Emails → Change email address → „Source“.
+  Die Sprache kommt aus dem Konto (Feld „lang“ der Nutzerdaten, beim Registrieren gesetzt).
+-->
+<html lang="{{ if eq .Data.lang "en" }}en{{ else }}de{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Titan Games</title>
+</head>
+<body style="margin:0;padding:0;background:#F1F3F4;font-family:Arial,Helvetica,sans-serif;">
+{{ if eq .Data.lang "en" }}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Confirm the new address for your account.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F1F3F4;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#FFFFFF;border:1px solid #D5D9DC;border-radius:8px;">
+      <tr><td style="padding:28px 32px 8px;">
+        <p style="margin:0;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#59626A;">Titan Games</p>
+      </td></tr>
+      <tr><td style="padding:8px 32px 16px;">
+        <h1 style="margin:0 0 20px;font-size:24px;line-height:1.3;color:#1A1E22;">Confirm your new email address</h1>
+        <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#1A1E22;">Please confirm that <strong>{{ .NewEmail }}</strong> should be the email address of your Titan Games account from now on.</p>
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:8px 0 24px;">
+          <tr><td style="border-radius:6px;background:#1A1E22;">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:6px;">Confirm address</a>
+          </td></tr>
+        </table>
+        <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#59626A;">Didn't request this? Ignore this email and drop us a line at support@titan-games.de.</p>
+      </td></tr>
+      <tr><td style="padding:16px 32px 28px;border-top:1px solid #E6E9EB;">
+        <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#59626A;">Titan Games · Independent game studio from Germany · <a href="https://titan-games.de/en/" style="color:#59626A;">titan-games.de</a> · Questions? <a href="mailto:support@titan-games.de" style="color:#59626A;">support@titan-games.de</a></p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+{{ else }}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Bestätige die neue Adresse für dein Konto.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#F1F3F4;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background:#FFFFFF;border:1px solid #D5D9DC;border-radius:8px;">
+      <tr><td style="padding:28px 32px 8px;">
+        <p style="margin:0;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#59626A;">Titan Games</p>
+      </td></tr>
+      <tr><td style="padding:8px 32px 16px;">
+        <h1 style="margin:0 0 20px;font-size:24px;line-height:1.3;color:#1A1E22;">Neue E-Mail-Adresse bestätigen</h1>
+        <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#1A1E22;">Bitte bestätige, dass <strong>{{ .NewEmail }}</strong> ab jetzt die E-Mail-Adresse deines Kontos bei Titan Games sein soll.</p>
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:8px 0 24px;">
+          <tr><td style="border-radius:6px;background:#1A1E22;">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:6px;">Adresse bestätigen</a>
+          </td></tr>
+        </table>
+        <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#59626A;">Du hast das nicht veranlasst? Dann ignoriere diese Mail und schreib uns kurz an support@titan-games.de.</p>
+      </td></tr>
+      <tr><td style="padding:16px 32px 28px;border-top:1px solid #E6E9EB;">
+        <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:#59626A;">Titan Games · Unabhängiges Spielestudio aus Deutschland · <a href="https://titan-games.de" style="color:#59626A;">titan-games.de</a> · Fragen? <a href="mailto:support@titan-games.de" style="color:#59626A;">support@titan-games.de</a></p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+{{ end }}
+</body>
+</html>

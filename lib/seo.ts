@@ -192,6 +192,19 @@ export function ldVideoGame(game: Game, lang: Lang, path: string) {
           fileSize: `${Math.round(download.sizeBytes / 1024 / 1024)} MB`,
         }
       : {}),
+    ...(game.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: game.price === "free" ? "0" : game.price.eur.toFixed(2),
+            priceCurrency: "EUR",
+            availability:
+              game.status === "released" ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+            url: abs(path),
+            seller: { "@id": ORG_ID },
+          },
+        }
+      : {}),
   };
 }
 
