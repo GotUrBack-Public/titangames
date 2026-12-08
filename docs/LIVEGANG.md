@@ -33,6 +33,9 @@ Im Repository **GotUrBack-Public/titangames**:
 2. Bei **Source** die Option **GitHub Actions** wählen.
 3. Bei **Custom domain** `titangames.store` eintragen und **Save** klicken.
 4. Sobald der DNS-Check grün ist (nach Schritt 4), den Haken bei **Enforce HTTPS** setzen.
+5. **Seite einmal neu bauen:** **Actions → Website veröffentlichen → Run workflow**. Ohne
+   eigene Domain liegt die Seite unter `goturback-public.github.io/titangames/`. Erst der neue
+   Lauf baut sie für das Hauptverzeichnis von `titangames.store`.
 
 Empfohlen gegen Domain-Übernahme: Unter **Organisation → Settings → Pages → Verified
 domains** die Domain verifizieren. GitHub zeigt dir dafür einen TXT-Eintrag, den du wie in
@@ -61,7 +64,8 @@ Optional für IPv6 kommen vier **AAAA**-Einträge mit Host `@` dazu:
 `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
 
 Die Umstellung dauert meist nur Minuten, im Extremfall bis zu 24 Stunden. Danach in
-GitHub **Enforce HTTPS** aktivieren (Schritt 3.4). Fertig.
+GitHub **Enforce HTTPS** aktivieren (Schritt 3.4) und die Seite einmal neu bauen
+(Schritt 3.5). Fertig.
 
 ## 5. E-Mail-Adressen einrichten
 

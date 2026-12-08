@@ -37,8 +37,16 @@ jobs:
       - name: Inhalte prüfen (Impressum usw.)
         run: npm run check
 
+      # Fragt GitHub Pages, unter welcher Adresse die Seite liegt:
+      # mit eigener Domain → Hauptverzeichnis, sonst github.io/titangames
+      - name: Pages-Adresse ermitteln
+        id: pages
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        uses: actions/configure-pages@v5
+
       - name: Statische Seite bauen
         env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Später: Backend-Adresse für die Vorregistrierung als Repository-Variable setzen
           NEXT_PUBLIC_PREREG_ENDPOINT: ${{ vars.NEXT_PUBLIC_PREREG_ENDPOINT }}
         run: npm run build

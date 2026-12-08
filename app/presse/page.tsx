@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/StudioBlocks";
 import { Mark } from "@/components/Wordmark";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 import { games } from "@/content/games";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function PressPage() {
             <p className="mt-4 text-titan-700">
               Das Logo als SVG – bitte nicht verzerren, umfärben oder mit Effekten versehen.
             </p>
-            <a href="/icon.svg" download="titan-games-logo.svg" className="btn-line mt-6">
+            <a href={asset("/icon.svg")} download="titan-games-logo.svg" className="btn-line mt-6">
               Logo herunterladen (SVG)
             </a>
           </div>
