@@ -13,6 +13,7 @@ function V({ value, label }: { value: string; label: string }) {
 
 const l = site.legal;
 const cityLine = [l.postalCode, l.city].filter(Boolean).join(" ");
+const addressLine = (de: boolean) => [l.region, de ? l.country : "Germany"].join(", ");
 
 /* ===================================================================== */
 /* Impressum / Legal notice                                              */
@@ -46,9 +47,9 @@ export function ImprintView({ lang }: { lang: Lang }) {
             <p>
               <V value={l.owner} label={(de ? "Name / Firma" : "Name / company") + missing} />
               <br />
-              {l.representative && (
+              {l.managingDirector && (
                 <>
-                  {l.representative}
+                  {de ? "Geschäftsführer" : "Managing director"}: {l.managingDirector}
                   <br />
                 </>
               )}
@@ -56,7 +57,7 @@ export function ImprintView({ lang }: { lang: Lang }) {
               <br />
               <V value={cityLine} label={(de ? "PLZ und Ort" : "Postcode and city") + missing} />
               <br />
-              {de ? l.country : "Germany"}
+              {addressLine(de)}
             </p>
 
             <h2>{de ? "Kontakt" : "Contact"}</h2>
@@ -97,7 +98,13 @@ export function ImprintView({ lang }: { lang: Lang }) {
                 : "Responsible for content pursuant to § 18 (2) MStV"}
             </h2>
             <p>
-              <V value={l.responsibleForContent} label={(de ? "Name und Anschrift" : "Name and address") + missing} />
+              <V value={l.responsibleForContent} label={(de ? "Name" : "Name") + missing} />
+              {l.responsibleForContent && (
+                <>
+                  <br />
+                  {de ? "Anschrift wie oben" : "Address as above"}
+                </>
+              )}
             </p>
 
             <h2>{de ? "Verbraucherstreitbeilegung" : "Consumer dispute resolution"}</h2>
@@ -160,10 +167,16 @@ export function PrivacyView({ lang }: { lang: Lang }) {
   const controller = (
     <p>
       {l.owner || (de ? "[Name / Firma – siehe Impressum]" : "[Name / company – see legal notice]")}
+      {l.managingDirector && (
+        <>
+          <br />
+          {de ? "Geschäftsführer" : "Managing director"}: {l.managingDirector}
+        </>
+      )}
       <br />
       {l.street || (de ? "[Straße]" : "[Street]")}, {cityLine || (de ? "[PLZ Ort]" : "[Postcode city]")}
       <br />
-      {de ? l.country : "Germany"}
+      {addressLine(de)}
       <br />
       {de ? "E-Mail" : "Email"}: <a href={`mailto:${l.email}`}>{l.email}</a>
     </p>

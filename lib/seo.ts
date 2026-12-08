@@ -92,11 +92,13 @@ export function ldOrganization(lang: Lang) {
     address: {
       "@type": "PostalAddress",
       addressCountry: l.countryCode,
+      addressRegion: l.regionCode,
       ...(l.street ? { streetAddress: l.street } : {}),
       ...(l.postalCode ? { postalCode: l.postalCode } : {}),
       ...(l.city ? { addressLocality: l.city } : {}),
     },
     areaServed: "Worldwide",
+    ...(l.managingDirector ? { founder: { "@type": "Person", name: l.managingDirector, jobTitle: "Managing Director" } } : {}),
     ...(l.vatId ? { vatID: l.vatId } : {}),
     contactPoint: [
       {
