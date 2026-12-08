@@ -22,12 +22,27 @@ export const site = {
   donateUrl: "https://buymeacoffee.com/titangames",
   donateService: "Buy Me a Coffee",
 
+  /**
+   * Community-Box oben auf der Startseite (Instagram + Discord).
+   * Follower und Mitglieder zählt die Edge Function "social" automatisch (supabase/functions/social/).
+   */
+  community: {
+    /** Instagram-Name ohne @ – die Follower-Zahl braucht einmalig einen Schlüssel (docs/LIVEGANG.md, Abschnitt 8) */
+    instagram: "titan_games.de",
+    /**
+     * Einladungscode des Discord-Servers, z. B. "AbCd1234" aus https://discord.gg/AbCd1234.
+     * Leer = Platzhalter „Startet bald“. Denselben Code auch in supabase/functions/social/handler.ts
+     * (DISCORD_INVITE) eintragen, dann zählt die Box die Mitglieder automatisch.
+     */
+    discordInvite: "",
+  },
+
   /** Social-Links: leere Einträge werden nicht angezeigt. */
   social: [
     { label: "Discord", url: "" },
     { label: "YouTube", url: "" },
     { label: "X", url: "" },
-    { label: "Instagram", url: "" },
+    { label: "Instagram", url: "https://www.instagram.com/titan_games.de/" },
     { label: "TikTok", url: "" },
   ],
 
@@ -48,6 +63,8 @@ export const site = {
   publicConfigEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/public-config",
   /** Feedback-Formular (Code in supabase/functions/feedback/) */
   feedbackEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/feedback",
+  /** Follower-/Mitgliederzahlen für die Community-Box (Code in supabase/functions/social/) */
+  socialEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/social",
   /**
    * Zähler „X Vorregistrierte“ erst ab dieser Zahl anzeigen (darunter: „Sei unter den Ersten“).
    * 0 = immer anzeigen. Gezählt werden nur bestätigte Anmeldungen.

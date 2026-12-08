@@ -180,6 +180,20 @@ Nach einer Änderung zeigt WhatsApp/Discord manchmal noch das alte Bild (Zwische
 Apps). Neu laden lässt es sich z. B. mit dem Facebook Sharing Debugger
 (developers.facebook.com/tools/debug → „Scrape Again“), der auch WhatsApp betrifft.
 
+## Community-Box (Instagram und Discord)
+
+Oben auf der Startseite, im ersten Bild: Instagram @titan_games.de mit Profilbild, Followern und
+Beiträgen, darunter Discord mit Server-Bild, Mitgliedern und „online“ (bis der Server steht: Platzhalter
+„Startet bald“). Die Zahlen holt die Edge Function `social` (`supabase/functions/social/`) und speichert
+sie zwischen (Instagram 30 Minuten, Discord 10 Minuten). Besucher verbinden sich dabei nie selbst mit
+Instagram oder Discord.
+
+- **Instagram:** einmalig einen Schlüssel als Secret `INSTAGRAM_ACCESS_TOKEN` eintragen – Anleitung in
+  [docs/LIVEGANG.md](docs/LIVEGANG.md#8-instagram-follower-in-der-community-box-zählen). Ohne Schlüssel zeigt
+  die Box Link und Bild, aber keine Zahlen. Der Schlüssel wird automatisch verlängert.
+- **Discord:** Einladungscode in `lib/site.ts` (`community.discordInvite`) und in
+  `supabase/functions/social/handler.ts` (`DISCORD_INVITE`) eintragen.
+
 ## Design
 
 - **Studio-Ebene:** gebürstetes Titan (hell), Graphit als Schriftfarbe. Die Signatur sind

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CommunityBox } from "@/components/CommunityBox";
 import { DonateBanner } from "@/components/Donate";
 import { games, acceptsPreregistration, isDownloadable, themeStyle } from "@/content/games";
 import { news } from "@/content/news";
@@ -95,7 +96,9 @@ export function HomeView({ lang }: { lang: Lang }) {
         {site.name} – {t.studioTagline}
       </h1>
 
-      {featured && <GameHero game={featured} lang={lang} context="home" />}
+      {featured && (
+        <GameHero game={featured} lang={lang} context="home" aside={<CommunityBox lang={lang} />} />
+      )}
 
       <TrustBar lang={lang} />
 

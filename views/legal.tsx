@@ -328,6 +328,16 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 Datenschutzbestimmungen.
               </p>
 
+              <h2>Instagram und Discord (Community-Box)</h2>
+              <p>
+                Die Community-Box auf der Startseite zeigt, wie viele Follower unser Instagram-Konto und wie viele
+                Mitglieder unser Discord-Server haben. Diese Zahlen und unsere Profilbilder holt unser Server bei
+                Supabase direkt bei Instagram (Meta Platforms Ireland Ltd.) und Discord (Discord Inc., USA) ab und
+                speichert sie kurz zwischen. Dein Browser lädt sie nur von unserem Server – beim Besuch der Website
+                werden also keine Daten über dich an Instagram oder Discord übertragen. Erst wenn du auf „Folgen“
+                oder „Beitreten“ klickst, öffnet sich deren Seite, und es gelten deren Datenschutzbestimmungen.
+              </p>
+
               <h2>Unterstützen über Buy Me a Coffee</h2>
               <p>
                 Die Buttons „Unterstützen“ und „Kaffee spendieren“ sind einfache Links auf unsere Seite bei Buy Me a
@@ -484,6 +494,16 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 The “already pre-registered” counter is loaded from our server at Supabase when the page loads and only
                 contains the total number – no data about you. The share buttons are plain links: only when you click a
                 service such as WhatsApp or X is its page opened, and its privacy policy applies.
+              </p>
+
+              <h2>Instagram and Discord (community box)</h2>
+              <p>
+                The community box on the home page shows how many followers our Instagram account and how many members
+                our Discord server have. Our server at Supabase fetches these numbers and our profile pictures directly
+                from Instagram (Meta Platforms Ireland Ltd.) and Discord (Discord Inc., USA) and caches them briefly.
+                Your browser only loads them from our server – so visiting the website does not send any data about you
+                to Instagram or Discord. Only when you click “Follow” or “Join” is their page opened, and their privacy
+                policy applies.
               </p>
 
               <h2>Support via Buy Me a Coffee</h2>

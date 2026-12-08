@@ -161,9 +161,61 @@ den kompletten Inhalt der Datei aus `supabase/templates/` einfügen. Pflicht sin
 - **Confirm email:** eingeschaltet lassen
 - **Minimum password length:** `8`
 
+**e) Bot-Schutz (CAPTCHA) ausgeschaltet lassen** – *Authentication → Attack Protection*
+
+- **Enable Captcha protection:** aus. Die Website zeigt kein CAPTCHA an. Ist es eingeschaltet,
+  scheitern Anmelden, Registrieren und „Passwort vergessen“ (Fehler `captcha_failed`).
+
 **Testen:** `https://titan-games.de/konto/` → *Registrieren* mit deiner eigenen Adresse → Mail kommt
 von support@titan-games.de → Link anklicken → du bist angemeldet. Danach *Passwort vergessen* einmal
 ausprobieren.
+
+---
+
+## 8. Instagram-Follower in der Community-Box zählen
+
+Die Community-Box oben auf der Startseite zeigt @titan_games.de schon jetzt mit Bild und
+„Folgen“-Button. Damit sie Follower und Beiträge **automatisch zählt**, braucht der Server einmalig
+einen Zugangsschlüssel von Instagram. Kostenlos, Dauer etwa 15 Minuten.
+
+**a) Instagram-Konto auf „professionell“ umstellen** – in der Instagram-App: Profil → Menü (☰) →
+*Kontotyp und Tools* → *Zu professionellem Konto wechseln* → *Creator* oder *Unternehmen*.
+Für deine Follower ändert sich nichts.
+
+**b) App bei Meta anlegen** – https://developers.facebook.com/apps (mit Facebook anmelden, beim ersten
+Mal als Entwickler registrieren) → *App erstellen*
+
+- **App-Name:** `Titan Games Website`
+- **Anwendungsfall:** *Nachrichten und Inhalte auf Instagram verwalten* (Instagram API)
+- Unternehmensportfolio: überspringen
+
+**c) Schlüssel erzeugen** – in der App: *Anwendungsfälle* → Instagram → *Anpassen* →
+*API-Einrichtung mit Instagram-Login* → bei *Zugriffsschlüssel generieren* auf *Konto hinzufügen*,
+mit @titan_games.de anmelden und erlauben → beim Konto auf *Token generieren* → Schlüssel kopieren.
+
+Meldet Meta, dass das Konto keine Rolle in der App hat: *App-Rollen → Rollen → Instagram-Tester
+hinzufügen* → `titan_games.de`. Dann in Instagram unter *Einstellungen → Apps und Websites →
+Tester-Einladungen* annehmen und c) wiederholen.
+
+**d) Schlüssel in Supabase eintragen** – *Edge Functions → Secrets*
+(https://supabase.com/dashboard/project/itpeyslgalhmwfqdpxex/functions/secrets) → *Add new secret*
+
+| Name                     | Wert                   |
+| ------------------------ | ---------------------- |
+| `INSTAGRAM_ACCESS_TOKEN` | der Schlüssel aus c)   |
+
+Den Schlüssel **nur dort** eintragen – nicht in den Code und nicht in einen Chat.
+
+Fertig: Spätestens nach 30 Minuten stehen die Zahlen in der Box. Instagram-Schlüssel laufen nach
+60 Tagen ab – die Website verlängert ihn automatisch, du musst nichts mehr tun. Die App darf im
+Entwicklungsmodus bleiben; eine Prüfung durch Meta ist nicht nötig, weil nur dein eigenes Konto
+gelesen wird.
+
+**Discord:** Sobald der Server steht, einen Einladungslink erstellen (*Leute einladen* →
+*Einladungslink bearbeiten* → *Läuft ab: Nie*) und den Code (z. B. `AbCd1234` aus
+`discord.gg/AbCd1234`) in `lib/site.ts` (`community.discordInvite`) **und**
+`supabase/functions/social/handler.ts` (`DISCORD_INVITE`) eintragen. Mitglieder und „online“ zählt
+die Box dann ohne Schlüssel.
 
 ---
 
