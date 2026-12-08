@@ -11,7 +11,13 @@ import { JsonLd } from "./shell";
 
 export function storeMetadata(lang: Lang) {
   const t = ui[lang].store;
-  return pageMetadata({ lang, path: paths.store, title: t.metaTitle, description: t.description });
+  return pageMetadata({
+    lang,
+    path: paths.store,
+    title: t.metaTitle,
+    description: t.description,
+    card: { eyebrow: t.title, title: ui[lang].og.storeTitle, cta: ui[lang].og.store },
+  });
 }
 
 export function formatPrice(game: Game, lang: Lang): string {

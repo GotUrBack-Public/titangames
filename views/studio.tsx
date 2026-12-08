@@ -68,7 +68,7 @@ const copy = {
 
 export function studioMetadata(lang: Lang) {
   const c = copy[lang];
-  return pageMetadata({ lang, path: paths.studio, title: c.metaTitle, description: c.description });
+  return pageMetadata({ lang, path: paths.studio, title: c.metaTitle, description: c.description, card: { eyebrow: ui[lang].nav.studio, cta: ui[lang].og.studio } });
 }
 
 export function StudioView({ lang }: { lang: Lang }) {

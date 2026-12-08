@@ -37,7 +37,13 @@ const listCopy = {
 
 export function gamesMetadata(lang: Lang) {
   const c = listCopy[lang];
-  return pageMetadata({ lang, path: paths.games, title: c.title, description: c.description });
+  return pageMetadata({
+    lang,
+    path: paths.games,
+    title: c.title,
+    description: c.description,
+    card: { eyebrow: ui[lang].nav.games, cta: ui[lang].og.games },
+  });
 }
 
 export function GamesView({ lang }: { lang: Lang }) {
@@ -85,6 +91,24 @@ export function gameMetadata(lang: Lang, slug: string) {
     title: lang === "de" ? `${game.title} – ${game.genre.de} für PC` : `${game.title} – ${game.genre.en} for PC`,
     description: `${game.tagline[lang]} ${game.summary[lang]}`,
     keywords: game.keywords?.[lang],
+    card: {
+      kind: "game",
+      cta: isDownloadable(game) ? ui[lang].og.download : acceptsPreregistration(game) ? ui[lang].og.prereg : ui[lang].og.more,
+      game: {
+        title: game.title,
+        tagline: game.tagline[lang],
+        chips: [ui[lang].status[game.status], game.genre[lang], ...game.platforms[lang]],
+        theme: {
+          bg: game.theme.bg,
+          surface: game.theme.surface,
+          line: game.theme.line,
+          fg: game.theme.fg,
+          muted: game.theme.muted,
+          accent: game.theme.accent,
+          accentInk: game.theme.accentInk,
+        },
+      },
+    },
   });
 }
 

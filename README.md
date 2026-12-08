@@ -168,6 +168,18 @@ die nach 7 Tagen noch nicht bestätigt sind (Job `titan-cleanup-accounts`, siehe
 
 Einmalige Einstellungen im Supabase-Dashboard: siehe [docs/LIVEGANG.md](docs/LIVEGANG.md#7-benutzerkonten-einschalten).
 
+## Link-Vorschau (WhatsApp, Discord, X …)
+
+Jede Seite hat ihr eigenes Vorschaubild (1200 × 630), das beim Teilen eines Links erscheint:
+Studio-Seiten im Studio-Design, Spielseiten in den Farben des Spiels, Neuigkeiten mit Datum.
+Die Bilder entstehen automatisch bei jedem Build (`npm run og` im GitHub-Workflow) aus den
+Angaben in `pageMetadata(… card: { … })` – für neue Spiele und Neuigkeiten ist nichts zu tun.
+Lokal ansehen: `npm run build && npm run og`, dann liegen sie in `out/og/`.
+
+Nach einer Änderung zeigt WhatsApp/Discord manchmal noch das alte Bild (Zwischenspeicher der
+Apps). Neu laden lässt es sich z. B. mit dem Facebook Sharing Debugger
+(developers.facebook.com/tools/debug → „Scrape Again“), der auch WhatsApp betrifft.
+
 ## Design
 
 - **Studio-Ebene:** gebürstetes Titan (hell), Graphit als Schriftfarbe. Die Signatur sind

@@ -8,7 +8,8 @@
     "start": "npx serve out",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "check": "node scripts/check-content.mjs"
+    "check": "node scripts/check-content.mjs",
+    "og": "node scripts/make-og.cjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -22,6 +23,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
+    "playwright-core": "1.63.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
     "typescript": "^7.0.2"
