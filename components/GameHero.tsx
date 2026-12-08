@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Game } from "@/content/games";
 import { themeStyle, acceptsPreregistration, isDownloadable } from "@/content/games";
 import { anchors, gamePath, ui, type Lang } from "@/lib/i18n";
@@ -12,9 +13,11 @@ type Props = {
   lang: Lang;
   /** Auf der Startseite verlinkt der Hero zur Spielseite, auf der Spielseite zu den Abschnitten */
   context: "home" | "game";
+  /** Zusätzlicher Kasten unten rechts (Startseite: Community-Box) – auf kleineren Bildschirmen darunter */
+  aside?: ReactNode;
 };
 
-export function GameHero({ game, lang, context }: Props) {
+export function GameHero({ game, lang, context, aside }: Props) {
   const t = ui[lang];
   const prereg = acceptsPreregistration(game);
   const download = isDownloadable(game);
@@ -50,8 +53,8 @@ export function GameHero({ game, lang, context }: Props) {
         />
       </div>
 
-      <div className="page-x pointer-events-none flex min-h-[min(88svh,52rem)] flex-col justify-end pb-14 pt-32 sm:pb-20">
-        <div className="pointer-events-auto max-w-3xl">
+      <div className="page-x pointer-events-none flex min-h-[min(88svh,52rem)] flex-col justify-end pb-14 pt-32 sm:pb-20 lg:flex-row lg:items-end lg:justify-between lg:gap-10 xl:gap-12">
+        <div className={`pointer-events-auto max-w-3xl ${aside ? "lg:min-w-0 lg:flex-1" : ""}`}>
           <p className="meta flex flex-wrap gap-x-5 gap-y-1 text-g-muted">
             <span className="inline-flex items-center gap-2 text-g-fg">
               <span className="h-2 w-2 bg-g-accent ring-1 ring-g-fg/20" aria-hidden="true" />
@@ -92,6 +95,7 @@ export function GameHero({ game, lang, context }: Props) {
           </div>
           {prereg && !download && <PreregCount slug={game.slug} lang={lang} className="mt-6" />}
         </div>
+        {aside && <div className="pointer-events-auto mt-8 lg:mt-0 lg:w-[24rem] lg:shrink-0 xl:w-[26rem]">{aside}</div>}
       </div>
     </section>
   );

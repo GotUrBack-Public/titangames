@@ -20,5 +20,16 @@ if (providers.length) {
     `⚠  Datenschutzerklärung: Dienstleister fehlen – in lib/site.ts ausfüllen: ${providers.map((k) => `providers.${k}`).join(", ")}`
   );
 }
+// Discord-Einladung muss auf der Website und in der Edge Function gleich sein
+const social = readFileSync(new URL("../supabase/functions/social/handler.ts", import.meta.url), "utf8");
+const siteInvite = site.match(/discordInvite:\s*"([^"]*)"/)?.[1] ?? "";
+const fnInvite = social.match(/DISCORD_INVITE\s*=\s*"([^"]*)"/)?.[1] ?? "";
+if (siteInvite !== fnInvite) {
+  problems++;
+  console.warn(
+    `⚠  Discord-Einladung unterschiedlich: lib/site.ts (community.discordInvite = "${siteInvite}") und supabase/functions/social/handler.ts (DISCORD_INVITE = "${fnInvite}") – beide gleich setzen.`
+  );
+}
+
 if (!problems) console.log("✓ Inhalte vollständig.");
 if (problems && process.env.STRICT === "1") process.exit(1);
