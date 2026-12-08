@@ -1,7 +1,7 @@
 import { FeedbackSection, PageIntro } from "@/components/StudioBlocks";
 import { DonateBanner } from "@/components/Donate";
 import { Faq } from "@/components/GameSections";
-import { paths, type Lang } from "@/lib/i18n";
+import { paths, ui, type Lang } from "@/lib/i18n";
 import { graph, homeCrumb, ldBreadcrumbs, ldFaq, ldWebPage, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "./shell";
@@ -101,7 +101,7 @@ const copy = {
 
 export function supportMetadata(lang: Lang) {
   const c = copy[lang];
-  return pageMetadata({ lang, path: paths.support, title: c.metaTitle, description: c.description });
+  return pageMetadata({ lang, path: paths.support, title: c.metaTitle, description: c.description, card: { eyebrow: ui[lang].nav.support, cta: ui[lang].og.help } });
 }
 
 export function SupportView({ lang }: { lang: Lang }) {

@@ -7,7 +7,14 @@ import { pageMetadata } from "@/lib/seo";
 
 export function accountMetadata(lang: Lang) {
   const t = ui[lang].account;
-  return pageMetadata({ lang, path: paths.account, title: t.title, description: t.description, noindex: true });
+  return pageMetadata({
+    lang,
+    path: paths.account,
+    title: t.title,
+    description: t.intro,
+    noindex: true,
+    card: { eyebrow: t.title, title: ui[lang].og.accountTitle, cta: ui[lang].og.account },
+  });
 }
 
 export function AccountView({ lang }: { lang: Lang }) {

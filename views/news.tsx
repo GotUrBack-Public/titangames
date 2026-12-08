@@ -26,7 +26,7 @@ const copy = {
 
 export function newsMetadata(lang: Lang) {
   const c = copy[lang];
-  return pageMetadata({ lang, path: paths.news, title: c.title, description: c.description });
+  return pageMetadata({ lang, path: paths.news, title: c.title, description: c.description, card: { eyebrow: ui[lang].nav.news, cta: ui[lang].og.news } });
 }
 
 export function NewsView({ lang }: { lang: Lang }) {
@@ -69,6 +69,7 @@ export function postMetadata(lang: Lang, slug: string) {
     ogType: "article",
     publishedTime: post.date,
     modifiedTime: post.updated ?? post.date,
+    card: { kind: "article", eyebrow: `${ui[lang].og.newsEyebrow} · ${formatDate(post.date, lang)}`, cta: ui[lang].og.read },
   });
 }
 

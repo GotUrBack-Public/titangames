@@ -54,7 +54,7 @@ const copy = {
 
 export function pressMetadata(lang: Lang) {
   const c = copy[lang];
-  return pageMetadata({ lang, path: paths.press, title: c.metaTitle, description: c.description });
+  return pageMetadata({ lang, path: paths.press, title: c.metaTitle, description: c.description, card: { eyebrow: ui[lang].footer.press, cta: ui[lang].og.press } });
 }
 
 export function PressView({ lang }: { lang: Lang }) {

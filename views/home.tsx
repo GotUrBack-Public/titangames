@@ -63,6 +63,8 @@ const copy = {
   },
 } as const;
 
+const homePreregGame = games.find(acceptsPreregistration);
+
 export function homeMetadata(lang: Lang) {
   const t = ui[lang];
   return pageMetadata({
@@ -71,6 +73,12 @@ export function homeMetadata(lang: Lang) {
     absoluteTitle: `${site.name} – ${t.studioTagline}`,
     description: t.description,
     keywords: copy[lang].keywords,
+    card: {
+      eyebrow: t.og.homeEyebrow,
+      title: t.og.homeTitle,
+      text: t.og.homeText,
+      cta: homePreregGame ? t.preregisterFor(homePreregGame.title) : t.og.games,
+    },
   });
 }
 

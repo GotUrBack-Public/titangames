@@ -17,6 +17,41 @@ export const abs = (path: string) => `${site.url}${path}`;
 
 const ogImage: Loc = { de: "/og.png", en: "/og-en.png" };
 
+/**
+ * Link-Vorschau: Jede Seite bekommt ihr eigenes Vorschaubild (1200 × 630, JPEG).
+ * Die Bilder entstehen nach dem Build automatisch mit `npm run og` (scripts/make-og.cjs)
+ * aus den Angaben in `card` – dafür steht in jeder Seite ein unsichtbares
+ * <meta name="tg-card">. Der Pfad des Bildes folgt aus dem Pfad der Seite.
+ */
+export type OgCard = {
+  /** studio = Studio-Design, game = Farben des Spiels, article = Neuigkeit */
+  kind?: "studio" | "game" | "article";
+  /** kleine Zeile über dem Titel */
+  eyebrow?: string;
+  /** großer Titel (Standard: Seitentitel) */
+  title?: string;
+  /** Text darunter (Standard: Beschreibung) */
+  text?: string;
+  /** Button-Text unten rechts */
+  cta?: string;
+  /** nur für kind "game" */
+  game?: {
+    title: string;
+    tagline: string;
+    chips: string[];
+    theme: { bg: string; surface: string; line: string; fg: string; muted: string; accent: string; accentInk: string };
+  };
+};
+
+export function ogImagePath(path: string): string {
+  const key = path.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
+  return `/og/${key}.jpg`;
+}
+
+function encodeCard(card: OgCard & { lang: Lang; url: string }): string {
+  return Buffer.from(JSON.stringify(card), "utf8").toString("base64");
+}
+
 type PageMetaInput = {
   lang: Lang;
   /** Pfad dieser Seite in beiden Sprachen */
@@ -30,12 +65,24 @@ type PageMetaInput = {
   modifiedTime?: string;
   keywords?: readonly string[];
   noindex?: boolean;
+  /** Inhalt des Vorschaubilds für Links (WhatsApp, Discord, X …) */
+  card?: OgCard;
 };
 
 export function pageMetadata(input: PageMetaInput): Metadata {
   const { lang, path, description } = input;
   const fullTitle = input.absoluteTitle ?? `${input.title} – ${site.name}`;
   const other: Lang = lang === "de" ? "en" : "de";
+  const image = ogImagePath(path[lang]);
+  const card = {
+    kind: "studio" as const,
+    title: input.title ?? input.absoluteTitle,
+    text: description,
+    ...input.card,
+    lang,
+    url: `${site.domain}${path[lang] === "/" ? "" : path[lang].replace(/\/$/, "")}`,
+  };
+  const imageAlt = card.kind === "game" && card.game ? `${card.game.title} – ${card.game.tagline}` : `${card.title} – ${site.name}`;
   return {
     title: input.absoluteTitle ? { absolute: input.absoluteTitle } : input.title,
     description,
@@ -57,7 +104,7 @@ export function pageMetadata(input: PageMetaInput): Metadata {
       siteName: site.name,
       title: fullTitle,
       description,
-      images: [{ url: ogImage[lang], width: 1200, height: 630, alt: `${site.name} – ${ui[lang].studioTagline}` }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt, type: "image/jpeg" }],
       ...(input.publishedTime ? { publishedTime: input.publishedTime } : {}),
       ...(input.modifiedTime ? { modifiedTime: input.modifiedTime } : {}),
     },
@@ -65,9 +112,10 @@ export function pageMetadata(input: PageMetaInput): Metadata {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [ogImage[lang]],
+      images: [{ url: image, alt: imageAlt }],
     },
     robots: input.noindex ? { index: false, follow: true } : undefined,
+    other: { "tg-card": encodeCard(card) },
   };
 }
 
@@ -170,7 +218,7 @@ export function ldVideoGame(game: Game, lang: Lang, path: string) {
     operatingSystem: "Windows",
     applicationCategory: "Game",
     inLanguage: htmlLang[lang],
-    image: abs(ogImage[lang]),
+    image: abs(ogImagePath(path)),
     keywords: game.keywords?.[lang].join(", "),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
@@ -229,7 +277,7 @@ export function ldArticle(post: NewsPost, lang: Lang, path: string) {
     dateModified: post.updated ?? post.date,
     inLanguage: htmlLang[lang],
     mainEntityOfPage: abs(path),
-    image: abs(ogImage[lang]),
+    image: abs(ogImagePath(path)),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
   };

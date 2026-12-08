@@ -51,6 +51,11 @@ jobs:
           NEXT_PUBLIC_PREREG_ENDPOINT: ${{ vars.NEXT_PUBLIC_PREREG_ENDPOINT }}
         run: npm run build
 
+      # Vorschaubild für jede Seite (WhatsApp, Discord, X, Telegram …),
+      # gerendert mit dem auf GitHub vorinstallierten Chrome – siehe scripts/make-og.cjs
+      - name: Vorschaubilder für geteilte Links erzeugen
+        run: npm run og
+
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         with:
