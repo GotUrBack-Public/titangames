@@ -80,7 +80,7 @@ const SITE_ID = `${site.url}/#website`;
 
 export function ldOrganization(lang: Lang) {
   const l = site.legal;
-  const sameAs = site.social.map((s) => s.url).filter(Boolean);
+  const sameAs = [...site.social.map((s) => s.url), site.donateUrl].filter(Boolean);
   return {
     "@type": "Organization",
     "@id": ORG_ID,

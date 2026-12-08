@@ -328,6 +328,18 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 Datenschutzbestimmungen.
               </p>
 
+              <h2>Unterstützen über Buy Me a Coffee</h2>
+              <p>
+                Die Buttons „Unterstützen“ und „Kaffee spendieren“ sind einfache Links auf unsere Seite bei Buy Me a
+                Coffee (USA). Erst wenn du darauf klickst, öffnet sich deren Website; dort gelten deren
+                Datenschutzbestimmungen, die Zahlung wickelt Buy Me a Coffee mit seinen Zahlungsdienstleistern ab.
+                Wenn du uns unterstützt, erhalten wir von Buy Me a Coffee die Angaben, die du dort machst – etwa
+                Name, Nachricht, Betrag und E-Mail-Adresse –, um die Zahlung zu verbuchen und uns bei dir bedanken
+                zu können (Art. 6 Abs. 1 lit. b DSGVO). Buchungsbelege bewahren wir so lange auf, wie es das
+                Steuer- und Handelsrecht verlangt (Art. 6 Abs. 1 lit. c DSGVO). Die Unterstützung ist freiwillig
+                und keine steuerlich absetzbare Spende.
+              </p>
+
               <h2>E-Mail-Kontakt</h2>
               <p>
                 Wenn du uns schreibst – etwa an {site.contact.support} oder mit Feedback und Bewerbungen an{" "}
@@ -472,6 +484,16 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 The “already pre-registered” counter is loaded from our server at Supabase when the page loads and only
                 contains the total number – no data about you. The share buttons are plain links: only when you click a
                 service such as WhatsApp or X is its page opened, and its privacy policy applies.
+              </p>
+
+              <h2>Support via Buy Me a Coffee</h2>
+              <p>
+                The “Support us” and “Buy us a coffee” buttons are plain links to our page at Buy Me a Coffee (USA).
+                Only when you click them is their website opened; their privacy policy applies there, and Buy Me a
+                Coffee processes the payment with its payment providers. If you support us, we receive the details you
+                enter there – such as name, message, amount and email address – to record the payment and thank you
+                (Art. 6(1)(b) GDPR). We keep accounting records for as long as tax and commercial law require (Art.
+                6(1)(c) GDPR). Support is voluntary and not a tax-deductible donation.
               </p>
 
               <h2>Email contact</h2>

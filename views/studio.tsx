@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DonateBanner } from "@/components/Donate";
 import { CompanyFacts, FeedbackSection, PageIntro, Promises } from "@/components/StudioBlocks";
 import { GermanyMark } from "@/components/Wordmark";
 import { paths, ui, type Lang } from "@/lib/i18n";
@@ -108,6 +109,8 @@ export function StudioView({ lang }: { lang: Lang }) {
           <Promises lang={lang} id="versprechen-studio" />
         </div>
       </section>
+
+      <DonateBanner lang={lang} />
 
       <FeedbackSection lang={lang} />
 

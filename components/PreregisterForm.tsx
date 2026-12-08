@@ -6,6 +6,7 @@ import { preregister, validateEmail, type PreregisterResult } from "@/lib/prereg
 import { gamePath, paths, ui, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { ShareButtons } from "./ShareButtons";
+import { DonateButton } from "./Donate";
 
 type Props = { gameSlug: string; gameTitle: string; lang: Lang };
 
@@ -70,6 +71,8 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
           lang={lang}
           className="mt-3"
         />
+        <p className="meta mt-8 text-g-fg">{ui[lang].donate.after}</p>
+        <DonateButton lang={lang} variant="inline" label={ui[lang].donate.cta} className="mt-3" />
       </div>
     );
   }

@@ -15,6 +15,13 @@ export const site = {
     info: "info@titan-games.de",
   },
 
+  /**
+   * Unterstützen / Spenden: erscheint in Kopfzeile, Startseite, Footer, Studio-, Store-,
+   * Spiel- und Support-Seite. Leer lassen ("") blendet alle Spenden-Buttons aus.
+   */
+  donateUrl: "https://buymeacoffee.com/titangames",
+  donateService: "Buy Me a Coffee",
+
   /** Social-Links: leere Einträge werden nicht angezeigt. */
   social: [
     { label: "Discord", url: "" },

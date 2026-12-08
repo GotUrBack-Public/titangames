@@ -1,4 +1,5 @@
 import { FeedbackSection, PageIntro } from "@/components/StudioBlocks";
+import { DonateBanner } from "@/components/Donate";
 import { Faq } from "@/components/GameSections";
 import { paths, type Lang } from "@/lib/i18n";
 import { graph, homeCrumb, ldBreadcrumbs, ldFaq, ldWebPage, pageMetadata } from "@/lib/seo";
@@ -131,6 +132,8 @@ export function SupportView({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+      <DonateBanner lang={lang} />
+
       <FeedbackSection lang={lang} />
       <JsonLd
         data={graph(
