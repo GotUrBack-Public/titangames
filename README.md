@@ -4,7 +4,7 @@ Die Website von Titan Games unter **titangames.store**: Spiele, Vorregistrierung
 und Neuigkeiten.
 
 - **Technik:** Next.js (statischer Export), React, TypeScript, Tailwind CSS
-- **Hosting:** GitHub Pages, automatisch bei jedem Push auf `main`
+- **Hosting:** GitHub Pages, automatisch bei jedem Push auf den Hauptbranch
 - **Live schalten:** siehe [`docs/LIVEGANG.md`](docs/LIVEGANG.md)
 
 ## Lokal starten

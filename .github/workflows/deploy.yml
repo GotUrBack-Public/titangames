@@ -1,12 +1,12 @@
 name: Website veröffentlichen
 
-# Jeder Push auf main baut die Seite und veröffentlicht sie auf GitHub Pages
-# (titangames.store). Manuell auslösbar über "Run workflow".
+# Jeder Push baut und prüft die Seite. Veröffentlicht auf GitHub Pages
+# (titangames.store) wird nur vom Hauptbranch des Repositorys – egal wie er
+# heißt (aktuell "kilo/witty-sector-vh8", später gern "main").
+# Manuell auslösbar über "Run workflow".
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -44,12 +44,12 @@ jobs:
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         with:
           path: out
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-latest
     environment:

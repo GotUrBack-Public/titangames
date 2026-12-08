@@ -1,8 +1,9 @@
 # titangames.store live schalten
 
-Die Seite wird automatisch über **GitHub Pages** veröffentlicht. Jeder Push auf `main`
-baut sie neu. Du musst nur einmal vier Dinge erledigen, dann ist sie unter
-**https://titangames.store** erreichbar.
+Die Seite wird automatisch über **GitHub Pages** veröffentlicht. Jeder Push auf den
+Hauptbranch des Repositorys baut sie neu. Aktuell heißt er `kilo/witty-sector-vh8`, später
+gern `main` (siehe Schritt 2). Du musst nur einmal ein paar Dinge erledigen, dann ist sie
+unter **https://titangames.store** erreichbar.
 
 ---
 
@@ -16,10 +17,13 @@ Lass die Datenschutzerklärung vor dem Livegang einmal prüfen, am besten mit ei
 wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Die Platzhalter
 `[… eintragen]` füllen wir aus, sobald das Backend steht.
 
-## 2. Änderungen nach `main` bringen
+## 2. Änderungen in den Hauptbranch bringen
 
 Den Pull Request auf GitHub mergen. Danach startet unter **Actions** der Workflow
 „Website veröffentlichen“.
+
+Empfohlen, aber optional: Den Hauptbranch in `main` umbenennen, unter **Settings → General →
+Default branch → Stift-Symbol**. Der Workflow erkennt den neuen Namen automatisch.
 
 ## 3. GitHub Pages einschalten
 
