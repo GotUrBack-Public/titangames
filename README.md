@@ -1,6 +1,6 @@
 # Titan Games – Studio-Website
 
-Die Website von Titan Games unter **titangames.store**: Spiele, Vorregistrierung, Downloads
+Die Website von Titan Games unter **titan-games.de**: Spiele, Vorregistrierung, Downloads
 und Neuigkeiten.
 
 - **Technik:** Next.js (statischer Export), React, TypeScript, Tailwind CSS
@@ -50,7 +50,7 @@ bringt seine eigene Farbwelt mit (`theme`).
 ```ts
 status: "released",
 download: {
-  url: "https://downloads.titangames.store/outbreak-zero/1.0.0/OutbreakZero-Setup.exe",
+  url: "https://downloads.titan-games.de/outbreak-zero/1.0.0/OutbreakZero-Setup.exe",
   fileName: "OutbreakZero-Setup.exe",
   sizeBytes: 8_400_000_000,
   version: "1.0.0",

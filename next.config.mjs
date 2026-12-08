@@ -1,6 +1,6 @@
 /**
  * Unterpfad, unter dem die Seite liegt.
- * - Eigene Domain (titangames.store): leer → Seite liegt im Hauptverzeichnis
+ * - Eigene Domain (titan-games.de): leer → Seite liegt im Hauptverzeichnis
  * - github.io ohne eigene Domain: "/titangames"
  * Im GitHub-Workflow kommt der Wert automatisch aus actions/configure-pages.
  */

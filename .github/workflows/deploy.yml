@@ -1,7 +1,7 @@
 name: Website veröffentlichen
 
 # Jeder Push baut und prüft die Seite. Veröffentlicht auf GitHub Pages
-# (titangames.store) wird nur vom Hauptbranch des Repositorys – egal wie er
+# (titan-games.de) wird nur vom Hauptbranch des Repositorys – egal wie er
 # heißt (aktuell "kilo/witty-sector-vh8", später gern "main").
 # Manuell auslösbar über "Run workflow".
 on:
