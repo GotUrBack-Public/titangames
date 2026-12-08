@@ -47,18 +47,21 @@ export const site = {
    * BITTE VOR DEM LIVEGANG AUSFÜLLEN – `npm run check` warnt, solange etwas fehlt.
    */
   legal: {
-    owner: "", // z. B. "Max Mustermann" oder "Titan Games UG (haftungsbeschränkt)"
-    representative: "", // nur bei Firmen: "vertreten durch …"
+    owner: "Titan Games", // bei UG/GmbH mit Rechtsform, z. B. "Titan Games UG (haftungsbeschränkt)"
+    managingDirector: "Damian Proksch", // erscheint als „Geschäftsführer“ / „Managing director“
+    // PFLICHT: ladungsfähige Anschrift (kein Postfach). Ohne Privatadresse: Geschäftsadresse mieten.
     street: "",
-    postalCode: "", // z. B. "12345"
-    city: "", // z. B. "Musterstadt"
+    postalCode: "", // z. B. "63739"
+    city: "", // z. B. "Aschaffenburg"
+    region: "Bayern",
+    regionCode: "BY",
     country: "Deutschland",
     countryCode: "DE",
     email: "info@titan-games.de",
     phone: "",
     register: "", // z. B. "Amtsgericht Musterstadt, HRB 12345" – leer lassen, falls nicht vorhanden
     vatId: "", // USt-IdNr. – leer lassen, falls nicht vorhanden
-    responsibleForContent: "", // nach § 18 Abs. 2 MStV, Name + Anschrift
+    responsibleForContent: "Damian Proksch", // nach § 18 Abs. 2 MStV; Anschrift wie oben
   },
 } as const;
 
