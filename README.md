@@ -98,11 +98,32 @@ download: {
 
 ## Vorregistrierung und Backend
 
-Das Formular ist fertig, angeschlossen wird es später. Sobald das Backend läuft, unter
-**Settings → Secrets and variables → Actions → Variables** die Variable
-`NEXT_PUBLIC_PREREG_ENDPOINT` setzen. Welche Schnittstelle erwartet wird, steht in
-`lib/preregister.ts`. Bis dahin zeigt das Formular den Hinweis, dass die Anmeldung in Kürze
-öffnet, und speichert nichts.
+Die Vorregistrierung läuft über **Supabase** (Datenbank in Frankfurt) und **Resend**
+(E-Mail-Versand aus Irland) mit Double-Opt-in:
+
+1. Formular auf der Spielseite → Bestätigungs-Mail mit Link auf `/bestaetigen/?token=…`
+2. Klick auf den Link → Adresse ist bestätigt, Willkommens-Mail mit Abmelde-Link
+3. Abmelde-Link → `/abmelden/?token=…` → nach Klick auf „Jetzt abmelden“ wird die Adresse gelöscht
+
+| Datei                                         | Inhalt                                                  |
+| --------------------------------------------- | ------------------------------------------------------- |
+| `supabase/migrations/`                        | Tabellen `preregistrations` und `preregistration_attempts` |
+| `supabase/functions/preregister/handler.ts`   | Anmeldung, Bestätigung, Abmeldung, Rate-Limit           |
+| `supabase/functions/preregister/mail.ts`      | Texte der E-Mails (Deutsch und Englisch)                |
+| `supabase/config.toml`                        | Welche Funktionen veröffentlicht werden                 |
+| `lib/preregister.ts`, `components/OptinPanel.tsx` | Website-Seite der Anmeldung                         |
+
+**Veröffentlichen:** Supabase ist mit diesem Repository verbunden. Nach dem Merge in den
+Hauptbranch spielt Supabase neue Migrationen und die Funktion automatisch ein.
+
+**Neues Spiel für die Vorregistrierung freischalten:** Slug und Name in `GAMES` in
+`supabase/functions/preregister/handler.ts` ergänzen (zusätzlich zu `content/games.ts`).
+
+**Einträge ansehen:** Supabase → Table Editor → `preregistrations`. Bestätigt ist, wer bei
+`confirmed_at` ein Datum hat. Unbestätigte Einträge werden nach 7 Tagen automatisch gelöscht.
+
+**Geheime Schlüssel** stehen nur in Supabase unter Edge Functions → Secrets
+(`RESEND_API_KEY`), nie im Code.
 
 ## Design
 

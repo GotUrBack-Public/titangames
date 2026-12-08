@@ -33,13 +33,19 @@ export const site = {
   bingSiteVerification: "",
 
   /**
+   * Vorregistrierung: Adresse der Supabase Edge Function (Code in supabase/functions/preregister/).
+   * Die Umgebungsvariable NEXT_PUBLIC_PREREG_ENDPOINT hat Vorrang, z. B. für Tests.
+   */
+  preregEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/preregister",
+
+  /**
    * Dienstleister für die Datenschutzerklärung (beide Sprachen).
-   * Eintragen, sobald das Backend steht – z. B. "Google Firebase (Google Ireland Limited, Dublin, Irland)".
+   * Database und E-Mail sind in der Datenschutzerklärung ausführlich beschrieben (views/legal.tsx).
    */
   providers: {
-    database: "", // speichert Vorregistrierungen
-    email: "", // verschickt Bestätigungs- und Info-Mails
-    downloads: "", // liefert Spieldateien aus
+    database: "Supabase", // speichert Vorregistrierungen (Server in Frankfurt am Main)
+    email: "Resend", // verschickt Bestätigungs- und Info-Mails (Versand aus Irland)
+    downloads: "", // liefert Spieldateien aus – eintragen, sobald es Downloads gibt
   },
 
   /**

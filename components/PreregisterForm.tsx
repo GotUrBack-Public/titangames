@@ -18,6 +18,7 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
   const [consentError, setConsentError] = useState(false);
   const [view, setView] = useState<View>({ kind: "idle" });
   const emailRef = useRef<HTMLInputElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -31,7 +32,13 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
     if (!consent) return;
 
     setView({ kind: "sending" });
-    const result = await preregister({ email, game: gameSlug, consent, lang });
+    const result = await preregister({
+      email,
+      game: gameSlug,
+      consent,
+      lang,
+      website: honeypotRef.current?.value,
+    });
     setView({ kind: "done", ...result });
   }
 
@@ -56,7 +63,12 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
   const sending = view.kind === "sending";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="w-full">
+    <form onSubmit={onSubmit} noValidate className="relative w-full">
+      {/* Honeypot gegen Spam-Bots: für Menschen unsichtbar und nicht erreichbar */}
+      <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
+        <label htmlFor={`${id}-website`}>Website</label>
+        <input ref={honeypotRef} id={`${id}-website`} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <label htmlFor={`${id}-email`} className="meta block text-g-fg">
         {t.email}
       </label>
