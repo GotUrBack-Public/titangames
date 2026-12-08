@@ -24,6 +24,9 @@ export const paths = {
   press: { de: "/presse/", en: "/en/press/" },
   imprint: { de: "/impressum/", en: "/en/legal-notice/" },
   privacy: { de: "/datenschutz/", en: "/en/privacy/" },
+  // Ziel der Links aus den E-Mails der Vorregistrierung (nicht in Sitemap/Navigation)
+  confirm: { de: "/bestaetigen/", en: "/en/confirm/" },
+  unsubscribe: { de: "/abmelden/", en: "/en/unsubscribe/" },
 } satisfies Record<string, Loc>;
 
 export type PageKey = keyof typeof paths;
@@ -211,6 +214,32 @@ export const ui = {
       errGeneric: "Die Anmeldung hat nicht geklappt. Versuche es in ein paar Minuten erneut.",
       errNetwork: "Keine Verbindung zum Server. Prüfe deine Internetverbindung und versuche es erneut.",
     },
+    optin: {
+      confirmTitle: "E-Mail-Adresse bestätigen",
+      confirmDesc: "Bestätige deine Vorregistrierung bei Titan Games.",
+      confirming: "Deine Adresse wird bestätigt …",
+      confirmedTitle: "Bestätigt – du bist dabei!",
+      confirmedText: (t: string) =>
+        `Deine Vorregistrierung für ${t} ist aktiv. Wir haben dir eine Willkommens-Mail geschickt. Du erfährst als Erster von Alpha, Beta und Release – und bekommst exklusive Inhalte für Vorregistrierte.`,
+      alreadyTitle: "Schon bestätigt",
+      alreadyText: (t: string) => `Deine Vorregistrierung für ${t} war bereits bestätigt. Alles in Ordnung – du bist dabei.`,
+      invalidTitle: "Dieser Link funktioniert nicht mehr",
+      invalidText:
+        "Der Bestätigungslink ist abgelaufen (nach 7 Tagen) oder wurde durch einen neueren ersetzt. Melde dich einfach noch einmal an – du bekommst sofort einen neuen Link.",
+      unsubTitle: "Abmelden",
+      unsubDesc: "Von den E-Mails zur Vorregistrierung abmelden.",
+      unsubIntro: "Du möchtest keine E-Mails mehr zu diesem Spiel? Dann bestätige hier die Abmeldung. Deine E-Mail-Adresse wird dabei gelöscht.",
+      unsubButton: "Jetzt abmelden",
+      unsubbing: "Wird abgemeldet …",
+      unsubDoneTitle: "Du bist abgemeldet",
+      unsubDoneText:
+        "Deine E-Mail-Adresse wurde gelöscht. Du bekommst von uns keine Mails mehr zu diesem Spiel. Falls du es dir anders überlegst, kannst du dich jederzeit wieder vorregistrieren.",
+      unsubInvalid: "Dieser Abmelde-Link ist unvollständig. Kopiere den ganzen Link aus der E-Mail oder schreib uns, dann tragen wir dich von Hand aus.",
+      missing: "In diesem Link fehlt der Code aus der E-Mail. Öffne den Link bitte direkt aus der Mail.",
+      error: "Das hat gerade nicht geklappt. Versuche es in ein paar Minuten erneut oder schreib uns.",
+      toGames: "Zu den Spielen",
+      toGame: (t: string) => `Zur Seite von ${t}`,
+    },
     news: {
       empty: "Noch keine Beiträge. Der erste Devlog ist in Arbeit.",
       all: "Alle Neuigkeiten",
@@ -346,6 +375,32 @@ export const ui = {
       errInvalid: "That email address doesn't look complete. Please check it again.",
       errGeneric: "Sign-up didn't work. Please try again in a few minutes.",
       errNetwork: "Couldn't reach the server. Check your connection and try again.",
+    },
+    optin: {
+      confirmTitle: "Confirm email address",
+      confirmDesc: "Confirm your pre-registration with Titan Games.",
+      confirming: "Confirming your address …",
+      confirmedTitle: "Confirmed – you're in!",
+      confirmedText: (t: string) =>
+        `Your pre-registration for ${t} is active. We've sent you a welcome email. You'll be the first to hear about the alpha, beta and release – and you'll get exclusive content for pre-registered players.`,
+      alreadyTitle: "Already confirmed",
+      alreadyText: (t: string) => `Your pre-registration for ${t} was already confirmed. All good – you're in.`,
+      invalidTitle: "This link no longer works",
+      invalidText:
+        "The confirmation link has expired (after 7 days) or was replaced by a newer one. Just sign up again – you'll get a new link right away.",
+      unsubTitle: "Unsubscribe",
+      unsubDesc: "Unsubscribe from pre-registration emails.",
+      unsubIntro: "Don't want any more emails about this game? Confirm below to unsubscribe. Your email address will be deleted.",
+      unsubButton: "Unsubscribe now",
+      unsubbing: "Unsubscribing …",
+      unsubDoneTitle: "You're unsubscribed",
+      unsubDoneText:
+        "Your email address has been deleted. You won't receive any more emails about this game. If you change your mind, you can pre-register again at any time.",
+      unsubInvalid: "This unsubscribe link is incomplete. Copy the full link from the email or write to us and we'll remove you manually.",
+      missing: "This link is missing the code from the email. Please open the link directly from the email.",
+      error: "That didn't work just now. Please try again in a few minutes or write to us.",
+      toGames: "View games",
+      toGame: (t: string) => `Visit the ${t} page`,
     },
     news: {
       empty: "No posts yet. The first devlog is in the works.",

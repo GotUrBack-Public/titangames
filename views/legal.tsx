@@ -237,8 +237,29 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 Abmelde-Link in jeder E-Mail oder per Nachricht an uns widerrufen; deine Adresse wird dann gelöscht.
               </p>
               <p>
+                Unbestätigte Anmeldungen löschen wir nach 7 Tagen automatisch. Zum Schutz vor Missbrauch (z. B.
+                massenhaft eingetragene fremde Adressen) speichern wir beim Absenden des Formulars außerdem einen
+                nicht umkehrbaren Hashwert deiner IP-Adresse für höchstens 24 Stunden; die IP-Adresse selbst speichern
+                wir nicht (Art. 6 Abs. 1 lit. f DSGVO).
+              </p>
+              <p>
                 Für Speicherung und Versand setzen wir Dienstleister ein, mit denen ein Vertrag zur
-                Auftragsverarbeitung besteht: <P value={pr.database} de /> und <P value={pr.email} de />.
+                Auftragsverarbeitung (Art. 28 DSGVO) besteht:
+              </p>
+              <ul>
+                <li>
+                  <strong>{pr.database}</strong> (Supabase Inc.) – Datenbank und Anmelde-Schnittstelle. Die Daten
+                  liegen auf Servern in Frankfurt am Main (Deutschland).
+                </li>
+                <li>
+                  <strong>{pr.email}</strong> (Resend, USA) – Versand der E-Mails über Server in Irland (EU). Dabei
+                  werden deine E-Mail-Adresse und der Inhalt der Mail verarbeitet.
+                </li>
+              </ul>
+              <p>
+                Da beide Anbieter ihren Sitz außerhalb der EU haben, kann ein Zugriff aus Drittländern nicht völlig
+                ausgeschlossen werden. Er ist durch die EU-Standardvertragsklauseln abgesichert (Art. 46 Abs. 2 lit. c
+                DSGVO).
               </p>
 
               <h2>Downloads</h2>
@@ -319,8 +340,27 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 unsubscribe link in every email or by contacting us; your address will then be deleted.
               </p>
               <p>
-                For storage and delivery we use service providers bound by a data processing agreement:{" "}
-                <P value={pr.database} de={false} /> and <P value={pr.email} de={false} />.
+                Unconfirmed sign-ups are deleted automatically after 7 days. To prevent abuse (e.g. mass sign-ups of
+                other people&apos;s addresses), we also store an irreversible hash of your IP address for no more than 24
+                hours when you submit the form; we do not store the IP address itself (Art. 6(1)(f) GDPR).
+              </p>
+              <p>
+                For storage and delivery we use service providers bound by a data processing agreement (Art. 28
+                GDPR):
+              </p>
+              <ul>
+                <li>
+                  <strong>{pr.database}</strong> (Supabase Inc.) – database and sign-up interface. The data is stored
+                  on servers in Frankfurt am Main (Germany).
+                </li>
+                <li>
+                  <strong>{pr.email}</strong> (Resend, USA) – sending emails via servers in Ireland (EU). Your email
+                  address and the content of the email are processed for this.
+                </li>
+              </ul>
+              <p>
+                As both providers are based outside the EU, access from third countries cannot be completely ruled out.
+                It is safeguarded by the EU Standard Contractual Clauses (Art. 46(2)(c) GDPR).
               </p>
 
               <h2>Downloads</h2>

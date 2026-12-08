@@ -1,17 +1,16 @@
 /**
- * Vorregistrierung – Schnittstelle zwischen Formular und Backend.
+ * Vorregistrierung – Schnittstelle zwischen Website und Backend.
  *
- * Das Frontend ist fertig; das Backend wird später angeschlossen.
- * Sobald es steht, nur die Umgebungsvariable setzen:
+ * Backend: Supabase Edge Function "preregister" (Code: supabase/functions/preregister/).
+ * Adresse: site.preregEndpoint (oder NEXT_PUBLIC_PREREG_ENDPOINT, falls gesetzt).
  *
- *   NEXT_PUBLIC_PREREG_ENDPOINT=https://…/preregister
- *
- * Erwartet wird ein POST mit JSON { email, game, consent, lang, source }
- * und eine Antwort mit Status 200/201 (neu), 409 (schon registriert)
- * oder 4xx/5xx mit { message } (Fehler).
- * Das Backend verschickt die Bestätigungs-Mail (Double-Opt-in).
+ * Ablauf (Double-Opt-in):
+ *   1. Formular → { action: "register", … } → Bestätigungs-Mail mit Link auf /bestaetigen/?token=…
+ *   2. Bestätigungsseite → { action: "confirm", token } → Willkommens-Mail mit Abmelde-Link
+ *   3. Abmeldeseite → { action: "unsubscribe", token } → Adresse wird gelöscht
  */
 
+import { site } from "./site";
 import { ui, type Lang } from "./i18n";
 
 export type PreregisterInput = {
@@ -19,6 +18,8 @@ export type PreregisterInput = {
   game: string;
   consent: boolean;
   lang: Lang;
+  /** Honeypot – bleibt bei Menschen leer */
+  website?: string;
 };
 
 export type PreregisterResult =
@@ -27,7 +28,7 @@ export type PreregisterResult =
   | { status: "unavailable" }
   | { status: "error"; message: string };
 
-const ENDPOINT = process.env.NEXT_PUBLIC_PREREG_ENDPOINT ?? "";
+const ENDPOINT = process.env.NEXT_PUBLIC_PREREG_ENDPOINT || site.preregEndpoint;
 
 export const preregistrationConnected = ENDPOINT.length > 0;
 
@@ -40,21 +41,27 @@ export function validateEmail(raw: string, lang: Lang): string | null {
   return null;
 }
 
+function post(body: Record<string, unknown>): Promise<Response> {
+  return fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
 export async function preregister(input: PreregisterInput): Promise<PreregisterResult> {
   if (!preregistrationConnected) return { status: "unavailable" };
 
   try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: input.email.trim().toLowerCase(),
-        game: input.game,
-        consent: input.consent,
-        // Sprache der Bestätigungs-Mail
-        lang: input.lang,
-        source: "website",
-      }),
+    const res = await post({
+      action: "register",
+      email: input.email.trim().toLowerCase(),
+      game: input.game,
+      consent: input.consent,
+      // Sprache der Bestätigungs-Mail
+      lang: input.lang,
+      source: "website",
+      website: input.website ?? "",
     });
     if (res.ok) return { status: "ok" };
     if (res.status === 409) return { status: "duplicate" };
@@ -70,3 +77,25 @@ export async function preregister(input: PreregisterInput): Promise<PreregisterR
     };
   }
 }
+
+export type OptinResult =
+  | { status: "confirmed" | "already" | "unsubscribed"; game?: string; gameName?: string }
+  | { status: "invalid" }
+  | { status: "error" };
+
+async function optin(body: Record<string, unknown>): Promise<OptinResult> {
+  try {
+    const res = await post(body);
+    const data = (await res.json().catch(() => ({}))) as { status?: string; game?: string; gameName?: string };
+    if (res.ok && (data.status === "confirmed" || data.status === "already" || data.status === "unsubscribed")) {
+      return { status: data.status, game: data.game, gameName: data.gameName };
+    }
+    if (res.status === 400 || res.status === 404) return { status: "invalid" };
+    return { status: "error" };
+  } catch {
+    return { status: "error" };
+  }
+}
+
+export const confirmPreregistration = (token: string) => optin({ action: "confirm", token });
+export const unsubscribePreregistration = (token: string) => optin({ action: "unsubscribe", token });

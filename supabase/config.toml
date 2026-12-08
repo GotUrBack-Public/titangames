@@ -1,0 +1,20 @@
+# Supabase-Konfiguration für titan-games.de
+#
+# Über die GitHub-Verbindung von Supabase wird beim Merge in den Hauptzweig
+# automatisch veröffentlicht:
+#   - neue Dateien in supabase/migrations/ (Datenbank)
+#   - die hier unter [functions.*] eingetragenen Edge Functions
+#
+# Geheime Schlüssel stehen NICHT hier, sondern im Supabase-Dashboard
+# unter Edge Functions → Secrets (z. B. RESEND_API_KEY).
+
+project_id = "itpeyslgalhmwfqdpxex"
+
+[edge_runtime]
+deno_version = 2
+
+# Vorregistrierung: Anmeldung, Bestätigung (Double-Opt-in) und Abmeldung.
+# Wird direkt von der Website aufgerufen, daher ohne Supabase-Login (JWT).
+# Schutz: feste Herkunfts-Domains (CORS), Rate-Limit, Honeypot.
+[functions.preregister]
+verify_jwt = false

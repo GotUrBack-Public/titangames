@@ -16,8 +16,11 @@ erscheinen automatisch im deutschen und englischen Impressum, auf der Studio-Sei
 gelber Hinweis `[… fehlt]`, und `npm run check` warnt.
 
 Lass die Datenschutzerklärung vor dem Livegang einmal prüfen, am besten mit einem Generator
-wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Die Dienstleister
-(`providers` in `lib/site.ts`) tragen wir ein, sobald das Backend steht.
+wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Supabase und Resend stehen
+schon drin. Schließe mit beiden den Vertrag zur Auftragsverarbeitung (DPA) ab:
+
+- Supabase: Dashboard → Organization → Legal Documents → DPA
+- Resend: Settings → Documents bzw. resend.com/legal/dpa
 
 ## 2. Änderungen in den Hauptbranch bringen
 
