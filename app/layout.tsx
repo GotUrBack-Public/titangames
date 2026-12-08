@@ -1,53 +1,68 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${site.domain}`),
+  metadataBase: new URL(site.url),
   title: {
-    default: `${site.studioName} — ${site.gameName}`,
-    template: `%s · ${site.studioName}`,
+    default: `${site.name} – Unabhängiges Spielestudio`,
+    template: `%s – ${site.name}`,
   },
-  description: `Registriere dich für die geschlossene Beta von ${site.gameName} von ${site.studioName}. Sichere dir deinen Platz und erfahre als Erstes, wenn das Spiel erscheint.`,
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.studioName} — ${site.gameName}`,
-    description: `Beta-Vorregistrierung für ${site.gameName}.`,
-    url: `https://${site.domain}`,
-    siteName: site.studioName,
     type: "website",
-    locale: "de_DE",
+    locale: site.locale,
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} – Unabhängiges Spielestudio`,
+    description: site.description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.studioName} — ${site.gameName}`,
-    description: `Beta-Vorregistrierung für ${site.gameName}.`,
+    title: site.name,
+    description: site.description,
+    images: ["/og.png"],
   },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07070b",
+  themeColor: "#E6E9EB",
   width: "device-width",
   initialScale: 1,
 };
 
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  email: site.contact.general,
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${inter.variable} ${display.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html lang="de">
+      <body className="flex min-h-svh flex-col">
+        <SiteHeader />
+        <main id="inhalt" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+      </body>
     </html>
   );
 }
