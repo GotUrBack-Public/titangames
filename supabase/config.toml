@@ -18,3 +18,7 @@ deno_version = 2
 # Schutz: feste Herkunfts-Domains (CORS), Rate-Limit, Honeypot.
 [functions.preregister]
 verify_jwt = false
+
+# Feedback-Formular: speichert Feedback und schickt es an info@titan-games.de.
+[functions.feedback]
+verify_jwt = false

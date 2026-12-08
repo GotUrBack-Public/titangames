@@ -6,6 +6,7 @@ import { htmlLang, ui, type Lang } from "@/lib/i18n";
 import { graph, ldOrganization, ldWebsite } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme-script";
+import { archivo } from "@/lib/font";
 
 /** Gemeinsame Metadaten beider Sprach-Layouts */
 export function rootMetadata(lang: Lang): Metadata {
@@ -56,7 +57,7 @@ export const rootViewport: Viewport = {
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     // data-theme wird vor dem ersten Zeichnen vom Skript gesetzt → Warnung unterdrücken
-    <html lang={htmlLang[lang]} suppressHydrationWarning>
+    <html lang={htmlLang[lang]} className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

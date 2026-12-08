@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { preregister, validateEmail, type PreregisterResult } from "@/lib/preregister";
-import { paths, ui, type Lang } from "@/lib/i18n";
+import { gamePath, paths, ui, type Lang } from "@/lib/i18n";
+import { site } from "@/lib/site";
+import { ShareButtons } from "./ShareButtons";
 
 type Props = { gameSlug: string; gameTitle: string; lang: Lang };
 
@@ -14,6 +16,7 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  const [tester, setTester] = useState(false);
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [consentError, setConsentError] = useState(false);
   const [view, setView] = useState<View>({ kind: "idle" });
@@ -37,25 +40,36 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
       game: gameSlug,
       consent,
       lang,
+      tester,
       website: honeypotRef.current?.value,
     });
     setView({ kind: "done", ...result });
   }
 
   if (view.kind === "done" && (view.status === "ok" || view.status === "duplicate")) {
+    const ts = ui[lang].share;
     return (
-      <div role="status" className="border border-g-accent/60 bg-g-accent/[0.08] p-6 sm:p-8">
-        {view.status === "ok" ? (
-          <>
-            <p className="heading text-xl text-g-fg">{t.okTitle}</p>
-            <p className="mt-3 text-g-muted">{t.okText(email.trim(), gameTitle)}</p>
-          </>
-        ) : (
-          <>
-            <p className="heading text-xl text-g-fg">{t.dupTitle}</p>
-            <p className="mt-3 text-g-muted">{t.dupText(email.trim(), gameTitle)}</p>
-          </>
-        )}
+      <div>
+        <div role="status" className="border border-g-accent/60 bg-g-accent/[0.08] p-6 sm:p-8">
+          {view.status === "ok" ? (
+            <>
+              <p className="heading text-xl text-g-fg">{t.okTitle}</p>
+              <p className="mt-3 text-g-muted">{t.okText(email.trim(), gameTitle)}</p>
+            </>
+          ) : (
+            <>
+              <p className="heading text-xl text-g-fg">{t.dupTitle}</p>
+              <p className="mt-3 text-g-muted">{t.dupText(email.trim(), gameTitle)}</p>
+            </>
+          )}
+        </div>
+        <p className="meta mt-8 text-g-fg">{ts.heading}</p>
+        <ShareButtons
+          url={`${site.url}${gamePath(lang, gameSlug)}`}
+          title={gameTitle}
+          lang={lang}
+          className="mt-3"
+        />
       </div>
     );
   }
@@ -125,6 +139,25 @@ export function PreregisterForm({ gameSlug, gameTitle, lang }: Props) {
           {t.consentError}
         </p>
       )}
+
+      <div className="mt-4 flex items-start gap-3">
+        <input
+          id={`${id}-tester`}
+          type="checkbox"
+          checked={tester}
+          onChange={(e) => setTester(e.target.checked)}
+          aria-describedby={`${id}-tester-hint`}
+          className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--g-accent)]"
+        />
+        <div>
+          <label htmlFor={`${id}-tester`} className="cursor-pointer text-sm text-g-fg">
+            {ui[lang].tester.label}
+          </label>
+          <p id={`${id}-tester-hint`} className="mt-1 text-xs text-g-muted">
+            {ui[lang].tester.hint}
+          </p>
+        </div>
+      </div>
 
       <div aria-live="polite" className="mt-4 min-h-[1.5rem] text-sm">
         {view.kind === "done" && view.status === "unavailable" && (

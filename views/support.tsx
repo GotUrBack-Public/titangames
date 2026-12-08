@@ -1,4 +1,4 @@
-import { PageIntro } from "@/components/StudioBlocks";
+import { FeedbackSection, PageIntro } from "@/components/StudioBlocks";
 import { Faq } from "@/components/GameSections";
 import { paths, type Lang } from "@/lib/i18n";
 import { graph, homeCrumb, ldBreadcrumbs, ldFaq, ldWebPage, pageMetadata } from "@/lib/seo";
@@ -131,6 +131,7 @@ export function SupportView({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+      <FeedbackSection lang={lang} />
       <JsonLd
         data={graph(
           ldWebPage(lang, paths.support[lang], c.metaTitle, c.description),

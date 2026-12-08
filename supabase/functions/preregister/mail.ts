@@ -166,8 +166,12 @@ export function welcomeMail(opts: {
   site: string;
   support: string;
   info: string;
+  /** hat sich als Alpha-/Beta-Tester gemeldet */
+  tester?: boolean;
 }): Mail {
-  const { lang, gameUrl, unsubscribeUrl, site, support, info } = opts;
+  const { lang, gameUrl, unsubscribeUrl, site, support, info, tester } = opts;
+  const testerDe = `Du hast dich außerdem als Alpha-/Beta-Tester gemeldet. Sobald Testplätze frei werden, melden wir uns per Mail bei dir.`;
+  const testerEn = `You've also signed up as an alpha/beta tester. As soon as testing spots open up, we'll get in touch by email.`;
   const game = esc(opts.game);
 
   if (lang === "de") {
@@ -179,6 +183,7 @@ export function welcomeMail(opts: {
         heading: "Willkommen an Bord!",
         paragraphs: [
           `Deine Vorregistrierung für <strong>${game}</strong> ist bestätigt. Du erfährst als Erster von Alpha, Beta und Release – und bekommst exklusive Inhalte, die es nur für Vorregistrierte gibt.`,
+          ...(tester ? [testerDe] : []),
           `Du hast Ideen oder Feedback? Schreib uns an <a href="mailto:${esc(info)}" style="color:#1A1E22;">${esc(info)}</a>. Jedes Feedback wird geprüft, und was das Spiel sinnvoll besser macht, setzen wir um.`,
         ],
         button: { label: `Zur Seite von ${opts.game}`, url: gameUrl },
@@ -192,6 +197,7 @@ export function welcomeMail(opts: {
         "",
         `Deine Vorregistrierung für ${opts.game} ist bestätigt. Du erfährst als Erster von Alpha, Beta und Release – und bekommst exklusive Inhalte, die es nur für Vorregistrierte gibt.`,
         "",
+        ...(tester ? [testerDe, ""] : []),
         `Du hast Ideen oder Feedback? Schreib uns an ${info}. Jedes Feedback wird geprüft, und was das Spiel sinnvoll besser macht, setzen wir um.`,
         "",
         `Zur Spielseite: ${gameUrl}`,
@@ -212,6 +218,7 @@ export function welcomeMail(opts: {
       heading: "Welcome aboard!",
       paragraphs: [
         `Your pre-registration for <strong>${game}</strong> is confirmed. You'll be the first to hear about the alpha, beta and release – and you'll get exclusive content reserved for pre-registered players.`,
+        ...(tester ? [testerEn] : []),
         `Got ideas or feedback? Write to us at <a href="mailto:${esc(info)}" style="color:#1A1E22;">${esc(info)}</a>. Every piece of feedback is reviewed, and whatever genuinely improves the game, we implement.`,
       ],
       button: { label: `Visit the ${opts.game} page`, url: gameUrl },
@@ -225,6 +232,7 @@ export function welcomeMail(opts: {
       "",
       `Your pre-registration for ${opts.game} is confirmed. You'll be the first to hear about the alpha, beta and release – and you'll get exclusive content reserved for pre-registered players.`,
       "",
+      ...(tester ? [testerEn, ""] : []),
       `Got ideas or feedback? Write to us at ${info}. Every piece of feedback is reviewed, and whatever genuinely improves the game, we implement.`,
       "",
       `Game page: ${gameUrl}`,

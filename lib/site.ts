@@ -37,6 +37,13 @@ export const site = {
    * Die Umgebungsvariable NEXT_PUBLIC_PREREG_ENDPOINT hat Vorrang, z. B. für Tests.
    */
   preregEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/preregister",
+  /** Feedback-Formular (Code in supabase/functions/feedback/) */
+  feedbackEndpoint: "https://itpeyslgalhmwfqdpxex.supabase.co/functions/v1/feedback",
+  /**
+   * Zähler „X Vorregistrierte“ erst ab dieser Zahl anzeigen (darunter: „Sei unter den Ersten“).
+   * 0 = immer anzeigen. Gezählt werden nur bestätigte Anmeldungen.
+   */
+  preregCounterMin: 50,
 
   /**
    * Dienstleister für die Datenschutzerklärung (beide Sprachen).

@@ -20,7 +20,9 @@ export function GameTitle({
 }) {
   const parts = title.split(":");
   return (
-    <Tag id={id} className={`display ${className}`} aria-label={title}>
+    <Tag id={id} className={`display ${className}`}>
+      {/* Screenreader lesen den Titel normal vor; die Grafik-Punkte sind versteckt */}
+      <span className="sr-only">{title}</span>
       {parts.map((part, i) => (
         <span key={i} aria-hidden="true" className="whitespace-nowrap">
           {part}

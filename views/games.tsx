@@ -6,6 +6,8 @@ import { graph, homeCrumb, ldBreadcrumbs, ldFaq, ldVideoGame, ldWebPage, pageMet
 import { site } from "@/lib/site";
 import { GameHero } from "@/components/GameHero";
 import { PreregisterForm } from "@/components/PreregisterForm";
+import { PreregCount } from "@/components/PreregCount";
+import { ShareButtons } from "@/components/ShareButtons";
 import { Trailer } from "@/components/Trailer";
 import { GameIndex, PageIntro } from "@/components/StudioBlocks";
 import { DownloadPanel, Faq, Highlights, RequirementsTable, Roadmap, WorldHeading } from "@/components/GameSections";
@@ -128,6 +130,12 @@ export function GameView({ lang, slug }: { lang: Lang; slug: string }) {
                 <dd className="text-g-fg">{v}</dd>
               </div>
             ))}
+            <div className="grid grid-cols-[8rem_1fr] gap-4 border-t border-g-line pt-4">
+              <dt>{t.share.native}</dt>
+              <dd>
+                <ShareButtons url={`${site.url}${path}`} title={game.title} lang={lang} />
+              </dd>
+            </div>
           </dl>
         </div>
         <div className="page-x pb-20 sm:pb-28">
@@ -182,6 +190,7 @@ export function GameView({ lang, slug }: { lang: Lang; slug: string }) {
           <div className="page-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <WorldHeading id="prereg-h" title={g.preregHeading} intro={g.preregIntro} />
+              <PreregCount slug={game.slug} lang={lang} className="mt-8" />
             </div>
             <div className="lg:col-span-6 lg:col-start-7 lg:pt-2">
               <PreregisterForm gameSlug={game.slug} gameTitle={game.title} lang={lang} />

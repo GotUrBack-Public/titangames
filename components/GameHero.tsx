@@ -5,6 +5,7 @@ import { anchors, gamePath, ui, type Lang } from "@/lib/i18n";
 import { OutbreakCanvas } from "./OutbreakCanvas";
 import { ContourField } from "./ContourField";
 import { GameTitle } from "./GameTitle";
+import { PreregCount } from "./PreregCount";
 
 type Props = {
   game: Game;
@@ -89,6 +90,7 @@ export function GameHero({ game, lang, context }: Props) {
               </Link>
             )}
           </div>
+          {prereg && !download && <PreregCount slug={game.slug} lang={lang} className="mt-6" />}
         </div>
       </div>
     </section>

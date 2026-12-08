@@ -34,7 +34,7 @@ export function Roadmap({ steps, lang }: { steps: RoadmapStep[]; lang: Lang }) {
               <span className={`w-expanded text-3xl font-extrabold tabular-nums ${done || current ? "text-g-fg" : "text-g-muted/50"}`}>
                 {i + 1}
               </span>
-              <span className={`meta ${current ? "text-g-accent-text" : done ? "text-g-fg/70" : "text-g-muted/70"}`}>
+              <span className={`meta ${current ? "text-g-accent-text" : done ? "text-g-fg/70" : "text-g-muted"}`}>
                 {done ? t.done : current ? t.now : step.when?.[lang] ?? t.next}
               </span>
             </div>
