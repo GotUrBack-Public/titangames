@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { numberLocale, ui, type Lang } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 
 /**
  * Outbreak-Karte: Eine Stadt aus Lichtpunkten, von oben gesehen. Von Patient
@@ -8,14 +10,15 @@ import { useEffect, useRef } from "react";
  * setzt einen neuen Herd. Bei reduzierter Bewegung wird ein Standbild gezeigt.
  */
 
+type Colors = { accent: string; fg: string; dead?: string };
+
 type Props = {
-  accent: string;
-  fg: string;
-  dead?: string;
+  lang: Lang;
+  /** Farben für beide Designs; gewählt wird nach data-theme auf <html> */
+  palette: { dark: Colors; light: Colors };
   /** Startpunkt von Patient Null, relativ (0–1) */
   origin?: [number, number];
   className?: string;
-  label?: string;
 };
 
 const S = 0; // gesund
@@ -42,14 +45,11 @@ function mulberry32(seed: number) {
   };
 }
 
-export function OutbreakCanvas({
-  accent,
-  fg,
-  dead = "#7A2E2B",
-  origin = [0.7, 0.42],
-  className = "",
-  label = "Animierte Karte: Ein Ausbruch breitet sich von Patient Null über eine Stadt aus. Klicke, um einen neuen Herd zu setzen.",
-}: Props) {
+export function OutbreakCanvas({ lang, palette, origin = [0.7, 0.42], className = "" }: Props) {
+  const t = ui[lang].canvas;
+  const [theme] = useTheme();
+  const { accent, fg, dead = theme === "dark" ? "#7A2E2B" : "#9B3A33" } = palette[theme];
+  const light = theme === "light";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dayRef = useRef<HTMLSpanElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -209,7 +209,7 @@ export function OutbreakCanvas({
       ctx!.globalAlpha = fade;
 
       // gesund
-      ctx!.fillStyle = `rgba(${fr},${fgc},${fb},0.24)`;
+      ctx!.fillStyle = `rgba(${fr},${fgc},${fb},${light ? 0.2 : 0.24})`;
       for (let i = 0; i < state.length; i++) {
         if (state[i] !== S) continue;
         const x = i % cols;
@@ -230,7 +230,7 @@ export function OutbreakCanvas({
         const y = Math.floor(i / cols) * CELL + jy[i];
         const fresh = Math.max(0, 1 - timer[i] / 30);
         if (fresh > 0) {
-          ctx!.fillStyle = `rgba(${ar},${ag},${ab},${fresh * 0.28 * pulse})`;
+          ctx!.fillStyle = `rgba(${ar},${ag},${ab},${fresh * (light ? 0.4 : 0.28) * pulse})`;
           ctx!.fillRect(x - 3, y - 3, 8, 8);
         }
         ctx!.fillStyle = `rgba(${ar},${ag},${ab},${0.55 + fresh * 0.45})`;
@@ -244,9 +244,9 @@ export function OutbreakCanvas({
       const day = Math.floor(hours / 24) + 1;
       const hh = String(Math.floor(hours % 24)).padStart(2, "0");
       const mm = String(Math.floor((hours * 60) % 60)).padStart(2, "0");
-      if (dayRef.current) dayRef.current.textContent = `Tag ${day}, ${hh}:${mm} Uhr`;
+      if (dayRef.current) dayRef.current.textContent = t.clock(day, hh, mm);
       if (countRef.current)
-        countRef.current.textContent = (infectedList.length + fallen).toLocaleString("de-DE");
+        countRef.current.textContent = (infectedList.length + fallen).toLocaleString(numberLocale[lang]);
     }
 
     build();
@@ -342,7 +342,7 @@ export function OutbreakCanvas({
       window.clearTimeout(resizeTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accent, fg, dead]);
+  }, [accent, fg, dead, lang]);
 
   return (
     <div className={`relative ${className}`}>
@@ -350,15 +350,15 @@ export function OutbreakCanvas({
         ref={canvasRef}
         className="absolute inset-0 h-full w-full cursor-crosshair touch-manipulation"
         role="img"
-        aria-label={label}
+        aria-label={t.label}
       />
       <div
         className="meta pointer-events-none absolute right-5 top-5 text-right text-g-muted sm:right-8 sm:top-7 lg:right-12"
         aria-hidden="true"
       >
-        <span ref={dayRef} className="block tabular-nums">Tag 1, 00:00 Uhr</span>
+        <span ref={dayRef} className="block tabular-nums">{t.clock(1, "00", "00")}</span>
         <span className="block">
-          Betroffen <span ref={countRef} className="tabular-nums text-g-accent">1</span>
+          {t.affected} <span ref={countRef} className="tabular-nums text-g-accent-text">1</span>
         </span>
       </div>
     </div>

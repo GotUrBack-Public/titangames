@@ -1,10 +1,14 @@
 import type { CSSProperties } from "react";
+import type { Lang, Loc } from "@/lib/i18n";
 
 /**
  * Alle Spiele des Studios.
  *
  * Neues Spiel? Einen Eintrag in `games` ergänzen – Startseite, Spieleübersicht,
- * Spielseite (/spiele/<slug>/), Sitemap und Navigation aktualisieren sich automatisch.
+ * Spielseite (/spiele/<slug>/ und /en/games/<slug>/), Sitemap und Navigation
+ * aktualisieren sich automatisch.
+ *
+ * Texte stehen immer als { de: "…", en: "…" } – beide Sprachen nebeneinander.
  *
  * Status-Ablauf:  "announced" → "preregistration" → "beta" → "released"
  * - preregistration / beta: Vorregistrierungsformular wird angezeigt
@@ -19,8 +23,12 @@ export type GameTheme = {
   line: string;
   fg: string;
   muted: string;
+  /** Flächen: Buttons, Markierungen */
   accent: string;
+  /** Schrift auf der Akzentfläche */
   accentInk: string;
+  /** Akzent als Textfarbe – im hellen Design dunkler, damit er lesbar bleibt */
+  accentText?: string;
 };
 
 export type GameDownload = {
@@ -37,11 +45,11 @@ export type GameDownload = {
 };
 
 export type RoadmapStep = {
-  title: string;
-  text: string;
   state: "done" | "current" | "upcoming";
-  /** frei formulierter Zeitraum, z. B. "Frühjahr 2027" */
-  when?: string;
+  title: Loc;
+  text: Loc;
+  /** frei formulierter Zeitraum, z. B. { de: "Frühjahr 2027", en: "Spring 2027" } */
+  when?: Loc;
 };
 
 export type Requirements = {
@@ -49,46 +57,64 @@ export type Requirements = {
   recommended?: Record<string, string>;
 };
 
+export type QA = { q: string; a: string };
+
 export type Game = {
   slug: string;
   title: string;
-  tagline: string;
-  summary: string;
-  description: string[];
-  genre: string;
-  platforms: string[];
+  tagline: Loc;
+  summary: Loc;
+  description: Loc<string[]>;
+  genre: Loc;
+  platforms: Loc<string[]>;
   /** Was als Termin angezeigt wird, z. B. "2027" oder "Termin folgt" */
-  releaseLabel: string;
+  releaseLabel: Loc;
   status: GameStatus;
   /** Welche Hero-Animation die Spielseite nutzt */
   hero: "outbreak" | "contour";
+  /** Farbwelt im dunklen Design */
   theme: GameTheme;
-  highlights: { title: string; text: string }[];
+  /** Farbwelt im hellen Design */
+  themeLight: GameTheme;
+  highlights: Loc<{ title: string; text: string }[]>;
   roadmap: RoadmapStep[];
-  requirements?: Requirements;
+  requirements?: Loc<Requirements>;
   download?: GameDownload;
   stores?: { label: string; url: string }[];
   /** Bilder unter /public/games/<slug>/… – Galerie erscheint erst, wenn hier Bilder stehen */
-  media?: { src: string; alt: string }[];
+  media?: { src: string; alt: Loc }[];
   /** YouTube-Video-ID für den Trailer (optional) */
   trailerYouTubeId?: string;
-  faq: { q: string; a: string }[];
+  /** Suchbegriffe für Suchmaschinen (optional) */
+  keywords?: Loc<string[]>;
+  faq: Loc<QA[]>;
 };
 
 export const games: Game[] = [
   {
     slug: "outbreak-zero",
     title: "Outbreak:Zero",
-    tagline: "Jeder Ausbruch beginnt mit einem einzigen Fall.",
-    summary:
-      "Das erste Spiel von Titan Games. Die geschlossene Beta steht bevor – registriere dich jetzt, um als Erste:r einen Platz zu bekommen.",
-    description: [
-      "Am Anfang steht Patient Null. Was danach passiert, entscheidet sich in den ersten Stunden – und an dir.",
-      "Outbreak:Zero entsteht mit Fokus auf Atmosphäre, Spieltiefe und einer Community, die mitentscheidet. Die geschlossene Beta ist der erste Einblick, und alle Vorregistrierten bekommen bevorzugt Zugang.",
-    ],
-    genre: "Action / Survival",
-    platforms: ["PC (Windows)"],
-    releaseLabel: "Termin folgt",
+    tagline: {
+      de: "Jeder Ausbruch beginnt mit einem einzigen Fall.",
+      en: "Every outbreak starts with a single case.",
+    },
+    summary: {
+      de: "Das erste Spiel von Titan Games. Die geschlossene Beta steht bevor – registriere dich jetzt, sichere dir deinen Platz und exklusive Inhalte für Vorregistrierte.",
+      en: "The first game from Titan Games. The closed beta is coming – pre-register now to secure your spot and exclusive content for pre-registered players.",
+    },
+    description: {
+      de: [
+        "Am Anfang steht Patient Null. Was danach passiert, entscheidet sich in den ersten Stunden – und an dir.",
+        "Outbreak:Zero entsteht mit Fokus auf Atmosphäre, Spieltiefe und einer Community, die mitentscheidet. Jedes Feedback aus Alpha und Beta wird geprüft, und was das Spiel besser macht, kommt ins Spiel. Alle Vorregistrierten bekommen bevorzugt Zugang und exklusive Inhalte.",
+      ],
+      en: [
+        "It all starts with patient zero. What happens next is decided in the first few hours – and by you.",
+        "Outbreak:Zero is being built around atmosphere, depth and a community that has a real say. Every piece of feedback from the alpha and beta is reviewed, and whatever makes the game better goes into the game. Everyone who pre-registers gets priority access and exclusive content.",
+      ],
+    },
+    genre: { de: "Action / Survival", en: "Action / Survival" },
+    platforms: { de: ["PC (Windows)"], en: ["PC (Windows)"] },
+    releaseLabel: { de: "Termin folgt", en: "Date to be announced" },
     status: "preregistration",
     hero: "outbreak",
     theme: {
@@ -100,81 +126,136 @@ export const games: Game[] = [
       accent: "#F2C230",
       accentInk: "#141108",
     },
-    highlights: [
-      {
-        title: "Handgebaute Spielwelt",
-        text: "Jede Ecke ist von Hand gestaltet. Kein generisches Füllmaterial.",
-      },
-      {
-        title: "Mit der Community entwickelt",
-        text: "Feedback aus der Beta fließt direkt in die Entwicklung ein.",
-      },
-      {
-        title: "Einmal kaufen, für immer spielen",
-        text: "Keine Abos, keine versteckten Kosten. Der Download gehört dir.",
-      },
-      {
-        title: "Regelmäßige Updates",
-        text: "Devlogs und Patches erscheinen hier und in der Studio-Mail.",
-      },
-    ],
+    themeLight: {
+      bg: "#EEF0EB",
+      surface: "#E3E6E0",
+      line: "#C8CDC6",
+      fg: "#111518",
+      muted: "#4A545A",
+      accent: "#F2C230",
+      accentInk: "#141108",
+      accentText: "#7D5E00",
+    },
+    keywords: {
+      de: ["Outbreak:Zero", "Outbreak Zero", "Survival-Spiel", "Action-Survival", "PC-Spiel", "Indie-Spiel aus Deutschland", "Beta", "Vorregistrierung"],
+      en: ["Outbreak:Zero", "Outbreak Zero", "survival game", "action survival", "PC game", "indie game from Germany", "closed beta", "pre-registration"],
+    },
+    highlights: {
+      de: [
+        { title: "Handgebaute Spielwelt", text: "Jede Ecke ist von Hand gestaltet. Kein generisches Füllmaterial." },
+        { title: "Dein Feedback zählt", text: "Jedes Feedback wird geprüft. Was das Spiel sinnvoll besser macht, setzen wir ausnahmslos um." },
+        { title: "Exklusiv für Tester", text: "Vorregistrierte sowie Alpha- und Beta-Tester erhalten immer exklusive Inhalte." },
+        { title: "Einmal kaufen, für immer spielen", text: "Keine Abos, keine versteckten Kosten. Der Download gehört dir." },
+      ],
+      en: [
+        { title: "A hand-built world", text: "Every corner is crafted by hand. No generic filler." },
+        { title: "Your feedback counts", text: "Every piece of feedback is reviewed. Whatever genuinely improves the game, we implement – without exception." },
+        { title: "Exclusive for testers", text: "Pre-registered players and alpha and beta testers always get exclusive content." },
+        { title: "Buy once, play forever", text: "No subscriptions, no hidden costs. The download is yours." },
+      ],
+    },
     roadmap: [
       {
-        title: "Ankündigung",
-        text: "Outbreak:Zero wird als erstes Spiel von Titan Games vorgestellt.",
         state: "done",
+        title: { de: "Ankündigung", en: "Announcement" },
+        text: {
+          de: "Outbreak:Zero wird als erstes Spiel von Titan Games vorgestellt.",
+          en: "Outbreak:Zero is revealed as the first game from Titan Games.",
+        },
       },
       {
-        title: "Vorregistrierung",
-        text: "Die Liste für die geschlossene Beta ist offen.",
         state: "current",
+        title: { de: "Vorregistrierung", en: "Pre-registration" },
+        text: {
+          de: "Die Liste ist offen. Wer jetzt dabei ist, bekommt exklusive Inhalte.",
+          en: "The list is open. Everyone who joins now gets exclusive content.",
+        },
       },
       {
-        title: "Geschlossene Beta",
-        text: "Vorregistrierte bekommen eine Einladung per E-Mail und spielen eine frühe Version.",
         state: "upcoming",
+        title: { de: "Geschlossene Beta", en: "Closed beta" },
+        text: {
+          de: "Vorregistrierte bekommen eine Einladung per E-Mail, spielen eine frühe Version und gestalten das Spiel mit.",
+          en: "Pre-registered players get an email invitation, play an early build and help shape the game.",
+        },
       },
       {
-        title: "Release",
-        text: "Das Spiel erscheint und kann hier direkt heruntergeladen werden.",
         state: "upcoming",
+        title: { de: "Release", en: "Release" },
+        text: {
+          de: "Das Spiel erscheint und kann hier direkt heruntergeladen werden.",
+          en: "The game launches and can be downloaded right here.",
+        },
       },
     ],
-    faq: [
-      {
-        q: "Was ist die geschlossene Beta?",
-        a: "Ein Vorab-Zugang zu einer frühen Version des Spiels. Vorregistrierte bekommen bevorzugt eine Einladung, sobald die Beta startet.",
-      },
-      {
-        q: "Kostet die Vorregistrierung etwas?",
-        a: "Nein. Sie ist kostenlos und unverbindlich. Du kannst dich jederzeit über den Link in jeder E-Mail wieder austragen.",
-      },
-      {
-        q: "Wann erscheint das Spiel?",
-        a: "Den Termin geben wir zuerst den Vorregistrierten per E-Mail bekannt, danach hier auf der Seite.",
-      },
-      {
-        q: "Wo bekomme ich das Spiel nach dem Release?",
-        a: "Direkt hier auf der Spielseite, mit einem Klick als Download. Weitere Stores geben wir rechtzeitig bekannt.",
-      },
-      {
-        q: "Auf welchen Plattformen erscheint es?",
-        a: "Zuerst auf PC (Windows). Weitere Plattformen prüfen wir nach dem Release.",
-      },
-    ],
+    faq: {
+      de: [
+        {
+          q: "Was ist die geschlossene Beta?",
+          a: "Ein Vorab-Zugang zu einer frühen Version des Spiels. Vorregistrierte bekommen bevorzugt eine Einladung, sobald die Beta startet.",
+        },
+        {
+          q: "Was bekomme ich als Vorregistrierte:r oder Tester:in?",
+          a: "Vorregistrierte sowie Alpha- und Beta-Tester erhalten immer exklusive Inhalte, die es nur für sie gibt. Was genau, verraten wir rechtzeitig per E-Mail.",
+        },
+        {
+          q: "Wird mein Feedback wirklich umgesetzt?",
+          a: "Ja. Wir lesen und prüfen jedes Feedback. Alles, was das Spiel sinnvoll besser macht, setzen wir ausnahmslos um. Schreib uns an info@titan-games.de.",
+        },
+        {
+          q: "Kostet die Vorregistrierung etwas?",
+          a: "Nein. Sie ist kostenlos und unverbindlich. Du kannst dich jederzeit über den Link in jeder E-Mail wieder austragen.",
+        },
+        {
+          q: "Wann erscheint das Spiel?",
+          a: "Den Termin geben wir zuerst den Vorregistrierten per E-Mail bekannt, danach hier auf der Seite.",
+        },
+        {
+          q: "Wo bekomme ich das Spiel nach dem Release?",
+          a: "Direkt hier auf der Spielseite, mit einem Klick als Download. Weitere Stores geben wir rechtzeitig bekannt.",
+        },
+        {
+          q: "Auf welchen Plattformen erscheint es?",
+          a: "Zuerst auf PC (Windows). Weitere Plattformen prüfen wir nach dem Release.",
+        },
+      ],
+      en: [
+        {
+          q: "What is the closed beta?",
+          a: "Early access to a pre-release build of the game. Pre-registered players get priority invitations as soon as the beta starts.",
+        },
+        {
+          q: "What do I get for pre-registering or testing?",
+          a: "Pre-registered players and alpha and beta testers always receive exclusive content that is theirs alone. We'll reveal the details by email in good time.",
+        },
+        {
+          q: "Will my feedback actually be implemented?",
+          a: "Yes. We read and review every piece of feedback. Whatever genuinely makes the game better, we implement – without exception. Write to us at info@titan-games.de.",
+        },
+        {
+          q: "Does pre-registration cost anything?",
+          a: "No. It's free and non-binding. You can unsubscribe at any time via the link in every email.",
+        },
+        {
+          q: "When will the game be released?",
+          a: "We'll announce the date to pre-registered players by email first, then here on the site.",
+        },
+        {
+          q: "Where can I get the game after release?",
+          a: "Right here on the game page, as a one-click download. We'll announce any additional stores in good time.",
+        },
+        {
+          q: "Which platforms will it be on?",
+          a: "PC (Windows) first. We'll look at other platforms after release.",
+        },
+      ],
+    },
   },
 ];
 
 export function getGame(slug: string): Game | undefined {
   return games.find((g) => g.slug === slug);
 }
-
-export const statusLabel: Record<GameStatus, string> = {
-  announced: "Angekündigt",
-  preregistration: "Vorregistrierung offen",
-  beta: "Beta läuft",
-  released: "Erhältlich",
-};
 
 export function acceptsPreregistration(game: Game): boolean {
   return game.status === "preregistration" || game.status === "beta";
@@ -184,26 +265,31 @@ export function isDownloadable(game: Game): game is Game & { download: GameDownl
   return game.status === "released" && Boolean(game.download?.url);
 }
 
-export function formatBytes(bytes: number): string {
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  let i = 0;
-  let n = bytes;
-  while (n >= 1024 && i < units.length - 1) {
-    n /= 1024;
-    i++;
+const VARS: [keyof GameTheme, string][] = [
+  ["bg", "bg"],
+  ["surface", "surface"],
+  ["line", "line"],
+  ["fg", "fg"],
+  ["muted", "muted"],
+  ["accent", "accent"],
+  ["accentInk", "accent-ink"],
+  ["accentText", "accent-text"],
+];
+
+/**
+ * Inline-Style, der die Spielwelt auf einen Bereich legt – für beide Designs.
+ * Welche Farben gelten, entscheidet globals.css anhand von data-theme auf <html>.
+ */
+export function themeStyle(game: Pick<Game, "theme" | "themeLight">): CSSProperties {
+  const style: Record<string, string> = {};
+  for (const [key, name] of VARS) {
+    const dark = game.theme[key] ?? game.theme.accent;
+    const light = game.themeLight[key] ?? game.themeLight.accent;
+    style[`--gd-${name}`] = dark;
+    style[`--gl-${name}`] = light;
   }
-  return `${n.toLocaleString("de-DE", { maximumFractionDigits: n < 10 ? 1 : 0 })} ${units[i]}`;
+  return style as CSSProperties;
 }
 
-/** Inline-Style, der die Spielwelt (CSS-Variablen) auf einen Bereich legt */
-export function themeStyle(theme: GameTheme): CSSProperties {
-  return {
-    ["--g-bg" as string]: theme.bg,
-    ["--g-surface" as string]: theme.surface,
-    ["--g-line" as string]: theme.line,
-    ["--g-fg" as string]: theme.fg,
-    ["--g-muted" as string]: theme.muted,
-    ["--g-accent" as string]: theme.accent,
-    ["--g-accent-ink" as string]: theme.accentInk,
-  };
-}
+/** Kurzform: Text eines Spiels in einer Sprache */
+export const tr = <T,>(value: Loc<T>, lang: Lang): T => value[lang];

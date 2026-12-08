@@ -1,7 +1,7 @@
 # Titan Games – Studio-Website
 
 Die Website von Titan Games unter **titan-games.de**: Spiele, Vorregistrierung, Downloads
-und Neuigkeiten.
+und Neuigkeiten – auf Deutsch (`/`) und Englisch (`/en/`), mit hellem und dunklem Design.
 
 - **Technik:** Next.js (statischer Export), React, TypeScript, Tailwind CSS
 - **Hosting:** GitHub Pages, automatisch bei jedem Push auf den Hauptbranch
@@ -20,17 +20,42 @@ npm run check      # warnt, wenn Pflichtangaben fehlen
 
 Fast alles steht in drei Dateien. An den Komponenten musst du dafür nichts ändern.
 
-| Datei              | Inhalt                                                   |
-|--------------------|----------------------------------------------------------|
-| `lib/site.ts`      | Studio-Name, Kontaktadressen, Social-Links, Impressum    |
-| `content/games.ts` | Alle Spiele mit Status, Texten, Farben, Fahrplan, FAQ    |
-| `content/news.ts`  | Neuigkeiten und Devlogs                                  |
+| Datei              | Inhalt                                                                  |
+|--------------------|-------------------------------------------------------------------------|
+| `lib/site.ts`      | Name, Kontaktadressen, Social-Links, Impressum, Dienstleister, Google   |
+| `content/games.ts` | Alle Spiele mit Status, Texten, Farben (dunkel + hell), Fahrplan, FAQ   |
+| `content/news.ts`  | Neuigkeiten und Devlogs                                                 |
+
+Texte stehen immer in beiden Sprachen nebeneinander:
+
+```ts
+tagline: {
+  de: "Jeder Ausbruch beginnt mit einem einzigen Fall.",
+  en: "Every outbreak starts with a single case.",
+},
+```
+
+Texte, die auf vielen Seiten vorkommen (Navigation, Formular, Versprechen), stehen in
+`lib/i18n.ts` unter `ui`. Die Texte einer einzelnen Seite stehen oben in ihrer Datei unter
+`views/` (zum Beispiel `views/studio.tsx`), jeweils als `de` und `en`.
+
+### Aufbau
+
+| Ordner / Datei      | Inhalt                                                             |
+|---------------------|--------------------------------------------------------------------|
+| `app/(de)/`         | Deutsche Adressen (`/spiele/`, `/studio/` …)                        |
+| `app/(en)/en/`      | Englische Adressen (`/en/games/`, `/en/studio/` …)                  |
+| `views/`            | Die eigentlichen Seiten, gemeinsam für beide Sprachen               |
+| `lib/i18n.ts`       | Sprachen, Adressen beider Sprachen, gemeinsame Texte                |
+| `lib/seo.ts`        | Titel, hreflang, Open Graph und strukturierte Daten für Google      |
+| `lib/theme.ts`      | Helles/dunkles Design (Wahl wird im Browser gespeichert)            |
 
 ### Ein neues Spiel anlegen
 
 Einen Eintrag in `content/games.ts` ergänzen. Startseite, Spieleliste, die Seite
-`/spiele/<slug>/`, Navigation und Sitemap aktualisieren sich automatisch. Jedes Spiel
-bringt seine eigene Farbwelt mit (`theme`).
+`/spiele/<slug>/` bzw. `/en/games/<slug>/`, Navigation und Sitemap aktualisieren sich
+automatisch. Jedes Spiel bringt seine eigene Farbwelt mit: `theme` für das dunkle und
+`themeLight` für das helle Design.
 
 ### Status eines Spiels
 
@@ -64,8 +89,10 @@ download: {
 
 ### Bilder und Trailer
 
-- Screenshots nach `public/games/<slug>/` legen und in `media` eintragen. Die Galerie
-  erscheint automatisch.
+- Screenshots nach `public/games/<slug>/` legen und in `media` eintragen, mit
+  Bildbeschreibung in beiden Sprachen (`alt: { de: "…", en: "…" }`). Die Galerie erscheint
+  automatisch.
+- Vorschaubilder für soziale Netzwerke und App-Icons erzeugt `node scripts/make-images.js`.
 - Für den Trailer die YouTube-ID in `trailerYouTubeId` eintragen. Das Video wird erst nach
   einem Klick geladen, also datenschutzfreundlich.
 
@@ -82,7 +109,9 @@ Das Formular ist fertig, angeschlossen wird es später. Sobald das Backend läuf
 - **Studio-Ebene:** gebürstetes Titan (hell), Graphit als Schriftfarbe. Die Signatur sind
   die Anlauffarben von erhitztem Titan (Gold, Bronze, Violett, Blau): im Logo, als Linie
   über dem Footer und als Markierung der aktiven Navigation.
-- **Spiel-Ebene:** Jedes Spiel hat eine eigene dunkle Welt in seiner Farbe. Outbreak:Zero
+- **Hell und dunkel:** Oben rechts umschaltbar, sonst gilt die Einstellung des Geräts. Die
+  Studio-Farben sind CSS-Variablen (`app/globals.css`), der Footer bleibt immer dunkel.
+- **Spiel-Ebene:** Jedes Spiel hat eine eigene Welt in seiner Farbe, in beiden Designs. Outbreak:Zero
   hat eine interaktive Ausbruchs-Karte im Hero: Ein Klick setzt einen neuen Herd.
 - **Schrift:** Archivo als variable Schrift, selbst gehostet. Gestreckt für Überschriften,
   schmal für Metadaten.

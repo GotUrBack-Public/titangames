@@ -1,6 +1,5 @@
-import type { Game, GameDownload, Requirements, RoadmapStep } from "@/content/games";
-import { formatBytes } from "@/content/games";
-import { formatDate } from "@/content/news";
+import type { GameDownload, Requirements, RoadmapStep } from "@/content/games";
+import { formatBytes, formatDate, ui, type Lang } from "@/lib/i18n";
 
 /* ---------- Abschnittskopf innerhalb einer Spielwelt ---------- */
 
@@ -17,7 +16,8 @@ export function WorldHeading({ id, title, intro }: { id: string; title: string; 
 
 /* ---------- Fahrplan (echte Abfolge → nummeriert) ---------- */
 
-export function Roadmap({ steps }: { steps: RoadmapStep[] }) {
+export function Roadmap({ steps, lang }: { steps: RoadmapStep[]; lang: Lang }) {
+  const t = ui[lang].game;
   return (
     <ol className="grid gap-px overflow-hidden border border-g-line bg-g-line md:grid-cols-4">
       {steps.map((step, i) => {
@@ -25,7 +25,7 @@ export function Roadmap({ steps }: { steps: RoadmapStep[] }) {
         const done = step.state === "done";
         return (
           <li
-            key={step.title}
+            key={step.title.de}
             aria-current={current ? "step" : undefined}
             className={`relative bg-g-bg p-6 sm:p-7 ${current ? "bg-g-surface" : ""}`}
           >
@@ -34,14 +34,14 @@ export function Roadmap({ steps }: { steps: RoadmapStep[] }) {
               <span className={`w-expanded text-3xl font-extrabold tabular-nums ${done || current ? "text-g-fg" : "text-g-muted/50"}`}>
                 {i + 1}
               </span>
-              <span className={`meta ${current ? "text-g-accent" : done ? "text-g-fg/70" : "text-g-muted/70"}`}>
-                {done ? "Erledigt" : current ? "Jetzt" : step.when ?? "Als Nächstes"}
+              <span className={`meta ${current ? "text-g-accent-text" : done ? "text-g-fg/70" : "text-g-muted/70"}`}>
+                {done ? t.done : current ? t.now : step.when?.[lang] ?? t.next}
               </span>
             </div>
             <h3 className={`heading mt-6 text-lg ${step.state === "upcoming" ? "text-g-fg/70" : "text-g-fg"}`}>
-              {step.title}
+              {step.title[lang]}
             </h3>
-            <p className="mt-2 text-sm text-g-muted">{step.text}</p>
+            <p className="mt-2 text-sm text-g-muted">{step.text[lang]}</p>
           </li>
         );
       })}
@@ -51,7 +51,7 @@ export function Roadmap({ steps }: { steps: RoadmapStep[] }) {
 
 /* ---------- Highlights als Definitionsliste ---------- */
 
-export function Highlights({ items }: { items: Game["highlights"] }) {
+export function Highlights({ items }: { items: { title: string; text: string }[] }) {
   return (
     <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
       {items.map((h) => (
@@ -66,29 +66,30 @@ export function Highlights({ items }: { items: Game["highlights"] }) {
 
 /* ---------- 1-Klick-Download ---------- */
 
-export function DownloadPanel({ download, title }: { download: GameDownload; title: string }) {
+export function DownloadPanel({ download, title, lang }: { download: GameDownload; title: string; lang: Lang }) {
+  const t = ui[lang].game;
   return (
     <div className="grid gap-8 border border-g-line bg-g-surface p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
-        <p className="meta text-g-accent">Version {download.version}</p>
-        <p className="heading mt-2 text-2xl text-g-fg sm:text-3xl">{title} für {download.platform}</p>
+        <p className="meta text-g-accent-text">{t.version} {download.version}</p>
+        <p className="heading mt-2 text-2xl text-g-fg sm:text-3xl">{t.forPlatform(title, download.platform)}</p>
         <dl className="meta mt-6 grid grid-cols-2 gap-x-8 gap-y-3 text-g-muted sm:grid-cols-3">
           <div>
-            <dt>Größe</dt>
-            <dd className="text-g-fg">{formatBytes(download.sizeBytes)}</dd>
+            <dt>{t.size}</dt>
+            <dd className="text-g-fg">{formatBytes(download.sizeBytes, lang)}</dd>
           </div>
           <div>
-            <dt>Veröffentlicht</dt>
-            <dd className="text-g-fg">{formatDate(download.releasedAt)}</dd>
+            <dt>{t.published}</dt>
+            <dd className="text-g-fg">{formatDate(download.releasedAt, lang)}</dd>
           </div>
           <div>
-            <dt>Datei</dt>
+            <dt>{t.file}</dt>
             <dd className="break-all text-g-fg">{download.fileName}</dd>
           </div>
         </dl>
         {download.sha256 && (
           <details className="mt-5 text-sm text-g-muted">
-            <summary className="cursor-pointer text-g-fg/80 hover:text-g-fg">Prüfsumme anzeigen</summary>
+            <summary className="cursor-pointer text-g-fg/80 hover:text-g-fg">{t.checksum}</summary>
             <p className="mt-2 break-all font-mono text-xs">SHA-256: {download.sha256}</p>
           </details>
         )}
@@ -97,7 +98,7 @@ export function DownloadPanel({ download, title }: { download: GameDownload; tit
         <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
           <path d="M10 2v11m0 0-4.5-4.5M10 13l4.5-4.5M3 17h14" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
-        Herunterladen
+        {t.download}
       </a>
     </div>
   );
@@ -105,7 +106,8 @@ export function DownloadPanel({ download, title }: { download: GameDownload; tit
 
 /* ---------- Systemanforderungen ---------- */
 
-export function RequirementsTable({ req }: { req: Requirements }) {
+export function RequirementsTable({ req, lang }: { req: Requirements; lang: Lang }) {
+  const t = ui[lang].game;
   const keys = Array.from(new Set([...Object.keys(req.minimum), ...Object.keys(req.recommended ?? {})]));
   return (
     <div className="overflow-x-auto">
@@ -113,10 +115,10 @@ export function RequirementsTable({ req }: { req: Requirements }) {
         <thead>
           <tr className="border-b border-g-line text-g-fg">
             <th scope="col" className="meta py-3 pr-6 font-medium text-g-muted">
-              <span className="sr-only">Komponente</span>
+              <span className="sr-only">{t.component}</span>
             </th>
-            <th scope="col" className="meta py-3 pr-6">Minimum</th>
-            {req.recommended && <th scope="col" className="meta py-3">Empfohlen</th>}
+            <th scope="col" className="meta py-3 pr-6">{t.minimum}</th>
+            {req.recommended && <th scope="col" className="meta py-3">{t.recommended}</th>}
           </tr>
         </thead>
         <tbody>
@@ -135,11 +137,11 @@ export function RequirementsTable({ req }: { req: Requirements }) {
 
 /* ---------- FAQ ---------- */
 
-export function Faq({ items, tone = "world" }: { items: { q: string; a: string }[]; tone?: "world" | "studio" }) {
+export function Faq({ items, tone = "world" }: { items: readonly { q: string; a: string }[]; tone?: "world" | "studio" }) {
   const line = tone === "world" ? "border-g-line" : "border-graphite/15";
   const q = tone === "world" ? "text-g-fg" : "text-graphite";
   const a = tone === "world" ? "text-g-muted" : "text-titan-700";
-  const icon = tone === "world" ? "bg-g-accent" : "bg-graphite";
+  const icon = tone === "world" ? "bg-g-accent-text" : "bg-graphite";
   return (
     <div className={`border-t ${line}`}>
       {items.map((item) => (

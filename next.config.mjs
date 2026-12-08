@@ -15,6 +15,8 @@ const nextConfig = {
   trailingSlash: true,
   basePath,
   images: { unoptimized: true },
+  // zwei Root-Layouts (Deutsch/Englisch) → eine gemeinsame 404-Seite
+  experimental: { globalNotFound: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
