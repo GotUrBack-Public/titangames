@@ -1,0 +1,7 @@
+# Sicherheitslücke gefunden? Bitte melde sie vertraulich per E-Mail.
+# Found a security issue? Please report it privately by email.
+Contact: mailto:support@titan-games.de
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://titan-games.de/.well-known/security.txt
+Policy: https://titan-games.de/support/

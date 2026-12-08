@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Game } from "@/content/games";
-import { themeStyle } from "@/content/games";
+import { games, themeStyle } from "@/content/games";
 import type { NewsPost } from "@/content/news";
 import { formatDate, gamePath, paths, postPath, ui, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { GameTitle } from "./GameTitle";
 import { GermanyMark } from "./Wordmark";
+import { FeedbackForm } from "./FeedbackForm";
 
 /* ---------- Seitenkopf für Studio-Seiten ---------- */
 
@@ -254,5 +255,27 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
         ))}
       </ol>
     </nav>
+  );
+}
+
+/* ---------- Feedback-Formular als eigener Abschnitt (Studio, Support) ---------- */
+
+export function FeedbackSection({ lang, id = "feedback-formular" }: { lang: Lang; id?: string }) {
+  const t = ui[lang].feedback;
+  return (
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-16 border-t border-graphite/10 bg-titan-100">
+      <div className="page-x grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="meta text-titan-600">{t.eyebrow}</p>
+          <h2 id={`${id}-h`} className="heading mt-3 text-2xl sm:text-3xl">
+            {t.heading}
+          </h2>
+          <p className="mt-4 text-titan-700">{t.intro}</p>
+        </div>
+        <div className="lg:col-span-7 lg:col-start-6">
+          <FeedbackForm lang={lang} games={games.map((g) => ({ slug: g.slug, title: g.title }))} />
+        </div>
+      </div>
+    </section>
   );
 }

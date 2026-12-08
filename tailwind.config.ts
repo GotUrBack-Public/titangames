@@ -53,7 +53,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       fontSize: {
         // Klassische Skala (Bringhurst), Basis 17px

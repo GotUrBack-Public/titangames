@@ -1,9 +1,10 @@
 /**
  * Vorregistrierung für Spiele von Titan Games – Edge Function "preregister".
  *
- * Alle Aufrufe sind POST-Anfragen mit JSON:
+ * GET                          → { counts: { "<slug>": <bestätigte Vorregistrierungen> } } (5 Min. gecacht)
  *
- *   { action: "register", email, game, consent: true, lang: "de"|"en", source?, website? }
+ * POST mit JSON:
+ *   { action: "register", email, game, consent: true, lang: "de"|"en", tester?, source?, website? }
  *       → speichert die Anmeldung (noch unbestätigt) und schickt die Bestätigungs-Mail.
  *         Antwortet immer gleich, egal ob die Adresse schon bekannt ist (kein Auslesen möglich).
  *   { action: "confirm", token }
@@ -11,7 +12,7 @@
  *   { action: "unsubscribe", token }
  *       → löscht den Eintrag.
  *
- * Zusätzlich: POST ?unsubscribe=<token> (Ein-Klick-Abmeldung aus dem Mailprogramm, RFC 8058).
+ * POST ?unsubscribe=<token> → Ein-Klick-Abmeldung aus dem Mailprogramm (RFC 8058).
  *
  * Geheimnisse (Supabase → Edge Functions → Secrets):
  *   RESEND_API_KEY   – Pflicht, API-Schlüssel von Resend (nur "Sending access")
@@ -19,52 +20,35 @@
  * Optional: SITE_URL, MAIL_FROM, ALLOWED_ORIGINS (kommagetrennt), RESEND_API_URL
  */
 
-import postgres from "postgres";
-import { confirmMail, welcomeMail, type Lang, type Mail } from "./mail.ts";
+import {
+  cors,
+  db,
+  EMAIL_RE,
+  env,
+  foreignOrigin,
+  GAMES,
+  INFO,
+  json,
+  langOf,
+  newToken,
+  rateLimited,
+  readBody,
+  sendMail,
+  sha256,
+  SITE_URL,
+  SUPPORT,
+  type Body,
+  type Lang,
+} from "../_shared/common.ts";
+import { confirmMail, welcomeMail } from "./mail.ts";
 
-/* ---------------------------------------------------------------- Konfiguration */
-
-/** Spiele, für die man sich vorregistrieren kann (Slug → Name in der Mail). */
-export const GAMES: Record<string, string> = {
-  "outbreak-zero": "Outbreak:Zero",
-};
-
-const env = (k: string) => Deno.env.get(k)?.trim() || undefined;
-
-const SITE_URL = (env("SITE_URL") ?? "https://titan-games.de").replace(/\/+$/, "");
-// echtes Postfach als Absender (kein "noreply"): Antworten landen direkt beim Support
-const MAIL_FROM = env("MAIL_FROM") ?? "Titan Games <support@titan-games.de>";
-const REPLY_TO = "support@titan-games.de";
-const SUPPORT = "support@titan-games.de";
-const INFO = "info@titan-games.de";
-const RESEND_API_URL = (env("RESEND_API_URL") ?? "https://api.resend.com").replace(/\/+$/, "");
-
-const ALLOWED_ORIGINS = new Set([
-  "https://titan-games.de",
-  "https://www.titan-games.de",
-  "http://localhost:3000",
-  ...(env("ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean),
-]);
+export { GAMES };
 
 /** Missbrauchsschutz */
 const LIMIT_PER_IP_PER_HOUR = 6;
 const LIMIT_TOTAL_PER_HOUR = 300;
 const RESEND_COOLDOWN = "2 minutes"; // frühestens dann eine neue Bestätigungs-Mail an dieselbe Adresse
 const CONFIRM_VALID = "7 days";
-
-/* ---------------------------------------------------------------- Datenbank */
-
-let sql: ReturnType<typeof postgres> | undefined;
-function db() {
-  if (!sql) {
-    const url = env("SUPABASE_DB_URL");
-    if (!url) throw new Error("SUPABASE_DB_URL fehlt");
-    sql = postgres(url, { prepare: false, max: 2, idle_timeout: 20, connect_timeout: 10 });
-  }
-  return sql;
-}
-
-/* ---------------------------------------------------------------- Hilfen */
 
 const text = {
   de: {
@@ -85,51 +69,8 @@ const text = {
   },
 } as const;
 
-const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function cors(req: Request): Record<string, string> {
-  const origin = req.headers.get("origin");
-  const h: Record<string, string> = { Vary: "Origin" };
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
-    h["Access-Control-Allow-Origin"] = origin;
-    h["Access-Control-Allow-Methods"] = "POST, OPTIONS";
-    h["Access-Control-Allow-Headers"] = "content-type";
-    h["Access-Control-Max-Age"] = "86400";
-  }
-  return h;
-}
-
-function json(req: Request, status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors(req), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-  });
-}
-
-async function sha256(input: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function newToken(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function clientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") ?? req.headers.get("cf-connecting-ip") ?? "unknown";
-}
-
-/** IP nur als Hash mit geheimem Salz und Tagesdatum – lässt sich nicht zurückrechnen. */
-async function ipHash(req: Request): Promise<string> {
-  const pepper = env("SUPABASE_SERVICE_ROLE_KEY") ?? env("SUPABASE_DB_URL") ?? "";
-  const day = new Date().toISOString().slice(0, 10);
-  return await sha256(`${pepper}|${day}|${clientIp(req)}`);
-}
 
 const pathFor = {
   confirm: { de: "/bestaetigen/", en: "/en/confirm/" },
@@ -144,43 +85,20 @@ const functionUrl = (req: Request) => {
   return base ? `${base.replace(/\/+$/, "")}/functions/v1/preregister` : `${u.origin}${u.pathname}`;
 };
 
-async function sendMail(to: string, mail: Mail, headers?: Record<string, string>): Promise<boolean> {
-  const key = env("RESEND_API_KEY");
-  if (!key) {
-    console.error("RESEND_API_KEY fehlt");
-    return false;
-  }
-  try {
-    const res = await fetch(`${RESEND_API_URL}/emails`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: MAIL_FROM,
-        to: [to],
-        reply_to: REPLY_TO,
-        subject: mail.subject,
-        html: mail.html,
-        text: mail.text,
-        headers,
-      }),
-    });
-    if (!res.ok) {
-      console.error("Resend-Fehler", res.status, (await res.text()).slice(0, 300));
-      return false;
-    }
-    return true;
-  } catch (e) {
-    console.error("Resend nicht erreichbar", e);
-    return false;
-  }
-}
-
 /* ---------------------------------------------------------------- Aktionen */
 
-type Body = Record<string, unknown>;
+async function counts(req: Request): Promise<Response> {
+  const rows = await db()<{ game: string; n: number }[]>`
+    select game, count(*)::int as n from public.preregistrations
+    where confirmed_at is not null group by game`;
+  const result: Record<string, number> = {};
+  for (const slug of Object.keys(GAMES)) result[slug] = 0;
+  for (const r of rows) if (Object.hasOwn(GAMES, r.game)) result[r.game] = r.n;
+  return json(req, 200, { counts: result }, "public, max-age=300");
+}
 
 async function register(req: Request, body: Body): Promise<Response> {
-  const lang: Lang = body.lang === "en" ? "en" : "de";
+  const lang: Lang = langOf(body.lang);
   const t = text[lang];
 
   // Honeypot: unsichtbares Feld, das nur Bots ausfüllen → so tun, als wäre alles gut
@@ -194,35 +112,35 @@ async function register(req: Request, body: Body): Promise<Response> {
   const game = typeof body.game === "string" ? body.game : "";
   if (!Object.hasOwn(GAMES, game)) return json(req, 400, { message: t.game });
   const source = typeof body.source === "string" ? body.source.slice(0, 32) : "website";
+  const tester = body.tester === true;
 
   const sql = db();
 
-  // Aufräumen: Rate-Limit-Einträge nach 24 h, unbestätigte Anmeldungen nach 7 Tagen
-  await sql`delete from public.preregistration_attempts where created_at < now() - interval '24 hours'`;
+  // Aufräumen: unbestätigte Anmeldungen nach 7 Tagen
   await sql`delete from public.preregistrations
             where confirmed_at is null and confirm_sent_at < now() - ${CONFIRM_VALID}::interval`;
 
-  // Rate-Limit pro IP und insgesamt (schützt auch das Mail-Kontingent)
-  const ip = await ipHash(req);
-  const [{ mine, total }] = await sql<{ mine: number; total: number }[]>`
-    select count(*) filter (where ip_hash = ${ip})::int as mine, count(*)::int as total
-    from public.preregistration_attempts where created_at > now() - interval '1 hour'`;
-  if (mine >= LIMIT_PER_IP_PER_HOUR || total >= LIMIT_TOTAL_PER_HOUR) {
+  if (await rateLimited(req, "prereg", LIMIT_PER_IP_PER_HOUR, LIMIT_TOTAL_PER_HOUR)) {
     return json(req, 429, { message: t.rate });
   }
-  await sql`insert into public.preregistration_attempts (ip_hash) values (${ip})`;
+
+  // Bereits bestätigte Adresse: nur den Tester-Wunsch übernehmen (nie zurücksetzen), keine Mail.
+  if (tester) {
+    await sql`update public.preregistrations set wants_testing = true
+              where email = ${email} and game = ${game} and confirmed_at is not null`;
+  }
 
   // Neu anlegen – oder bei unbestätigter Adresse einen neuen Link schicken (frühestens nach 2 Minuten).
-  // Bereits bestätigte Adressen bleiben unverändert und bekommen keine Mail.
   const token = newToken();
   const tokenHash = await sha256(token);
   const rows = await sql<{ id: number; inserted: boolean }[]>`
-    insert into public.preregistrations (email, game, lang, source, confirm_token_hash)
-    values (${email}, ${game}, ${lang}, ${source}, ${tokenHash})
+    insert into public.preregistrations (email, game, lang, source, confirm_token_hash, wants_testing)
+    values (${email}, ${game}, ${lang}, ${source}, ${tokenHash}, ${tester})
     on conflict (email, game) do update
       set confirm_token_hash = excluded.confirm_token_hash,
           lang = excluded.lang,
           source = excluded.source,
+          wants_testing = preregistrations.wants_testing or excluded.wants_testing,
           consent_at = now(),
           confirm_sent_at = now()
       where preregistrations.confirmed_at is null
@@ -249,20 +167,30 @@ async function confirm(req: Request, body: Body): Promise<Response> {
   const sql = db();
   const tokenHash = await sha256(token);
   const [row] = await sql<
-    { id: number; email: string; game: string; lang: Lang; confirmed_at: Date | null; expired: boolean; unsubscribe_token: string }[]
+    {
+      id: number;
+      email: string;
+      game: string;
+      lang: Lang;
+      confirmed_at: Date | null;
+      expired: boolean;
+      unsubscribe_token: string;
+      wants_testing: boolean;
+    }[]
   >`
-    select id, email, game, lang, confirmed_at, unsubscribe_token,
+    select id, email, game, lang, confirmed_at, unsubscribe_token, wants_testing,
            (confirmed_at is null and confirm_sent_at < now() - ${CONFIRM_VALID}::interval) as expired
     from public.preregistrations where confirm_token_hash = ${tokenHash}`;
 
   if (!row || row.expired) return json(req, 404, { status: "invalid" });
   const gameName = GAMES[row.game] ?? row.game;
-  if (row.confirmed_at) return json(req, 200, { status: "already", game: row.game, gameName });
+  const result = { game: row.game, gameName, tester: row.wants_testing };
+  if (row.confirmed_at) return json(req, 200, { status: "already", ...result });
 
   const updated = await sql`
     update public.preregistrations set confirmed_at = now()
     where id = ${row.id} and confirmed_at is null returning id`;
-  if (updated.length === 0) return json(req, 200, { status: "already", game: row.game, gameName });
+  if (updated.length === 0) return json(req, 200, { status: "already", ...result });
 
   const unsubscribeUrl = `${SITE_URL}${pathFor.unsubscribe[row.lang]}?token=${row.unsubscribe_token}`;
   const oneClick = `${functionUrl(req)}?unsubscribe=${row.unsubscribe_token}`;
@@ -277,11 +205,12 @@ async function confirm(req: Request, body: Body): Promise<Response> {
       site: SITE_URL,
       support: SUPPORT,
       info: INFO,
+      tester: row.wants_testing,
     }),
-    { "List-Unsubscribe": `<${oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    { headers: { "List-Unsubscribe": `<${oneClick}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } },
   );
 
-  return json(req, 200, { status: "confirmed", game: row.game, gameName });
+  return json(req, 200, { status: "confirmed", ...result });
 }
 
 async function unsubscribe(req: Request, token: string): Promise<Response> {
@@ -296,27 +225,18 @@ async function unsubscribe(req: Request, token: string): Promise<Response> {
 
 export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
-  if (req.method !== "POST") return json(req, 405, { message: "Method not allowed" });
-
-  // Fremde Websites dürfen die Funktion nicht aus dem Browser aufrufen
-  const origin = req.headers.get("origin");
-  if (origin && !ALLOWED_ORIGINS.has(origin)) return json(req, 403, { message: "Forbidden" });
+  if (foreignOrigin(req)) return json(req, 403, { message: "Forbidden" });
 
   try {
+    if (req.method === "GET") return await counts(req);
+    if (req.method !== "POST") return json(req, 405, { message: "Method not allowed" });
+
     // Ein-Klick-Abmeldung aus dem Mailprogramm (List-Unsubscribe-Post)
     const oneClick = new URL(req.url).searchParams.get("unsubscribe");
     if (oneClick) return await unsubscribe(req, oneClick);
 
-    const raw = await req.text();
-    if (raw.length > 4096) return json(req, 413, { message: "Payload too large" });
-    let body: Body;
-    try {
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error();
-      body = parsed as Body;
-    } catch {
-      return json(req, 400, { message: "Invalid JSON" });
-    }
+    const body = await readBody(req, 4096);
+    if (body instanceof Response) return body;
 
     switch (body.action ?? "register") {
       case "register":
@@ -330,6 +250,6 @@ export async function handler(req: Request): Promise<Response> {
     }
   } catch (e) {
     console.error("Unerwarteter Fehler", e);
-    return json(req, 500, { message: text.de.generic + " / " + text.en.generic });
+    return json(req, 500, { message: `${text.de.generic} / ${text.en.generic}` });
   }
 }

@@ -227,7 +227,8 @@ export function PrivacyView({ lang }: { lang: Lang }) {
               <h2>Vorregistrierung und E-Mails</h2>
               <p>
                 Wenn du dich für ein Spiel vorregistrierst, verarbeiten wir deine E-Mail-Adresse, das gewählte Spiel,
-                deine Sprache und den Zeitpunkt deiner Einwilligung. Du bekommst zuerst eine Bestätigungs-Mail
+                deine Sprache, den Zeitpunkt deiner Einwilligung und – falls du den Haken setzt – deinen Wunsch, Alpha-
+                oder Beta-Tester zu werden. Du bekommst zuerst eine Bestätigungs-Mail
                 (Double-Opt-in); erst nach deinem Klick auf den Link darin wirst du in die Liste aufgenommen. Wir
                 nutzen die Adresse ausschließlich, um dich über das Spiel zu informieren – etwa zu Alpha, Beta,
                 exklusiven Inhalten, Release und Neuigkeiten.
@@ -277,7 +278,26 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 den Klick (Art. 6 Abs. 1 lit. a DSGVO).
               </p>
 
-              <h2>E-Mail-Kontakt und Feedback</h2>
+              <h2>Feedback-Formular</h2>
+              <p>
+                Über das Feedback-Formular schickst du uns die Art deiner Nachricht, optional ein Spiel, deinen Text
+                und – nur wenn du möchtest – deine E-Mail-Adresse für Rückfragen; außerdem die Seite, auf der du das
+                Formular abgeschickt hast. Wir speichern das bei Supabase (Frankfurt) und leiten es per E-Mail über
+                Resend an {site.contact.info} weiter, um dein Feedback zu bearbeiten und das Spiel zu verbessern
+                (Art. 6 Abs. 1 lit. f DSGVO, bei Fragen zu deinem Konto oder Kauf lit. b). Zum Schutz vor Missbrauch
+                speichern wir wie bei der Vorregistrierung einen Hashwert deiner IP-Adresse für höchstens 24 Stunden.
+                Feedback löschen wir spätestens nach 12 Monaten automatisch.
+              </p>
+
+              <h2>Zähler und Teilen-Buttons</h2>
+              <p>
+                Der Zähler „bereits vorregistriert“ wird beim Laden der Seite von unserem Server bei Supabase abgerufen
+                und enthält nur die Gesamtzahl – keine Daten über dich. Die Teilen-Buttons sind einfache Links: Erst
+                wenn du auf einen Dienst wie WhatsApp oder X klickst, wird dessen Seite geöffnet und es gelten dessen
+                Datenschutzbestimmungen.
+              </p>
+
+              <h2>E-Mail-Kontakt</h2>
               <p>
                 Wenn du uns schreibst – etwa an {site.contact.support} oder mit Feedback und Bewerbungen an{" "}
                 {site.contact.info} –, verarbeiten wir deine Nachricht und Kontaktdaten, um deine Anfrage zu
@@ -330,8 +350,8 @@ export function PrivacyView({ lang }: { lang: Lang }) {
 
               <h2>Pre-registration and emails</h2>
               <p>
-                When you pre-register for a game, we process your email address, the selected game, your language and
-                the time of your consent. You first receive a confirmation email (double opt-in); you are only added to
+                When you pre-register for a game, we process your email address, the selected game, your language, the
+                time of your consent and – if you tick the box – your wish to become an alpha or beta tester. You first receive a confirmation email (double opt-in); you are only added to
                 the list after clicking the link inside. We use your address solely to keep you informed about the game
                 – for example about the alpha, beta, exclusive content, release and news.
               </p>
@@ -376,7 +396,24 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 transferred to Google. The legal basis is your consent given by clicking (Art. 6(1)(a) GDPR).
               </p>
 
-              <h2>Email contact and feedback</h2>
+              <h2>Feedback form</h2>
+              <p>
+                With the feedback form you send us the type of your message, optionally a game, your text and – only if
+                you want – your email address for follow-up questions, plus the page you sent the form from. We store
+                this with Supabase (Frankfurt) and forward it by email via Resend to {site.contact.info} in order to
+                handle your feedback and improve the game (Art. 6(1)(f) GDPR, or (b) for questions about your account or
+                a purchase). As with pre-registration, we store a hash of your IP address for no more than 24 hours to
+                prevent abuse. Feedback is deleted automatically after 12 months at the latest.
+              </p>
+
+              <h2>Counter and share buttons</h2>
+              <p>
+                The “already pre-registered” counter is loaded from our server at Supabase when the page loads and only
+                contains the total number – no data about you. The share buttons are plain links: only when you click a
+                service such as WhatsApp or X is its page opened, and its privacy policy applies.
+              </p>
+
+              <h2>Email contact</h2>
               <p>
                 When you write to us – for example to {site.contact.support}, or with feedback and job applications to{" "}
                 {site.contact.info} – we process your message and contact details to handle your request (Art. 6(1)(b)

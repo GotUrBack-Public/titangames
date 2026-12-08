@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyFacts, PageIntro, Promises } from "@/components/StudioBlocks";
+import { CompanyFacts, FeedbackSection, PageIntro, Promises } from "@/components/StudioBlocks";
 import { GermanyMark } from "@/components/Wordmark";
 import { paths, ui, type Lang } from "@/lib/i18n";
 import { graph, homeCrumb, ldBreadcrumbs, ldWebPage, pageMetadata } from "@/lib/seo";
@@ -108,6 +108,8 @@ export function StudioView({ lang }: { lang: Lang }) {
           <Promises lang={lang} id="versprechen-studio" />
         </div>
       </section>
+
+      <FeedbackSection lang={lang} />
 
       <section id="unternehmen" aria-labelledby="company-h" className="scroll-mt-16 bg-titan-50">
         <div className="page-x grid gap-10 py-20 sm:py-28 lg:grid-cols-12">

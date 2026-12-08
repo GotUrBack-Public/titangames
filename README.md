@@ -120,7 +120,18 @@ Hauptbranch spielt Supabase neue Migrationen und die Funktion automatisch ein.
 `supabase/functions/preregister/handler.ts` ergänzen (zusätzlich zu `content/games.ts`).
 
 **Einträge ansehen:** Supabase → Table Editor → `preregistrations`. Bestätigt ist, wer bei
-`confirmed_at` ein Datum hat. Unbestätigte Einträge werden nach 7 Tagen automatisch gelöscht.
+`confirmed_at` ein Datum hat, `wants_testing` zeigt Tester-Interesse. Unbestätigte Einträge werden
+nach 7 Tagen automatisch gelöscht. Die Übersicht pro Spiel (bestätigt, Tester, neu in 7/30 Tagen)
+steht in **`preregistration_stats`**.
+
+**Zähler:** Auf der Spielseite steht „1.234 bereits vorregistriert“ (nur bestätigte). Unter
+`preregCounterMin` in `lib/site.ts` (Standard 50) steht stattdessen „Sei unter den Ersten“.
+
+**Feedback-Formular** (Studio- und Support-Seite): landet in Supabase in der Tabelle `feedback`
+und als Mail bei info@titan-games.de – mit Antwortadresse, falls angegeben. Bearbeitetes
+Feedback kannst du mit einem Datum in `handled_at` markieren. Code: `supabase/functions/feedback/`.
+
+**RSS:** `/neuigkeiten/feed.xml` und `/en/news/feed.xml` entstehen automatisch aus `content/news.ts`.
 
 **Geheime Schlüssel** stehen nur in Supabase unter Edge Functions → Secrets
 (`RESEND_API_KEY`), nie im Code.

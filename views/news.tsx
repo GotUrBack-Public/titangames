@@ -6,6 +6,8 @@ import { NewsList, PageIntro } from "@/components/StudioBlocks";
 import { formatDate, gamePath, paths, postPath, ui, type Lang } from "@/lib/i18n";
 import { graph, homeCrumb, ldArticle, ldBreadcrumbs, ldWebPage, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "./shell";
+import { asset } from "@/lib/asset";
+import { feedPath } from "@/lib/rss";
 
 const copy = {
   de: {
@@ -33,6 +35,11 @@ export function NewsView({ lang }: { lang: Lang }) {
     <>
       <PageIntro title={c.title}>
         <p>{c.intro}</p>
+        <p className="mt-4 text-base">
+          <a href={asset(feedPath[lang])} className="link-underline font-semibold text-graphite">
+            {lang === "de" ? "RSS-Feed abonnieren" : "Subscribe via RSS"}
+          </a>
+        </p>
       </PageIntro>
       <section aria-label={c.list} className="bg-titan-50">
         <div className="page-x py-16 sm:py-24">

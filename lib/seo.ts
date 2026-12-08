@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { feedPath } from "./rss";
 import type { Game } from "@/content/games";
 import { isDownloadable } from "@/content/games";
 import type { NewsPost } from "@/content/news";
@@ -46,6 +47,7 @@ export function pageMetadata(input: PageMetaInput): Metadata {
         [htmlLang.en]: path.en,
         "x-default": path.de,
       },
+      types: { "application/rss+xml": [{ url: feedPath[lang], title: `${site.name} – ${lang === "de" ? "Neuigkeiten" : "News"}` }] },
     },
     openGraph: {
       type: input.ogType ?? "website",

@@ -18,6 +18,8 @@ export type PreregisterInput = {
   game: string;
   consent: boolean;
   lang: Lang;
+  /** möchte Alpha-/Beta-Tester werden */
+  tester?: boolean;
   /** Honeypot – bleibt bei Menschen leer */
   website?: string;
 };
@@ -61,6 +63,7 @@ export async function preregister(input: PreregisterInput): Promise<PreregisterR
       // Sprache der Bestätigungs-Mail
       lang: input.lang,
       source: "website",
+      tester: input.tester === true,
       website: input.website ?? "",
     });
     if (res.ok) return { status: "ok" };
@@ -79,16 +82,21 @@ export async function preregister(input: PreregisterInput): Promise<PreregisterR
 }
 
 export type OptinResult =
-  | { status: "confirmed" | "already" | "unsubscribed"; game?: string; gameName?: string }
+  | { status: "confirmed" | "already" | "unsubscribed"; game?: string; gameName?: string; tester?: boolean }
   | { status: "invalid" }
   | { status: "error" };
 
 async function optin(body: Record<string, unknown>): Promise<OptinResult> {
   try {
     const res = await post(body);
-    const data = (await res.json().catch(() => ({}))) as { status?: string; game?: string; gameName?: string };
+    const data = (await res.json().catch(() => ({}))) as {
+      status?: string;
+      game?: string;
+      gameName?: string;
+      tester?: boolean;
+    };
     if (res.ok && (data.status === "confirmed" || data.status === "already" || data.status === "unsubscribed")) {
-      return { status: data.status, game: data.game, gameName: data.gameName };
+      return { status: data.status, game: data.game, gameName: data.gameName, tester: data.tester };
     }
     if (res.status === 400 || res.status === 404) return { status: "invalid" };
     return { status: "error" };
@@ -99,3 +107,17 @@ async function optin(body: Record<string, unknown>): Promise<OptinResult> {
 
 export const confirmPreregistration = (token: string) => optin({ action: "confirm", token });
 export const unsubscribePreregistration = (token: string) => optin({ action: "unsubscribe", token });
+
+/* ---------------------------------------------------------------- Zähler */
+
+let countsPromise: Promise<Record<string, number> | null> | null = null;
+
+/** Bestätigte Vorregistrierungen pro Spiel (einmal pro Seitenaufruf geladen, Server cacht 5 Minuten). */
+export function fetchPreregCounts(): Promise<Record<string, number> | null> {
+  if (!preregistrationConnected) return Promise.resolve(null);
+  countsPromise ??= fetch(ENDPOINT, { method: "GET" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { counts?: Record<string, number> } | null) => d?.counts ?? null)
+    .catch(() => null);
+  return countsPromise;
+}
