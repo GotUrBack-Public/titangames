@@ -13,7 +13,7 @@ function V({ value, label }: { value: string; label: string }) {
 
 const l = site.legal;
 const cityLine = [l.postalCode, l.city].filter(Boolean).join(" ");
-const addressLine = (de: boolean) => [l.region, de ? l.country : "Germany"].join(", ");
+const addressLine = (de: boolean) => (de ? `${l.region}, ${l.country}` : `${l.regionEn}, Germany`);
 
 /* ===================================================================== */
 /* Impressum / Legal notice                                              */

@@ -54,6 +54,7 @@ export const site = {
     postalCode: "", // z. B. "63739"
     city: "", // z. B. "Aschaffenburg"
     region: "Bayern",
+    regionEn: "Bavaria",
     regionCode: "BY",
     country: "Deutschland",
     countryCode: "DE",
