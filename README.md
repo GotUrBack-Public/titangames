@@ -1,0 +1,89 @@
+# Titan Games – Studio-Website
+
+Die Website von Titan Games unter **titangames.store**: Spiele, Vorregistrierung, Downloads
+und Neuigkeiten.
+
+- **Technik:** Next.js (statischer Export), React, TypeScript, Tailwind CSS
+- **Hosting:** GitHub Pages, automatisch bei jedem Push auf den Hauptbranch
+- **Live schalten:** siehe [`docs/LIVEGANG.md`](docs/LIVEGANG.md)
+
+## Lokal starten
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # erzeugt den Ordner out/
+npm run check      # warnt, wenn Pflichtangaben fehlen
+```
+
+## Inhalte pflegen
+
+Fast alles steht in drei Dateien. An den Komponenten musst du dafür nichts ändern.
+
+| Datei              | Inhalt                                                   |
+|--------------------|----------------------------------------------------------|
+| `lib/site.ts`      | Studio-Name, Kontaktadressen, Social-Links, Impressum    |
+| `content/games.ts` | Alle Spiele mit Status, Texten, Farben, Fahrplan, FAQ    |
+| `content/news.ts`  | Neuigkeiten und Devlogs                                  |
+
+### Ein neues Spiel anlegen
+
+Einen Eintrag in `content/games.ts` ergänzen. Startseite, Spieleliste, die Seite
+`/spiele/<slug>/`, Navigation und Sitemap aktualisieren sich automatisch. Jedes Spiel
+bringt seine eigene Farbwelt mit (`theme`).
+
+### Status eines Spiels
+
+| `status`          | Was die Seite zeigt                                 |
+|-------------------|-----------------------------------------------------|
+| `announced`       | Spielseite ohne Formular                            |
+| `preregistration` | Vorregistrierungs-Formular                          |
+| `beta`            | Formular, Hinweis „Beta läuft“                      |
+| `released`        | 1-Klick-Download, sobald `download` ausgefüllt ist  |
+
+### Ein Spiel veröffentlichen
+
+1. Die Datei hochladen, zum Beispiel in Cloudflare R2. Damit der Klick direkt den Download
+   startet, die Datei mit dem Header `Content-Disposition: attachment` ausliefern.
+2. In `content/games.ts` setzen:
+
+```ts
+status: "released",
+download: {
+  url: "https://downloads.titangames.store/outbreak-zero/1.0.0/OutbreakZero-Setup.exe",
+  fileName: "OutbreakZero-Setup.exe",
+  sizeBytes: 8_400_000_000,
+  version: "1.0.0",
+  platform: "Windows",
+  releasedAt: "2027-03-14",
+  sha256: "…", // optional
+},
+```
+
+3. Committen und pushen. Ein paar Minuten später ist der Download live.
+
+### Bilder und Trailer
+
+- Screenshots nach `public/games/<slug>/` legen und in `media` eintragen. Die Galerie
+  erscheint automatisch.
+- Für den Trailer die YouTube-ID in `trailerYouTubeId` eintragen. Das Video wird erst nach
+  einem Klick geladen, also datenschutzfreundlich.
+
+## Vorregistrierung und Backend
+
+Das Formular ist fertig, angeschlossen wird es später. Sobald das Backend läuft, unter
+**Settings → Secrets and variables → Actions → Variables** die Variable
+`NEXT_PUBLIC_PREREG_ENDPOINT` setzen. Welche Schnittstelle erwartet wird, steht in
+`lib/preregister.ts`. Bis dahin zeigt das Formular den Hinweis, dass die Anmeldung in Kürze
+öffnet, und speichert nichts.
+
+## Design
+
+- **Studio-Ebene:** gebürstetes Titan (hell), Graphit als Schriftfarbe. Die Signatur sind
+  die Anlauffarben von erhitztem Titan (Gold, Bronze, Violett, Blau): im Logo, als Linie
+  über dem Footer und als Markierung der aktiven Navigation.
+- **Spiel-Ebene:** Jedes Spiel hat eine eigene dunkle Welt in seiner Farbe. Outbreak:Zero
+  hat eine interaktive Ausbruchs-Karte im Hero: Ein Klick setzt einen neuen Herd.
+- **Schrift:** Archivo als variable Schrift, selbst gehostet. Gestreckt für Überschriften,
+  schmal für Metadaten.
+- Barrierearm: Tastatur-Fokus, „Zum Inhalt springen“, reduzierte Bewegung wird respektiert.

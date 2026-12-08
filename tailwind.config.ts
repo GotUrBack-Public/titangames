@@ -1,52 +1,62 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Titan Games – Design-Tokens
+ *
+ * Studio-Ebene: gebürstetes Titan (hell) + Graphit (Tinte).
+ * Signatur: die Anlauffarben von erhitztem Titan (Gold → Bronze → Violett → Blau).
+ * Spiel-Ebene: jedes Spiel bringt seine eigene Welt über CSS-Variablen mit
+ * (siehe `--g-*` in globals.css und `theme` in content/games.ts).
+ */
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./lib/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}"],
   theme: {
+    screens: { sm: "640px", md: "800px", lg: "1080px", xl: "1320px" },
     extend: {
       colors: {
-        // Studio palette — tweak to match your brand.
-        ink: {
-          950: "#07070b",
-          900: "#0b0b12",
-          800: "#12121c",
-          700: "#1a1a28",
+        titan: {
+          50: "#F1F3F4",
+          100: "#E6E9EB",
+          200: "#D5D9DC",
+          300: "#BCC2C6",
+          600: "#59626A",
+          700: "#3E464D",
         },
-        brand: {
-          DEFAULT: "#7c5cff",
-          glow: "#a78bff",
-          accent: "#22d3ee",
+        graphite: "#1A1E22",
+        heat: {
+          gold: "#CFA243",
+          bronze: "#A85E36",
+          violet: "#5E46A0",
+          blue: "#2B67B0",
+        },
+        g: {
+          bg: "color-mix(in srgb, var(--g-bg) calc(<alpha-value> * 100%), transparent)",
+          surface: "color-mix(in srgb, var(--g-surface) calc(<alpha-value> * 100%), transparent)",
+          line: "color-mix(in srgb, var(--g-line) calc(<alpha-value> * 100%), transparent)",
+          fg: "color-mix(in srgb, var(--g-fg) calc(<alpha-value> * 100%), transparent)",
+          muted: "color-mix(in srgb, var(--g-muted) calc(<alpha-value> * 100%), transparent)",
+          accent: "color-mix(in srgb, var(--g-accent) calc(<alpha-value> * 100%), transparent)",
+          "accent-ink": "color-mix(in srgb, var(--g-accent-ink) calc(<alpha-value> * 100%), transparent)",
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
       },
-      boxShadow: {
-        glow: "0 0 40px -8px rgba(124, 92, 255, 0.55)",
+      fontSize: {
+        // Klassische Skala (Bringhurst), Basis 17px
+        xs: ["0.8125rem", { lineHeight: "1.45" }],
+        sm: ["0.9375rem", { lineHeight: "1.55" }],
+        base: ["1.0625rem", { lineHeight: "1.65" }],
+        lg: ["1.3125rem", { lineHeight: "1.5" }],
+        xl: ["1.625rem", { lineHeight: "1.3" }],
+        "2xl": ["2.125rem", { lineHeight: "1.15" }],
+        "3xl": ["2.75rem", { lineHeight: "1.05" }],
+        "4xl": ["3.75rem", { lineHeight: "1" }],
+        "5xl": ["5.25rem", { lineHeight: "0.95" }],
       },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        "fade-up": "fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both",
-        marquee: "marquee 32s linear infinite",
+      maxWidth: { prose: "38rem", page: "84rem" },
+      backgroundImage: {
+        heat: "linear-gradient(90deg, #CFA243 0%, #A85E36 34%, #5E46A0 68%, #2B67B0 100%)",
       },
     },
   },

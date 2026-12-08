@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@import url("../node_modules/@fontsource-variable/archivo/wdth.css");
+html,body{margin:0}
+body{width:1200px;height:630px;background:#0F1316;color:#ECEEE9;font-family:"Archivo Variable";position:relative;overflow:hidden}
+canvas{position:absolute;inset:0}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0F1316 0%,rgba(15,19,22,.85) 40%,rgba(15,19,22,0) 75%)}
+.c{position:absolute;left:72px;bottom:72px;right:72px}
+.brand{display:flex;align-items:center;gap:16px;font-stretch:125%;font-weight:800;font-size:30px;letter-spacing:-.02em}
+h1{margin:36px 0 0;font-stretch:125%;font-weight:800;font-size:104px;line-height:.92;letter-spacing:-.035em}
+p{margin:22px 0 0;font-size:30px;color:#C5CCD0}
+.bar{position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#CFA243,#A85E36 34%,#5E46A0 68%,#2B67B0)}
+</style></head><body>
+<canvas id="c" width="1200" height="630"></canvas><div class="fade"></div><div class="bar"></div>
+<div class="c">
+ <div class="brand"><svg viewBox="0 0 32 32" width="40" height="40"><defs><linearGradient id="h" x1="0" x2="1"><stop offset="0" stop-color="#CFA243"/><stop offset=".34" stop-color="#A85E36"/><stop offset=".68" stop-color="#5E46A0"/><stop offset="1" stop-color="#2B67B0"/></linearGradient></defs><rect x="2" y="3" width="28" height="8" fill="url(#h)"/><path d="M11.5 13h9v16h-9z" fill="#ECEEE9"/></svg>Titan Games</div>
+ <h1>Unabhängiges<br>Spielestudio</h1>
+ <p>Spiele, Vorregistrierung und Download direkt vom Studio.</p>
+</div>
+<script>
+const c=document.getElementById('c').getContext('2d');let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const cx=880,cy=280;
+for(let y=0;y<630;y+=11)for(let x=0;x<1200;x+=11){
+ if(x%66===0||y%55===0||r()<.08)continue;
+ const d=Math.hypot(x-cx,(y-cy)*1.2)+r()*60;
+ if(d<150){c.fillStyle='rgba(122,46,43,.95)';c.fillRect(x,y,3,3)}
+ else if(d<240){c.fillStyle='rgba(242,194,48,.18)';c.fillRect(x-3,y-3,8,8);c.fillStyle='#F2C230';c.fillRect(x,y,3,3)}
+ else{c.fillStyle='rgba(236,238,233,.22)';c.fillRect(x,y,2,2)}
+}
+</script></body></html>

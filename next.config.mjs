@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Static export -> deploy the generated `out/` folder to Firebase Hosting.
+  // Statischer Export: `npm run build` erzeugt den Ordner `out/`,
+  // den GitHub Pages unter titangames.store ausliefert.
   output: "export",
-  images: {
-    unoptimized: true,
-  },
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

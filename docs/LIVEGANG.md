@@ -1,0 +1,87 @@
+# titangames.store live schalten
+
+Die Seite wird automatisch über **GitHub Pages** veröffentlicht. Jeder Push auf den
+Hauptbranch des Repositorys baut sie neu. Aktuell heißt er `kilo/witty-sector-vh8`, später
+gern `main` (siehe Schritt 2). Du musst nur einmal ein paar Dinge erledigen, dann ist sie
+unter **https://titangames.store** erreichbar.
+
+---
+
+## 1. Impressum ausfüllen (Pflicht in Deutschland)
+
+In `lib/site.ts` den Block `legal` ausfüllen: Name bzw. Firma, Straße, PLZ und Ort sowie
+die verantwortliche Person. Solange etwas fehlt, steht im Impressum ein gelber Hinweis
+`[… fehlt]`, und `npm run check` warnt.
+
+Lass die Datenschutzerklärung vor dem Livegang einmal prüfen, am besten mit einem Generator
+wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Die Platzhalter
+`[… eintragen]` füllen wir aus, sobald das Backend steht.
+
+## 2. Änderungen in den Hauptbranch bringen
+
+Den Pull Request auf GitHub mergen. Danach startet unter **Actions** der Workflow
+„Website veröffentlichen“.
+
+Empfohlen, aber optional: Den Hauptbranch in `main` umbenennen, unter **Settings → General →
+Default branch → Stift-Symbol**. Der Workflow erkennt den neuen Namen automatisch.
+
+## 3. GitHub Pages einschalten
+
+Im Repository **GotUrBack-Public/titangames**:
+
+1. **Settings → Pages**
+2. Bei **Source** die Option **GitHub Actions** wählen.
+3. Bei **Custom domain** `titangames.store` eintragen und **Save** klicken.
+4. Sobald der DNS-Check grün ist (nach Schritt 4), den Haken bei **Enforce HTTPS** setzen.
+
+Empfohlen gegen Domain-Übernahme: Unter **Organisation → Settings → Pages → Verified
+domains** die Domain verifizieren. GitHub zeigt dir dafür einen TXT-Eintrag, den du wie in
+Schritt 4 bei Namecheap anlegst.
+
+## 4. Namecheap: DNS-Einträge setzen
+
+Bei Namecheap: **Domain List → titangames.store → Manage**.
+
+1. Unter **Nameservers** muss **Namecheap BasicDNS** ausgewählt sein.
+2. Wechsle zum Reiter **Advanced DNS**.
+3. **Lösche** die Standard-Einträge von Namecheap, falls vorhanden:
+   - `CNAME Record  www  parkingpage.namecheap.com`
+   - `URL Redirect Record  @  …`
+4. **Füge diese Einträge hinzu** (*Add New Record*):
+
+| Type  | Host | Value                          | TTL       |
+|-------|------|--------------------------------|-----------|
+| A     | @    | `185.199.108.153`              | Automatic |
+| A     | @    | `185.199.109.153`              | Automatic |
+| A     | @    | `185.199.110.153`              | Automatic |
+| A     | @    | `185.199.111.153`              | Automatic |
+| CNAME | www  | `goturback-public.github.io.`  | Automatic |
+
+Optional für IPv6 kommen vier **AAAA**-Einträge mit Host `@` dazu:
+`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+
+Die Umstellung dauert meist nur Minuten, im Extremfall bis zu 24 Stunden. Danach in
+GitHub **Enforce HTTPS** aktivieren (Schritt 3.4). Fertig.
+
+## 5. E-Mail-Adressen einrichten
+
+Die Seite nennt `hallo@`, `support@` und `presse@titangames.store`. Damit dort Mails
+ankommen, gibt es zwei Wege:
+
+- **Kostenlos:** Bei Namecheap unter **Domain → Redirect Email** eine Weiterleitung auf
+  deine private Adresse anlegen. Dabei setzt Namecheap unter *Mail Settings* automatisch
+  „Email Forwarding“.
+- **Professionell:** Ein Postfach wie Google Workspace, Zoho Mail oder Namecheap Private
+  Email. Der Anbieter nennt dir die MX-Einträge.
+
+Die A- und CNAME-Einträge aus Schritt 4 bleiben davon unberührt.
+
+---
+
+## Prüfen, ob alles läuft
+
+- `https://titangames.store` und `https://www.titangames.store` öffnen die Seite.
+- Im Browser erscheint das Schloss-Symbol (HTTPS).
+- Unter GitHub **Actions** ist der letzte Lauf grün.
+
+Wenn etwas hakt: In **Settings → Pages** zeigt GitHub an, ob die DNS-Einträge stimmen.
