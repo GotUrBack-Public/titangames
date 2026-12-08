@@ -110,7 +110,7 @@ export function CompanyFacts({ lang }: { lang: Lang }) {
   const rows: [string, string][] = [
     [de ? "Unternehmen" : "Company", l.owner || site.name],
     ...(l.managingDirector ? ([[de ? "Geschäftsführer" : "Managing director", l.managingDirector]] as [string, string][]) : []),
-    [de ? "Sitz" : "Based in", [l.city, de ? l.region : "Bavaria", de ? l.country : "Germany"].filter(Boolean).join(", ")],
+    [de ? "Sitz" : "Based in", [l.city, de ? l.region : l.regionEn, de ? l.country : "Germany"].filter(Boolean).join(", ")],
     ...(l.register ? ([[de ? "Registereintrag" : "Register entry", l.register]] as [string, string][]) : []),
     ...(l.vatId ? ([[de ? "USt-IdNr." : "VAT ID", l.vatId]] as [string, string][]) : []),
     [de ? "Recht" : "Applicable law", de ? "Deutsches Recht, DSGVO" : "German law, GDPR"],

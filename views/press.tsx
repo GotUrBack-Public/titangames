@@ -38,7 +38,7 @@ const copy = {
     factsHeading: "Studio at a glance",
     facts: [
       ["Name", site.name],
-      ["Based in", "Bavaria, Germany"],
+      ["Based in", `${site.legal.regionEn}, Germany`],
       ["Managing director", site.legal.managingDirector],
       ["Status", "Registered, independent company, no publisher"],
       ["Web", site.domain],
