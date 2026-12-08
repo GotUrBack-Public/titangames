@@ -32,7 +32,8 @@ export const GAMES: Record<string, string> = {
 const env = (k: string) => Deno.env.get(k)?.trim() || undefined;
 
 const SITE_URL = (env("SITE_URL") ?? "https://titan-games.de").replace(/\/+$/, "");
-const MAIL_FROM = env("MAIL_FROM") ?? "Titan Games <noreply@titan-games.de>";
+// echtes Postfach als Absender (kein "noreply"): Antworten landen direkt beim Support
+const MAIL_FROM = env("MAIL_FROM") ?? "Titan Games <support@titan-games.de>";
 const REPLY_TO = "support@titan-games.de";
 const SUPPORT = "support@titan-games.de";
 const INFO = "info@titan-games.de";
