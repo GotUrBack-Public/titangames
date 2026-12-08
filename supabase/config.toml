@@ -22,3 +22,7 @@ verify_jwt = false
 # Feedback-Formular: speichert Feedback und schickt es an info@titan-games.de.
 [functions.feedback]
 verify_jwt = false
+
+# Öffentliche Zugangsdaten für die Konto-Anmeldung auf der Website (Projekt-URL + Publishable Key).
+[functions.public-config]
+verify_jwt = false

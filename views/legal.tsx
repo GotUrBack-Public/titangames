@@ -223,6 +223,12 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 dazu, die Seite so anzuzeigen, wie du es gewählt hast (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie
                 jederzeit in deinem Browser löschen.
               </p>
+              <p>
+                Wenn du dich in deinem Konto anmeldest, legen wir dort außerdem ein Anmelde-Token ab, damit du beim
+                nächsten Besuch angemeldet bleibst. Das ist für das von dir gewünschte Konto technisch unbedingt
+                erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Beim Abmelden wird es gelöscht. Wir setzen keine Cookies und
+                keine Analyse- oder Werbe-Tools ein.
+              </p>
 
               <h2>Vorregistrierung und E-Mails</h2>
               <p>
@@ -261,6 +267,31 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 Da beide Anbieter ihren Sitz außerhalb der EU haben, kann ein Zugriff aus Drittländern nicht völlig
                 ausgeschlossen werden. Er ist durch die EU-Standardvertragsklauseln abgesichert (Art. 46 Abs. 2 lit. c
                 DSGVO).
+              </p>
+
+              <h2>Benutzerkonto</h2>
+              <p>
+                Du kannst freiwillig ein Konto erstellen. Dafür verarbeiten wir deine E-Mail-Adresse, dein Passwort
+                (nur als nicht umkehrbarer Hashwert – wir kennen es nicht), optional deinen Anzeigenamen, deine
+                Sprache sowie die Zeitpunkte von Registrierung, Bestätigung und Anmeldung. Zu deinem Konto speichern
+                wir außerdem, welche Spiele du besitzt oder als Tester freigeschaltet bekommen hast (Bibliothek).
+                Rechtsgrundlage ist der Nutzungsvertrag über das Konto (Art. 6 Abs. 1 lit. b DSGVO).
+              </p>
+              <p>
+                Nach der Registrierung bekommst du eine Bestätigungs-Mail; erst nach dem Klick auf den Link ist das
+                Konto aktiv. Unbestätigte Konten löschen wir nach 7 Tagen automatisch. Wenn du dich aus dem Konto für
+                ein Spiel vorregistrierst, ist kein weiterer Bestätigungslink nötig, weil deine Adresse bereits
+                bestätigt ist; für die Vorregistrierung gilt ansonsten der Abschnitt oben.
+              </p>
+              <p>
+                Zum Schutz deines Kontos (z. B. gegen das Durchprobieren von Passwörtern) protokolliert der
+                Anmelde-Dienst Supabase Auth Anmeldevorgänge mit IP-Adresse. Diese Protokolle löschen wir nach
+                spätestens 30 Tagen automatisch (Art. 6 Abs. 1 lit. f DSGVO).
+              </p>
+              <p>
+                Du kannst dein Konto jederzeit selbst unter „Konto“ löschen. Dabei löschen wir sofort dein Profil,
+                deine Bibliothek und alle Vorregistrierungen deiner E-Mail-Adresse. Die Daten liegen bei Supabase in
+                Frankfurt am Main; die E-Mails zum Konto versenden wir über Resend (siehe oben).
               </p>
 
               <h2>Downloads</h2>
@@ -347,6 +378,11 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 local storage (localStorage). This information never leaves your device and is only used to show the
                 page the way you chose (§ 25(2) no. 2 TDDDG). You can delete it in your browser at any time.
               </p>
+              <p>
+                When you sign in to your account, we also store a sign-in token there so that you stay signed in on
+                your next visit. This is strictly necessary for the account you asked for (§ 25(2) no. 2 TDDDG). It is
+                deleted when you sign out. We use no cookies and no analytics or advertising tools.
+              </p>
 
               <h2>Pre-registration and emails</h2>
               <p>
@@ -381,6 +417,31 @@ export function PrivacyView({ lang }: { lang: Lang }) {
               <p>
                 As both providers are based outside the EU, access from third countries cannot be completely ruled out.
                 It is safeguarded by the EU Standard Contractual Clauses (Art. 46(2)(c) GDPR).
+              </p>
+
+              <h2>User account</h2>
+              <p>
+                You can choose to create an account. For this we process your email address, your password (only as an
+                irreversible hash – we don&apos;t know it), optionally your display name, your language and the times of
+                sign-up, confirmation and sign-in. For your account we also store which games you own or have been
+                given tester access to (library). The legal basis is the user agreement for the account (Art. 6(1)(b)
+                GDPR).
+              </p>
+              <p>
+                After signing up you receive a confirmation email; the account only becomes active once you click the
+                link. Unconfirmed accounts are deleted automatically after 7 days. If you pre-register for a game from
+                your account, no extra confirmation link is needed because your address is already confirmed;
+                otherwise the pre-registration section above applies.
+              </p>
+              <p>
+                To protect your account (e.g. against password guessing), the sign-in service Supabase Auth logs
+                sign-in events with the IP address. We delete these logs automatically after 30 days at the latest
+                (Art. 6(1)(f) GDPR).
+              </p>
+              <p>
+                You can delete your account yourself at any time under “Account”. This immediately deletes your
+                profile, your library and all pre-registrations of your email address. The data is stored at Supabase
+                in Frankfurt am Main; account emails are sent via Resend (see above).
               </p>
 
               <h2>Downloads</h2>

@@ -81,6 +81,20 @@ export type Game = {
   requirements?: Loc<Requirements>;
   download?: GameDownload;
   stores?: { label: string; url: string }[];
+  /**
+   * Store: Preis in Euro (inkl. MwSt.), z. B. { eur: 19.99 } – oder "free".
+   * Fehlt er, steht im Store „Preis folgt“.
+   */
+  price?: { eur: number } | "free";
+  /**
+   * Store: Link zur Kaufseite des Zahlungsanbieters (z. B. Paddle, Lemon Squeezy, Stripe Payment Link).
+   * Ohne Link steht beim Preis „Kauf bald möglich“.
+   */
+  checkoutUrl?: string;
+  /** Store: Entwicklungsstand, solange es noch keinen Download gibt, z. B. { de: "Pre-Alpha", en: "Pre-alpha" } */
+  versionLabel?: Loc;
+  /** Download nur für angemeldete Konten anzeigen (Standard: für alle) */
+  downloadRequiresAccount?: boolean;
   /** Bilder unter /public/games/<slug>/… – Galerie erscheint erst, wenn hier Bilder stehen */
   media?: { src: string; alt: Loc }[];
   /** YouTube-Video-ID für den Trailer (optional) */
@@ -116,6 +130,7 @@ export const games: Game[] = [
     platforms: { de: ["PC (Windows)"], en: ["PC (Windows)"] },
     releaseLabel: { de: "Termin folgt", en: "Date to be announced" },
     status: "preregistration",
+    versionLabel: { de: "In Entwicklung", en: "In development" },
     hero: "outbreak",
     theme: {
       bg: "#0F1316",

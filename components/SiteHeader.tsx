@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GermanyMark, Wordmark } from "./Wordmark";
-import { LangSwitch, ThemeToggle } from "./HeaderControls";
+import { AccountButton, LangSwitch, ThemeToggle } from "./HeaderControls";
 import { games, acceptsPreregistration } from "@/content/games";
 import { anchors, gamePath, paths, ui, type Lang } from "@/lib/i18n";
 
@@ -17,6 +17,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
   const nav = [
     { href: paths.games[lang], label: t.nav.games },
+    { href: paths.store[lang], label: t.nav.store },
     { href: paths.studio[lang], label: t.nav.studio },
     { href: paths.news[lang], label: t.nav.news },
     { href: paths.support[lang], label: t.nav.support },
@@ -76,6 +77,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <div className="flex items-center gap-1.5 sm:gap-3">
             <LangSwitch lang={lang} />
             <ThemeToggle lang={lang} />
+            <AccountButton lang={lang} className="hidden sm:grid" />
             {preregGame && (
               <Link href={preregHref} className="btn-ink hidden min-h-[2.5rem] px-5 md:inline-flex">
                 {t.preregister}
@@ -125,6 +127,15 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 </Link>
               </li>
             ))}
+            <li className="border-b border-graphite/10">
+              <Link
+                href={paths.account[lang]}
+                aria-current={isActive(paths.account[lang]) ? "page" : undefined}
+                className="display block py-5 text-2xl"
+              >
+                {t.account.headerAccount}
+              </Link>
+            </li>
           </ul>
           {preregGame && (
             <div className="page-x pb-6">

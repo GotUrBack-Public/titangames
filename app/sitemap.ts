@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [PageKey, number, "daily" | "weekly" | "monthly" | "yearly"][] = [
     ["home", 1, "weekly"],
     ["games", 0.9, "weekly"],
+    ["store", 0.8, "weekly"],
     ["studio", 0.7, "monthly"],
     ["news", 0.7, "weekly"],
     ["support", 0.6, "monthly"],

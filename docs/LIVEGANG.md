@@ -117,6 +117,54 @@ hreflang-Verweisen, eine Sitemap mit allen Seiten in beiden Sprachen, Canonical-
 Vorschaubilder für soziale Netzwerke (DE und EN) und strukturierte Daten (Unternehmen mit
 Sitz in Deutschland, Website, Spiel, Fragen und Antworten, Artikel, Brotkrumen).
 
+## 7. Benutzerkonten einschalten
+
+Die Konto-Seite (`/konto/`) funktioniert erst, wenn diese Einstellungen im
+**Supabase-Dashboard** gesetzt sind. Das geht nur dort, nicht über den Code. Dauer: etwa 10 Minuten.
+
+**a) Adressen für die Links in den Mails** – *Authentication → URL Configuration*
+
+- **Site URL:** `https://titan-games.de`
+- **Redirect URLs** → *Add URL:* `https://titan-games.de/**`
+
+Ohne diesen Schritt zeigen die Links in den Konto-Mails auf `localhost` und funktionieren nicht.
+
+**b) Mails über Resend verschicken** – *Authentication → Emails → SMTP Settings* → *Enable custom SMTP*
+
+| Feld         | Wert                         |
+| ------------ | ---------------------------- |
+| Sender email | `support@titan-games.de`     |
+| Sender name  | `Titan Games`                |
+| Host         | `smtp.resend.com`            |
+| Port         | `465`                        |
+| Username     | `resend`                     |
+| Password     | ein Resend-API-Key           |
+
+Tipp: Leg in Resend dafür einen eigenen Key an (*API Keys → Create*, Berechtigung *Sending access*,
+Name z. B. `supabase-auth`) und füge ihn **nur hier im Dashboard** ein. Ohne eigenes SMTP schickt
+Supabase Konto-Mails nur an Mitglieder deines Supabase-Teams.
+
+**c) Mail-Vorlagen (Deutsch/Englisch)** – *Authentication → Emails → Templates*
+
+Für jede Vorlage den **Betreff** aus der Tabelle eintragen und beim Inhalt auf *Source* klicken und
+den kompletten Inhalt der Datei aus `supabase/templates/` einfügen. Pflicht sind die ersten beiden.
+
+| Vorlage              | Datei                | Betreff |
+| -------------------- | -------------------- | ------- |
+| Confirm signup       | `confirmation.html`  | `{{ if eq .Data.lang "en" }}Confirm your Titan Games account{{ else }}Bestätige dein Konto bei Titan Games{{ end }}` |
+| Reset password       | `recovery.html`      | `{{ if eq .Data.lang "en" }}Reset your Titan Games password{{ else }}Passwort für Titan Games zurücksetzen{{ end }}` |
+| Change email address | `email_change.html`  | `{{ if eq .Data.lang "en" }}Confirm your new email address{{ else }}Neue E-Mail-Adresse bestätigen{{ end }}` |
+| Magic link           | `magic_link.html`    | `{{ if eq .Data.lang "en" }}Your Titan Games sign-in link{{ else }}Dein Anmelde-Link für Titan Games{{ end }}` |
+
+**d) Passwort-Regeln** – *Authentication → Sign In / Providers → Email*
+
+- **Confirm email:** eingeschaltet lassen
+- **Minimum password length:** `8`
+
+**Testen:** `https://titan-games.de/konto/` → *Registrieren* mit deiner eigenen Adresse → Mail kommt
+von support@titan-games.de → Link anklicken → du bist angemeldet. Danach *Passwort vergessen* einmal
+ausprobieren.
+
 ---
 
 ## Prüfen, ob alles läuft
