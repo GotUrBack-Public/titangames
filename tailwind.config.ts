@@ -9,20 +9,32 @@ import type { Config } from "tailwindcss";
  * (siehe `--g-*` in globals.css und `theme` in content/games.ts).
  */
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}"],
+  darkMode: ["selector", '[data-theme="dark"]'],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}", "./views/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     screens: { sm: "640px", md: "800px", lg: "1080px", xl: "1320px" },
     extend: {
       colors: {
+        // Studio-Farben: wechseln mit dem Design (hell/dunkel), siehe :root in globals.css
         titan: {
+          50: "rgb(var(--titan-50) / <alpha-value>)",
+          100: "rgb(var(--titan-100) / <alpha-value>)",
+          200: "rgb(var(--titan-200) / <alpha-value>)",
+          300: "rgb(var(--titan-300) / <alpha-value>)",
+          600: "rgb(var(--titan-600) / <alpha-value>)",
+          700: "rgb(var(--titan-700) / <alpha-value>)",
+        },
+        graphite: "rgb(var(--graphite) / <alpha-value>)",
+        // Feste Farben, die sich nie ändern (Footer, Logo-Kacheln)
+        alu: {
           50: "#F1F3F4",
           100: "#E6E9EB",
           200: "#D5D9DC",
           300: "#BCC2C6",
-          600: "#59626A",
-          700: "#3E464D",
+          400: "#8E979E",
+          ink: "#1A1E22",
+          deep: "#0E1113",
         },
-        graphite: "#1A1E22",
         heat: {
           gold: "#CFA243",
           bronze: "#A85E36",
@@ -37,6 +49,7 @@ const config: Config = {
           muted: "color-mix(in srgb, var(--g-muted) calc(<alpha-value> * 100%), transparent)",
           accent: "color-mix(in srgb, var(--g-accent) calc(<alpha-value> * 100%), transparent)",
           "accent-ink": "color-mix(in srgb, var(--g-accent-ink) calc(<alpha-value> * 100%), transparent)",
+          "accent-text": "color-mix(in srgb, var(--g-accent-text) calc(<alpha-value> * 100%), transparent)",
         },
       },
       fontFamily: {

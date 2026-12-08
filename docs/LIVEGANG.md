@@ -9,13 +9,15 @@ unter **https://titan-games.de** erreichbar.
 
 ## 1. Impressum ausfüllen (Pflicht in Deutschland)
 
-In `lib/site.ts` den Block `legal` ausfüllen: Name bzw. Firma, Straße, PLZ und Ort sowie
-die verantwortliche Person. Solange etwas fehlt, steht im Impressum ein gelber Hinweis
-`[… fehlt]`, und `npm run check` warnt.
+In `lib/site.ts` den Block `legal` ausfüllen: Name bzw. Firma, Straße, PLZ, Ort und die
+verantwortliche Person. Falls vorhanden, auch Registereintrag und USt-IdNr. Die Angaben
+erscheinen automatisch im deutschen und englischen Impressum, auf der Studio-Seite unter
+„Unternehmen“ und in den Daten für Google. Solange etwas fehlt, steht im Impressum ein
+gelber Hinweis `[… fehlt]`, und `npm run check` warnt.
 
 Lass die Datenschutzerklärung vor dem Livegang einmal prüfen, am besten mit einem Generator
-wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Die Platzhalter
-`[… eintragen]` füllen wir aus, sobald das Backend steht.
+wie dem von eRecht24 oder durch eine Anwältin bzw. einen Anwalt. Die Dienstleister
+(`providers` in `lib/site.ts`) tragen wir ein, sobald das Backend steht.
 
 ## 2. Änderungen in den Hauptbranch bringen
 
@@ -74,8 +76,14 @@ GitHub **Enforce HTTPS** aktivieren (Schritt 3.4) und die Seite einmal neu bauen
 
 ## 5. E-Mail-Adressen einrichten
 
-Die Seite nennt `hallo@`, `support@` und `presse@titan-games.de`. Damit dort Mails
-ankommen, gibt es zwei Wege:
+Die Seite nennt zwei Adressen:
+
+| Adresse                  | Wofür                                                          |
+|--------------------------|----------------------------------------------------------------|
+| `support@titan-games.de` | Hilfe bei Vorregistrierung, Downloads, Installation, Fehlern    |
+| `info@titan-games.de`    | Feedback, Änderungswünsche, Bewerbungen, Presse, alles andere   |
+
+Damit dort Mails ankommen, gibt es zwei Wege:
 
 - **Kostenlos:** Die meisten Anbieter bieten eine E-Mail-Weiterleitung auf deine private
   Adresse an. Bei Namecheap heißt sie **Domain → Redirect Email**, dabei wird unter
@@ -85,6 +93,27 @@ ankommen, gibt es zwei Wege:
 
 Die A- und CNAME-Einträge aus Schritt 4 bleiben davon unberührt.
 
+## 6. Bei Google anmelden (Search Console)
+
+Damit Google die Seite schnell findet und du siehst, wie sie gefunden wird:
+
+1. **https://search.google.com/search-console** öffnen, mit deinem Google-Konto anmelden.
+2. **Property hinzufügen → Domain** wählen und `titan-games.de` eingeben.
+3. Google zeigt einen **TXT-Eintrag** (`google-site-verification=…`). Bei Namecheap unter
+   **Advanced DNS → Add New Record → TXT Record**, Host `@`, Value = der ganze Text.
+   Danach in der Search Console auf **Bestätigen** klicken (kann ein paar Minuten dauern).
+4. Links **Sitemaps** öffnen, `sitemap.xml` eintragen und **Senden**.
+5. Optional dasselbe bei **Bing Webmaster Tools** (bing.com/webmasters): Dort kannst du die
+   Daten direkt aus der Search Console übernehmen.
+
+Statt des TXT-Eintrags geht auch die Methode „HTML-Tag“: Den Wert aus `content="…"` in
+`lib/site.ts` bei `googleSiteVerification` eintragen und pushen.
+
+Was die Seite für Google schon mitbringt: deutsche und englische Fassung mit
+hreflang-Verweisen, eine Sitemap mit allen Seiten in beiden Sprachen, Canonical-Links,
+Vorschaubilder für soziale Netzwerke (DE und EN) und strukturierte Daten (Unternehmen mit
+Sitz in Deutschland, Website, Spiel, Fragen und Antworten, Artikel, Brotkrumen).
+
 ---
 
 ## Prüfen, ob alles läuft
@@ -92,5 +121,9 @@ Die A- und CNAME-Einträge aus Schritt 4 bleiben davon unberührt.
 - `https://titan-games.de` und `https://www.titan-games.de` öffnen die Seite.
 - Im Browser erscheint das Schloss-Symbol (HTTPS).
 - Unter GitHub **Actions** ist der letzte Lauf grün.
+- `https://titan-games.de/en/` zeigt die englische Fassung, oben rechts wechselt **DE | EN**
+  die Sprache, das Mond- bzw. Sonnen-Symbol das Design.
+- Strukturierte Daten testen: **https://search.google.com/test/rich-results** mit
+  `https://titan-games.de/spiele/outbreak-zero/`.
 
 Wenn etwas hakt: In **Settings → Pages** zeigt GitHub an, ob die DNS-Einträge stimmen.

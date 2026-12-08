@@ -1,0 +1,39 @@
+{
+  "name": "Titan Games – Independent game studio from Germany",
+  "short_name": "Titan Games",
+  "description": "Pre-register for games, get exclusive content as a tester and download games straight from the studio.",
+  "lang": "en",
+  "start_url": "/en/",
+  "scope": "/",
+  "id": "/en/",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "display": "standalone",
+  "background_color": "#E6E9EB",
+  "theme_color": "#1A1E22",
+  "categories": [
+    "games",
+    "entertainment"
+  ]
+}

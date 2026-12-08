@@ -1,0 +1,358 @@
+/**
+ * Zweisprachigkeit: Deutsch unter "/", Englisch unter "/en/".
+ *
+ * - `paths` legt fest, wie jede Seite in beiden Sprachen heißt.
+ * - `ui` enthält die Texte, die auf vielen Seiten vorkommen (Navigation, Formular …).
+ *   Seitenspezifische Texte stehen direkt in der jeweiligen Datei unter `views/`.
+ * - Spiele und Neuigkeiten haben ihre Texte in `content/` jeweils als { de, en }.
+ */
+
+export const langs = ["de", "en"] as const;
+export type Lang = (typeof langs)[number];
+export type Loc<T = string> = Record<Lang, T>;
+
+export const htmlLang: Loc = { de: "de", en: "en" };
+export const ogLocale: Loc = { de: "de_DE", en: "en_US" };
+export const numberLocale: Loc = { de: "de-DE", en: "en-GB" };
+
+export const paths = {
+  home: { de: "/", en: "/en/" },
+  games: { de: "/spiele/", en: "/en/games/" },
+  studio: { de: "/studio/", en: "/en/studio/" },
+  news: { de: "/neuigkeiten/", en: "/en/news/" },
+  support: { de: "/support/", en: "/en/support/" },
+  press: { de: "/presse/", en: "/en/press/" },
+  imprint: { de: "/impressum/", en: "/en/legal-notice/" },
+  privacy: { de: "/datenschutz/", en: "/en/privacy/" },
+} satisfies Record<string, Loc>;
+
+export type PageKey = keyof typeof paths;
+
+export const gamePath = (lang: Lang, slug: string) => `${paths.games[lang]}${slug}/`;
+export const postPath = (lang: Lang, slug: string) => `${paths.news[lang]}${slug}/`;
+
+/** Abschnitts-Anker auf der Spielseite */
+export const anchors = {
+  about: { de: "ueber", en: "about" },
+  preregister: { de: "vorregistrieren", en: "preregister" },
+  download: { de: "download", en: "download" },
+} satisfies Record<string, Loc>;
+
+/** Pfad (ohne basePath) → dieselbe Seite in der anderen Sprache */
+export function switchLangPath(pathname: string, to: Lang): string {
+  const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const from: Lang = p === "/en/" || p.startsWith("/en/") ? "en" : "de";
+  if (from === to) return p;
+  // längste passende Basis zuerst, die Startseite zuletzt
+  const entries = Object.values(paths)
+    .filter((v) => v.de !== "/")
+    .sort((a, b) => b[from].length - a[from].length);
+  for (const v of entries) {
+    if (p.startsWith(v[from])) return v[to] + p.slice(v[from].length);
+  }
+  return paths.home[to];
+}
+
+export function langFromPath(pathname: string): Lang {
+  return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "de";
+}
+
+export function formatDate(iso: string, lang: Lang): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(numberLocale[lang], {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function formatBytes(bytes: number, lang: Lang): string {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let i = 0;
+  let n = bytes;
+  while (n >= 1024 && i < units.length - 1) {
+    n /= 1024;
+    i++;
+  }
+  return `${n.toLocaleString(numberLocale[lang], { maximumFractionDigits: n < 10 ? 1 : 0 })} ${units[i]}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gemeinsame Texte                                                    */
+/* ------------------------------------------------------------------ */
+
+export const ui = {
+  de: {
+    studioTagline: "Unabhängiges Spielestudio aus Deutschland",
+    description:
+      "Titan Games ist ein angemeldetes, unabhängiges Spielestudio aus Deutschland. Spiele vorregistrieren, exklusive Inhalte für Tester sichern und veröffentlichte Spiele direkt vom Studio herunterladen.",
+    skip: "Zum Inhalt springen",
+    homeLabel: "Titan Games – Startseite",
+    nav: { games: "Spiele", studio: "Studio", news: "Neuigkeiten", support: "Support" },
+    mainNav: "Hauptnavigation",
+    mobileNav: "Mobile Navigation",
+    menuOpen: "Menü öffnen",
+    menuClose: "Menü schließen",
+    preregister: "Vorregistrieren",
+    preregisterFor: (t: string) => `Für ${t} vorregistrieren`,
+    langLabel: "Sprache",
+    langNames: { de: "Deutsch", en: "English" },
+    themeToDark: "Dunkles Design einschalten",
+    themeToLight: "Helles Design einschalten",
+    company: {
+      badge: "Angemeldetes Unternehmen in Deutschland",
+      short: "Unternehmen aus Deutschland",
+      text: "Titan Games ist ein in Deutschland angemeldetes Unternehmen. Es gilt deutsches Recht, und deine Daten verarbeiten wir nach der DSGVO.",
+      imprintLink: "Alle Angaben im Impressum",
+    },
+    promises: {
+      eyebrow: "Unser Versprechen",
+      feedback: {
+        title: "Dein Feedback kommt ins Spiel",
+        text: "Wir lesen und prüfen jedes Feedback. Was das Spiel sinnvoll besser macht, setzen wir ausnahmslos um.",
+      },
+      exclusive: {
+        title: "Exklusive Inhalte für Tester",
+        text: "Vorregistrierte sowie Alpha- und Beta-Tester bekommen immer exklusive Inhalte, die es nur für sie gibt.",
+      },
+      direct: {
+        title: "Direkt vom Studio",
+        text: "Kein Umweg, kein Abo: Veröffentlichte Spiele lädst du hier mit einem Klick herunter.",
+      },
+    },
+    footer: {
+      about:
+        "Unabhängiges Spielestudio aus Deutschland. Unsere Spiele erscheinen zuerst hier – mit Vorregistrierung, exklusiven Inhalten für Tester und Download direkt vom Studio.",
+      games: "Spiele",
+      allGames: "Alle Spiele",
+      studio: "Studio",
+      aboutUs: "Über uns",
+      news: "Neuigkeiten",
+      press: "Presse",
+      support: "Support",
+      contact: "Kontakt",
+      supportMail: "Support",
+      infoMail: "Feedback, Bewerbungen & Anfragen",
+      rights: "Alle Rechte vorbehalten.",
+      imprint: "Impressum",
+      privacy: "Datenschutz",
+    },
+    status: {
+      announced: "Angekündigt",
+      preregistration: "Vorregistrierung offen",
+      beta: "Beta läuft",
+      released: "Erhältlich",
+    },
+    game: {
+      preregisterNow: "Jetzt vorregistrieren",
+      downloadNow: "Jetzt herunterladen",
+      moreAbout: (t: string) => `Mehr über ${t}`,
+      aboutGame: "Über das Spiel",
+      aboutHeading: (t: string) => `Über ${t}`,
+      facts: { status: "Status", genre: "Genre", platforms: "Plattformen", release: "Release", developer: "Entwicklung" },
+      trailer: "Trailer",
+      images: "Bilder",
+      download: "Herunterladen",
+      downloadIntro: "Ein Klick, und der Download startet direkt vom Studio.",
+      preregHeading: "Vorregistrieren",
+      preregIntro:
+        "Trag deine E-Mail-Adresse ein. Du bekommst eine Bestätigungs-Mail, danach die Einladung zur Alpha oder Beta, exklusive Inhalte für Vorregistrierte und den Release-Termin vor allen anderen.",
+      roadmap: "Fahrplan",
+      done: "Erledigt",
+      now: "Jetzt",
+      next: "Als Nächstes",
+      requirements: "Systemanforderungen",
+      component: "Komponente",
+      minimum: "Minimum",
+      recommended: "Empfohlen",
+      faq: "Häufige Fragen",
+      version: "Version",
+      size: "Größe",
+      published: "Veröffentlicht",
+      file: "Datei",
+      checksum: "Prüfsumme anzeigen",
+      forPlatform: (t: string, p: string) => `${t} für ${p}`,
+      inDevelopment: "In Entwicklung",
+      nextProject: "Nächstes Projekt: ",
+      nextProjectText:
+        "Unser nächstes Projekt entsteht gerade. Mehr verraten wir, wenn es so weit ist – zuerst an alle Vorregistrierten.",
+      closedBeta: "Geschlossene Beta",
+    },
+    trailer: {
+      play: "Trailer abspielen",
+      notice: "Beim Abspielen wird das Video von YouTube geladen. Dabei werden Daten an Google übertragen.",
+      title: (t: string) => `Trailer: ${t}`,
+    },
+    canvas: {
+      label:
+        "Animierte Karte: Ein Ausbruch breitet sich von Patient Null über eine Stadt aus. Klicke, um einen neuen Herd zu setzen.",
+      clock: (d: number, hh: string, mm: string) => `Tag ${d}, ${hh}:${mm} Uhr`,
+      affected: "Betroffen",
+    },
+    form: {
+      email: "E-Mail-Adresse",
+      placeholder: "name@beispiel.de",
+      submit: "Vorregistrieren",
+      sending: "Wird gesendet …",
+      consentBefore: (t: string) =>
+        `Ich möchte per E-Mail über ${t} informiert werden – zu Alpha, Beta, exklusiven Inhalten, Release und Neuigkeiten. Abmeldung jederzeit über den Link in jeder Mail. Details in der `,
+      privacy: "Datenschutzerklärung",
+      consentError: "Setze den Haken, damit wir dir schreiben dürfen.",
+      unavailable:
+        "Die Vorregistrierung öffnet in Kürze. Schau in ein paar Tagen wieder vorbei – deine Eingabe wurde noch nicht gespeichert.",
+      okTitle: "Bestätige jetzt deine E-Mail",
+      okText: (email: string, t: string) =>
+        `Wir haben eine Nachricht an ${email} geschickt. Klicke auf den Link darin, dann ist dein Platz für ${t} gesichert – inklusive exklusiver Inhalte für Vorregistrierte. Nichts angekommen? Schau im Spam-Ordner nach.`,
+      dupTitle: "Du bist schon dabei",
+      dupText: (email: string, t: string) =>
+        `${email} ist bereits für ${t} vorregistriert. Alle Neuigkeiten kommen an diese Adresse.`,
+      errEmpty: "Gib deine E-Mail-Adresse ein.",
+      errInvalid: "Diese E-Mail-Adresse sieht nicht vollständig aus. Prüfe sie bitte noch einmal.",
+      errGeneric: "Die Anmeldung hat nicht geklappt. Versuche es in ein paar Minuten erneut.",
+      errNetwork: "Keine Verbindung zum Server. Prüfe deine Internetverbindung und versuche es erneut.",
+    },
+    news: {
+      empty: "Noch keine Beiträge. Der erste Devlog ist in Arbeit.",
+      all: "Alle Neuigkeiten",
+    },
+    breadcrumbHome: "Startseite",
+  },
+
+  en: {
+    studioTagline: "Independent game studio from Germany",
+    description:
+      "Titan Games is a registered, independent game studio from Germany. Pre-register for upcoming games, get exclusive content as a tester and download released games straight from the studio.",
+    skip: "Skip to content",
+    homeLabel: "Titan Games – Home",
+    nav: { games: "Games", studio: "Studio", news: "News", support: "Support" },
+    mainNav: "Main navigation",
+    mobileNav: "Mobile navigation",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    preregister: "Pre-register",
+    preregisterFor: (t: string) => `Pre-register for ${t}`,
+    langLabel: "Language",
+    langNames: { de: "Deutsch", en: "English" },
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
+    company: {
+      badge: "Registered company in Germany",
+      short: "Company based in Germany",
+      text: "Titan Games is a company registered in Germany. German law applies, and we process your data in line with the GDPR.",
+      imprintLink: "Full details in the legal notice",
+    },
+    promises: {
+      eyebrow: "Our promise",
+      feedback: {
+        title: "Your feedback makes it into the game",
+        text: "We read and review every piece of feedback. Whatever genuinely makes the game better, we implement – without exception.",
+      },
+      exclusive: {
+        title: "Exclusive content for testers",
+        text: "Everyone who pre-registers and every alpha and beta tester always gets exclusive content that is theirs alone.",
+      },
+      direct: {
+        title: "Straight from the studio",
+        text: "No detours, no subscription: download released games here with a single click.",
+      },
+    },
+    footer: {
+      about:
+        "Independent game studio from Germany. Our games launch here first – with pre-registration, exclusive content for testers and downloads straight from the studio.",
+      games: "Games",
+      allGames: "All games",
+      studio: "Studio",
+      aboutUs: "About us",
+      news: "News",
+      press: "Press",
+      support: "Support",
+      contact: "Contact",
+      supportMail: "Support",
+      infoMail: "Feedback, jobs & enquiries",
+      rights: "All rights reserved.",
+      imprint: "Legal notice",
+      privacy: "Privacy",
+    },
+    status: {
+      announced: "Announced",
+      preregistration: "Pre-registration open",
+      beta: "Beta live",
+      released: "Available now",
+    },
+    game: {
+      preregisterNow: "Pre-register now",
+      downloadNow: "Download now",
+      moreAbout: (t: string) => `More about ${t}`,
+      aboutGame: "About the game",
+      aboutHeading: (t: string) => `About ${t}`,
+      facts: { status: "Status", genre: "Genre", platforms: "Platforms", release: "Release", developer: "Developer" },
+      trailer: "Trailer",
+      images: "Screenshots",
+      download: "Download",
+      downloadIntro: "One click and the download starts, straight from the studio.",
+      preregHeading: "Pre-register",
+      preregIntro:
+        "Enter your email address. You'll get a confirmation email, then your invitation to the alpha or beta, exclusive content for pre-registered players and the release date before anyone else.",
+      roadmap: "Roadmap",
+      done: "Done",
+      now: "Now",
+      next: "Up next",
+      requirements: "System requirements",
+      component: "Component",
+      minimum: "Minimum",
+      recommended: "Recommended",
+      faq: "FAQ",
+      version: "Version",
+      size: "Size",
+      published: "Released",
+      file: "File",
+      checksum: "Show checksum",
+      forPlatform: (t: string, p: string) => `${t} for ${p}`,
+      inDevelopment: "In development",
+      nextProject: "Next project: ",
+      nextProjectText:
+        "Our next project is in the works. We'll reveal more when the time is right – to everyone who pre-registered first.",
+      closedBeta: "Closed beta",
+    },
+    trailer: {
+      play: "Play trailer",
+      notice: "Playing the video loads it from YouTube, which transfers data to Google.",
+      title: (t: string) => `Trailer: ${t}`,
+    },
+    canvas: {
+      label:
+        "Animated map: an outbreak spreads from patient zero across a city. Click to start a new outbreak.",
+      clock: (d: number, hh: string, mm: string) => `Day ${d}, ${hh}:${mm}`,
+      affected: "Affected",
+    },
+    form: {
+      email: "Email address",
+      placeholder: "name@example.com",
+      submit: "Pre-register",
+      sending: "Sending …",
+      consentBefore: (t: string) =>
+        `I'd like to receive emails about ${t} – about the alpha, beta, exclusive content, release and news. Unsubscribe any time via the link in every email. Details in our `,
+      privacy: "privacy policy",
+      consentError: "Tick the box so we're allowed to email you.",
+      unavailable:
+        "Pre-registration opens soon. Check back in a few days – your details have not been saved yet.",
+      okTitle: "Now confirm your email",
+      okText: (email: string, t: string) =>
+        `We've sent a message to ${email}. Click the link inside to secure your spot for ${t} – including exclusive content for pre-registered players. Nothing there? Check your spam folder.`,
+      dupTitle: "You're already in",
+      dupText: (email: string, t: string) =>
+        `${email} is already pre-registered for ${t}. All news will be sent to this address.`,
+      errEmpty: "Enter your email address.",
+      errInvalid: "That email address doesn't look complete. Please check it again.",
+      errGeneric: "Sign-up didn't work. Please try again in a few minutes.",
+      errNetwork: "Couldn't reach the server. Check your connection and try again.",
+    },
+    news: {
+      empty: "No posts yet. The first devlog is in the works.",
+      all: "All news",
+    },
+    breadcrumbHome: "Home",
+  },
+} as const;
+
+export type UI = (typeof ui)[Lang];

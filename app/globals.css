@@ -5,11 +5,66 @@
 @tailwind utilities;
 
 @layer base {
+  /* Studio-Farben als RGB-Kanäle, damit Tailwind Transparenz (z. B. /25) mischen kann */
   :root {
     color-scheme: light;
-    --page: #E6E9EB;
-    --ink: #1A1E22;
+    --titan-50: 241 243 244;
+    --titan-100: 230 233 235;
+    --titan-200: 213 217 220;
+    --titan-300: 188 194 198;
+    --titan-600: 89 98 106;
+    --titan-700: 62 70 77;
+    --graphite: 26 30 34;
     --focus: #2B67B0;
+    --brush-hi: rgba(255, 255, 255, 0.22);
+    --brush-lo: rgba(26, 30, 34, 0.025);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --titan-50: 27 32 36;
+    --titan-100: 20 24 27;
+    --titan-200: 44 51 56;
+    --titan-300: 72 81 88;
+    --titan-600: 152 161 168;
+    --titan-700: 190 197 202;
+    --graphite: 236 239 241;
+    --focus: #7FA8E0;
+    --brush-hi: rgba(255, 255, 255, 0.018);
+    --brush-lo: rgba(0, 0, 0, 0.12);
+  }
+
+  /* Spielwelten: jedes Spiel liefert --gd-* (dunkel) und --gl-* (hell) per Inline-Style */
+  [data-world] {
+    --g-bg: var(--gd-bg);
+    --g-surface: var(--gd-surface);
+    --g-line: var(--gd-line);
+    --g-fg: var(--gd-fg);
+    --g-muted: var(--gd-muted);
+    --g-accent: var(--gd-accent);
+    --g-accent-ink: var(--gd-accent-ink);
+    --g-accent-text: var(--gd-accent-text);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] [data-world] {
+    --g-bg: var(--gl-bg);
+    --g-surface: var(--gl-surface);
+    --g-line: var(--gl-line);
+    --g-fg: var(--gl-fg);
+    --g-muted: var(--gl-muted);
+    --g-accent: var(--gl-accent);
+    --g-accent-ink: var(--gl-accent-ink);
+    --g-accent-text: var(--gl-accent-text);
+    color-scheme: light;
+  }
+
+  /* weicher Wechsel beim Umschalten, nicht beim Laden */
+  :root.theme-anim,
+  :root.theme-anim * {
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease !important;
   }
 
   html {
@@ -36,7 +91,7 @@
   }
 
   [data-world] :focus-visible {
-    --focus: var(--g-accent);
+    --focus: var(--g-accent-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -93,10 +148,10 @@
 
   /* Gebürstetes Titan – sehr feine horizontale Struktur */
   .brushed {
-    background-color: #E6E9EB;
+    background-color: rgb(var(--titan-100));
     background-image:
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(0deg, rgba(26, 30, 34, 0.025) 0 1px, transparent 1px 7px);
+      repeating-linear-gradient(0deg, var(--brush-hi) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, var(--brush-lo) 0 1px, transparent 1px 7px);
   }
 
   /* Buttons: Studio (hell) */

@@ -23,13 +23,24 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
 
 export function Wordmark({ className = "", showText = true }: Props) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <Mark />
       {showText && (
-        <span className="w-expanded text-[1.05rem] font-extrabold leading-none tracking-[-0.02em]">
+        <span className="w-expanded whitespace-nowrap text-[0.9rem] font-extrabold sm:text-[1.05rem] leading-none tracking-[-0.02em]">
           Titan Games
         </span>
       )}
+    </span>
+  );
+}
+
+/** Kleine Kennung in den Farben Deutschlands */
+export function GermanyMark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex h-3 w-[18px] shrink-0 flex-col overflow-hidden ring-1 ring-black/10 dark:ring-white/15 ${className}`} aria-hidden="true">
+      <span className="h-1 bg-[#000]" />
+      <span className="h-1 bg-[#DD0000]" />
+      <span className="h-1 bg-[#FFCE00]" />
     </span>
   );
 }

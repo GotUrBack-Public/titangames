@@ -6,16 +6,19 @@
  *
  *   NEXT_PUBLIC_PREREG_ENDPOINT=https://…/preregister
  *
- * Erwartet wird ein POST mit JSON { email, game, consent, source }
+ * Erwartet wird ein POST mit JSON { email, game, consent, lang, source }
  * und eine Antwort mit Status 200/201 (neu), 409 (schon registriert)
  * oder 4xx/5xx mit { message } (Fehler).
  * Das Backend verschickt die Bestätigungs-Mail (Double-Opt-in).
  */
 
+import { ui, type Lang } from "./i18n";
+
 export type PreregisterInput = {
   email: string;
   game: string;
   consent: boolean;
+  lang: Lang;
 };
 
 export type PreregisterResult =
@@ -30,12 +33,10 @@ export const preregistrationConnected = ENDPOINT.length > 0;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function validateEmail(raw: string): string | null {
+export function validateEmail(raw: string, lang: Lang): string | null {
   const email = raw.trim();
-  if (!email) return "Gib deine E-Mail-Adresse ein.";
-  if (email.length > 254 || !EMAIL_RE.test(email)) {
-    return "Diese E-Mail-Adresse sieht nicht vollständig aus. Prüfe sie bitte noch einmal.";
-  }
+  if (!email) return ui[lang].form.errEmpty;
+  if (email.length > 254 || !EMAIL_RE.test(email)) return ui[lang].form.errInvalid;
   return null;
 }
 
@@ -50,6 +51,8 @@ export async function preregister(input: PreregisterInput): Promise<PreregisterR
         email: input.email.trim().toLowerCase(),
         game: input.game,
         consent: input.consent,
+        // Sprache der Bestätigungs-Mail
+        lang: input.lang,
         source: "website",
       }),
     });
@@ -58,12 +61,12 @@ export async function preregister(input: PreregisterInput): Promise<PreregisterR
     const data = (await res.json().catch(() => ({}))) as { message?: string };
     return {
       status: "error",
-      message: data.message ?? "Die Anmeldung hat nicht geklappt. Versuche es in ein paar Minuten erneut.",
+      message: data.message ?? ui[input.lang].form.errGeneric,
     };
   } catch {
     return {
       status: "error",
-      message: "Keine Verbindung zum Server. Prüfe deine Internetverbindung und versuche es erneut.",
+      message: ui[input.lang].form.errNetwork,
     };
   }
 }

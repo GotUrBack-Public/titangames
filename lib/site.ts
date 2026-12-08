@@ -6,15 +6,13 @@ export const site = {
   name: "Titan Games",
   domain: "titan-games.de",
   url: "https://titan-games.de",
-  description:
-    "Titan Games ist ein unabhängiges Spielestudio. Hier findest du unsere Spiele, kannst dich für kommende Titel vorregistrieren und veröffentlichte Spiele direkt herunterladen.",
-  locale: "de_DE",
 
   /** Öffentliche Kontaktadressen */
   contact: {
-    general: "hallo@titan-games.de",
+    /** Hilfe zu Vorregistrierung, Downloads, Installation und Fehlern */
     support: "support@titan-games.de",
-    press: "presse@titan-games.de",
+    /** Bewerbungen, Feedback, Änderungswünsche, Presse, Kooperationen – alles andere */
+    info: "info@titan-games.de",
   },
 
   /** Social-Links: leere Einträge werden nicht angezeigt. */
@@ -27,6 +25,24 @@ export const site = {
   ],
 
   /**
+   * Google Search Console: Bei „HTML-Tag“ den Wert aus content="…" hier eintragen.
+   * Leer lassen, wenn du die Domain per DNS-Eintrag bestätigst (empfohlen, siehe docs/LIVEGANG.md).
+   */
+  googleSiteVerification: "",
+  /** Bing Webmaster Tools (optional), Wert aus content="…" */
+  bingSiteVerification: "",
+
+  /**
+   * Dienstleister für die Datenschutzerklärung (beide Sprachen).
+   * Eintragen, sobald das Backend steht – z. B. "Google Firebase (Google Ireland Limited, Dublin, Irland)".
+   */
+  providers: {
+    database: "", // speichert Vorregistrierungen
+    email: "", // verschickt Bestätigungs- und Info-Mails
+    downloads: "", // liefert Spieldateien aus
+  },
+
+  /**
    * Impressum (Pflicht nach § 5 DDG für geschäftsmäßige Websites in Deutschland).
    * BITTE VOR DEM LIVEGANG AUSFÜLLEN – `npm run check` warnt, solange etwas fehlt.
    */
@@ -34,9 +50,11 @@ export const site = {
     owner: "", // z. B. "Max Mustermann" oder "Titan Games UG (haftungsbeschränkt)"
     representative: "", // nur bei Firmen: "vertreten durch …"
     street: "",
-    city: "", // z. B. "12345 Musterstadt"
+    postalCode: "", // z. B. "12345"
+    city: "", // z. B. "Musterstadt"
     country: "Deutschland",
-    email: "hallo@titan-games.de",
+    countryCode: "DE",
+    email: "info@titan-games.de",
     phone: "",
     register: "", // z. B. "Amtsgericht Musterstadt, HRB 12345" – leer lassen, falls nicht vorhanden
     vatId: "", // USt-IdNr. – leer lassen, falls nicht vorhanden
