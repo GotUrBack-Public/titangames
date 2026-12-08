@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GermanyMark, Wordmark } from "./Wordmark";
 import { AccountButton, LangSwitch, ThemeToggle } from "./HeaderControls";
+import { DonateButton } from "./Donate";
 import { games, acceptsPreregistration } from "@/content/games";
 import { anchors, gamePath, paths, ui, type Lang } from "@/lib/i18n";
 
@@ -78,6 +79,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <LangSwitch lang={lang} />
             <ThemeToggle lang={lang} />
             <AccountButton lang={lang} className="hidden sm:grid" />
+            <DonateButton lang={lang} variant="icon" className="min-[1240px]:hidden" />
+            <DonateButton lang={lang} variant="header" className="hidden min-[1240px]:inline-flex" />
             {preregGame && (
               <Link href={preregHref} className="btn-ink hidden min-h-[2.5rem] px-5 md:inline-flex">
                 {t.preregister}
@@ -144,6 +147,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               </Link>
             </div>
           )}
+          <div className="page-x pb-6">
+            <DonateButton lang={lang} variant="inline" label={t.donate.buttonLong} className="w-full" />
+          </div>
           <p className="page-x meta flex items-center gap-2 pb-10 text-titan-600">
             <GermanyMark /> {t.company.badge}
           </p>

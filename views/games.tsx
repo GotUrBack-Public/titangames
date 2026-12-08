@@ -8,6 +8,7 @@ import { GameHero } from "@/components/GameHero";
 import { PreregisterForm } from "@/components/PreregisterForm";
 import { PreregCount } from "@/components/PreregCount";
 import { ShareButtons } from "@/components/ShareButtons";
+import { DonateBanner } from "@/components/Donate";
 import { Trailer } from "@/components/Trailer";
 import { GameIndex, PageIntro } from "@/components/StudioBlocks";
 import { DownloadPanel, Faq, Highlights, RequirementsTable, Roadmap, WorldHeading } from "@/components/GameSections";
@@ -229,6 +230,8 @@ export function GameView({ lang, slug }: { lang: Lang; slug: string }) {
           </div>
         </div>
       </section>
+
+      <DonateBanner lang={lang} />
 
       <JsonLd
         data={graph(

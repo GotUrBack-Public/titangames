@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GermanyMark, Mark } from "./Wordmark";
+import { DonateButton } from "./Donate";
 import { site } from "@/lib/site";
 import { games } from "@/content/games";
 import { gamePath, paths, ui, type Lang } from "@/lib/i18n";
@@ -23,6 +24,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <span className="display text-2xl">Titan Games</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm text-alu-300">{f.about}</p>
+
+            <DonateButton lang={lang} variant="inline" label={t.donate.buttonLong} className="mt-7 w-full max-w-sm" />
 
             {/* Unternehmensangabe: gut sichtbar, verlinkt aufs Impressum */}
             <Link

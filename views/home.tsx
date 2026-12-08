@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DonateBanner } from "@/components/Donate";
 import { games, acceptsPreregistration, isDownloadable, themeStyle } from "@/content/games";
 import { news } from "@/content/news";
 import { GameHero } from "@/components/GameHero";
@@ -114,6 +115,9 @@ export function HomeView({ lang }: { lang: Lang }) {
           </aside>
         </div>
       </section>
+
+      {/* Unterstützen */}
+      <DonateBanner lang={lang} />
 
       {/* Versprechen */}
       <section aria-labelledby="promise-heading" className="bg-titan-50">

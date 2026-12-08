@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/StudioBlocks";
 import { GameTitle } from "@/components/GameTitle";
 import { PreregCount } from "@/components/PreregCount";
 import { AccountCta } from "@/components/HeaderControls";
+import { DonateBanner } from "@/components/Donate";
 import { JsonLd } from "./shell";
 
 export function storeMetadata(lang: Lang) {
@@ -132,6 +133,8 @@ export function StoreView({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <DonateBanner lang={lang} />
 
       <JsonLd
         data={graph(
