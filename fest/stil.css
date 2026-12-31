@@ -77,6 +77,18 @@ img, video { display: block; max-width: 100%; height: auto; }
 .was { margin-top: 3.2rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); }
 .events .taten { margin-top: 1.5rem; }
 .events .taten dd { max-width: 52ch; }
+.beute { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 3rem; margin-top: 1.6rem; }
+.beute .malgrim { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.beute img { width: 100%; height: auto; display: block; }
+.beute .schau { background: radial-gradient(closest-side, #33405a 0%, transparent 100%); }
+.beute .malgrim .schau { background: radial-gradient(closest-side, #5a3420 0%, transparent 100%); }
+.beute .mit:not(.malgrim) .schau img { max-width: 21rem; margin: auto; }
+.beute .wort { margin-top: 1.2rem; }
+.beute h4 { font: 600 clamp(1.4rem, 1.1rem + 1vw, 1.9rem)/1.2 Vollkorn, Georgia, serif; color: var(--goldhell); }
+.beute p { margin-top: 0.5rem; max-width: 52ch; }
+.beute .ohne { grid-column: 1 / -1; }
+.beute .ohne .wort { margin-top: 0; }
+@media (max-width: 760px) { .beute, .beute .malgrim { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } .beute .malgrim { gap: 1rem; } }
 .deine { margin-top: 0.7rem; }
 table { border-collapse: collapse; width: 100%; margin: 0.8rem 0 1.1rem; }
 th, td { padding: 0.5rem 0; border-bottom: 1px solid var(--linie); text-align: left; font-weight: 400; }
