@@ -74,6 +74,9 @@ img, video { display: block; max-width: 100%; height: auto; }
 .uhr.breit b { display: block; font-size: clamp(3.6rem, 2rem + 6.2vw, 7rem); min-width: 1.15em; }
 .uhr.breit span { color: var(--hell); }
 .event .laeuft { margin-top: 1.5rem; }
+.was { margin-top: 3.2rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); }
+.events .taten { margin-top: 1.5rem; }
+.events .taten dd { max-width: 52ch; }
 .deine { margin-top: 0.7rem; }
 table { border-collapse: collapse; width: 100%; margin: 0.8rem 0 1.1rem; }
 th, td { padding: 0.5rem 0; border-bottom: 1px solid var(--linie); text-align: left; font-weight: 400; }

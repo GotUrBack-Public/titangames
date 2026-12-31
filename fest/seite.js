@@ -10,20 +10,20 @@ if (B.dataset.beginn) {
   const beginn = Date.parse(B.dataset.beginn), ende = Date.parse(B.dataset.ende), z2 = (n) => String(n).padStart(2, "0");
   let lief = null;
   const takt = () => {
-    const jetzt = Date.now() + versatz, rest = Math.max(0, Math.ceil((beginn - jetzt) / 1000)), laeuft = rest === 0;
+    const jetzt = Date.now() + versatz, laeuft = jetzt >= beginn, rest = Math.max(0, Math.ceil(((laeuft ? ende : beginn) - jetzt) / 1000));
     if (jetzt >= ende) { $("[data-event]").forEach((e) => (e.hidden = true)); return; }
     const w = { t: Math.floor(rest / 86400), h: Math.floor(rest / 3600) % 24, m: Math.floor(rest / 60) % 60, s: rest % 60 };
     for (const [k, n] of Object.entries(w)) $(`[data-teil="${k}"]`).forEach((e) => { e.firstChild.textContent = k === "t" ? n : z2(n); if (k === "t") e.hidden = !n; });
     $("[data-kurz]").forEach((e) => (e.textContent = (w.t ? w.t + (de ? (w.t > 1 ? " Tagen " : " Tag ") : w.t > 1 ? " days " : " day ") : "") + `${z2(w.h)}:${z2(w.m)}:${z2(w.s)}`));
     if (laeuft !== lief) {
-      $("[data-vorher], [data-uhr]").forEach((e) => (e.hidden = laeuft)); $("[data-laeuft]").forEach((e) => (e.hidden = !laeuft));
+      $("[data-vorher]").forEach((e) => (e.hidden = laeuft)); $("[data-laeuft]").forEach((e) => (e.hidden = !laeuft));
       if (laeuft && "feuerwerk" in B.dataset && B.classList.contains("start")) feuerwerk();
       lief = laeuft;
     }
     setTimeout(takt, 1000 - ((Date.now() + versatz) % 1000) + 5);
   };
   takt();
-  $("[data-deine]").forEach((e) => { e.lastElementChild.textContent = new Intl.DateTimeFormat(de ? "de-DE" : "en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(beginn); e.hidden = false; });
+  $("[data-deine]").forEach((e) => { e.lastElementChild.textContent = new Intl.DateTimeFormat(de ? "de-DE" : "en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(beginn) + (de ? " bis " : " to ") + new Intl.DateTimeFormat(de ? "de-DE" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(ende); e.hidden = false; });
 }
 
 function feuerwerk() {
