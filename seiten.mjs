@@ -90,6 +90,45 @@ ${h.ruf(l)}`,
 <h2>Verify the file</h2><p>To be sure, compare the SHA-256 checksum of <span class="datei">TitanGamesSetup.exe</span>:</p><p class="summe">${h.setup.sha256}</p><p>In PowerShell, <span class="datei">Get-FileHash TitanGamesSetup.exe</span> shows it. What we sign with is listed under <a href="/en/certificates/">Certificates</a>. The setup only accepts a launcher signed by us. You can remove it again under “Installed apps”.</p></section>`,
   },
   {
+    id: "schutz", pfad: { de: "/titan-protect/", en: "/en/titan-protect/" }, menue: { de: "Titan Protect", en: "Titan Protect" }, zeichen: "/titan-protect/titan-protect.svg",
+    titel: { de: "Titan Protect Lightweight", en: "Titan Protect Lightweight" },
+    beschreibung: { de: "Kostenloser Anticheat für Spiele mit Unreal Engine 5.8. Auch für kommerzielle Spiele.", en: "Free anti-cheat for games made with Unreal Engine 5.8. Commercial games welcome." },
+    vorspann: { de: "Unser Anticheat für Spiele mit Unreal Engine 5.8. Kostenlos, auch wenn du mit deinem Spiel Geld verdienst.", en: "Our anti-cheat for games made with Unreal Engine 5.8. Free, even if your game makes money." },
+    inhalt: (l) => {
+      const s = h.schutz, d = l === "de", lade = `<div class="laden-block"><a class="knopf" href="${s.datei}" download>${d ? "Titan Protect herunterladen" : "Download Titan Protect"}</a><p class="klein">${d ? `Version ${s.version}, ${s.kb} KB. Mit dem Download nimmst du die <a href="#lizenz">Lizenz</a> an.` : `Version ${s.version}, ${s.kb} KB. By downloading you accept the <a href="#lizenz">license</a>.`}</p></div>`;
+      const liste = (x) => `<dl class="taten">${x.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+      return d ? `
+<section class="teil laden">${lade}</section>
+<section class="teil"><h2>Was passiert, wenn jemand schummelt</h2>${liste([
+        ["Vor dem Start", "Läuft ein DLL-Injector oder ein Cheat-Werkzeug, startet das Spiel nicht. Erkannt werden auch umbenannte Injectoren, weil Titan Protect ihren Aufbau prüft und nicht nur den Namen."],
+        ["Im Spiel", "Taucht eine fremde DLL, ein fremder Thread oder eingeschleuster Code auf, entfernt der Server den Spieler und das Spiel schließt sich."],
+        ["Auf dem Server", "Alle fünf Sekunden stellt der Server jedem Spieler eine neue, signierte Frage. Wer den Schutz abschaltet oder Antworten fälscht, fliegt raus."],
+        ["In deinen Regeln", "Tempo, Reichweite und Häufigkeit prüfst du mit fertigen Funktionen, in C++ oder Blueprint. Das wirkt auch gegen Cheats, die auf dem PC niemand findet."],
+      ])}</section>
+<section class="teil zwei"><div><h2>In vier Schritten eingebaut</h2><ol class="schritte"><li>Kopier den Ordner <span class="datei">TitanProtect</span> in den Ordner <span class="datei">Plugins</span> deines Projekts.</li><li>Pack dein Spiel wie gewohnt. Die Vorgaben funktionieren ohne Einstellungen.</li><li>Versiegle das fertige Spiel mit <span class="datei">TitanProtectStart.exe --seal</span>. Ab dann fallen veränderte Dateien auf.</li><li>Lass Spieler über <span class="datei">TitanProtectStart.exe</span> starten oder ruf sie aus deinem Launcher auf.</li></ol><p>Die ganze Anleitung liegt auf Deutsch und Englisch im Paket.</p></div>
+<div><h2>Voraussetzungen</h2><p>Unreal Engine 5.8 und ein C++-Projekt, denn das Plugin wird mit deinem Spiel kompiliert.</p><p>Spieler: Windows 10 und 11.</p><p>Server: Windows Server, Debian und Ubuntu.</p><p class="klein">Für Linux-Server brauchst du Epics Linux-Toolchain. Geprüft haben wir Version 1.0.0 mit Windows-Servern, unter Windows 11 und mit Wine auf Debian 13. Der native Linux-Build ist noch ungetestet.</p></div></section>
+<section class="teil schmal"><h2>Was es nicht kann</h2><p>Kein Anticheat findet alles. Die Lightweight-Version arbeitet ohne Kerneltreiber. Cheats, die selbst als Treiber oder auf einem zweiten Gerät laufen, können ihr entgehen. Deshalb solltest du Treffer, Beute und Geld immer auf dem Server prüfen.</p><p>Im Spiel gesperrt sind auch manche Overlays und die Spielaufnahme von OBS, die Fensteraufnahme geht. Das lässt sich abschalten.</p>
+<h2>Welche Daten es sieht</h2><p>Titan Protect prüft laufende Programme, Fenstertitel, geladene Module und den Speicher des Spiels. Das bleibt auf dem PC des Spielers. Bei einem Fund bekommt der Spielserver den Code und den Dateinamen. Wir bekommen nichts.</p>
+<h2 id="lizenz">Lizenz</h2><ul><li>Kostenlos, auch in kommerziellen Spielen.</li><li>Du darfst Titan Protect nicht verändern.</li><li>Deine Credits nennen Titan Games.</li><li>Spieler sehen, dass dein Spiel von Titan Protect Lightweight geschützt wird. Der Hinweis beim Spielstart erledigt das.</li><li>Als Kontakt gibst du ${mail} an.</li><li>Wenn wir es verlangen, entfernst du Titan Protect binnen 3 Tagen aus deinem Projekt.</li></ul><p>Es gilt der <a href="/titan-protect/LICENSE.txt">vollständige Lizenztext</a>.</p>
+<h2>Datei prüfen</h2><p>SHA-256 der ZIP-Datei:</p><p class="summe">${s.sha256}</p><p><span class="datei">TitanProtectStart.exe</span> ist mit unserem <a href="/zertifikate/">Zertifikat</a> unterschrieben.</p>
+<h2>Hilfe</h2><p>Fehlalarm, Frage zum Einbau oder ein Cheat, der durchkommt? Schreib an ${mail}.</p></section>` : `
+<section class="teil laden">${lade}</section>
+<section class="teil"><h2>What happens when someone cheats</h2>${liste([
+        ["Before the start", "If a DLL injector or a cheat tool is running, the game does not start. Renamed injectors are caught too, because Titan Protect checks how they are built and not just what they are called."],
+        ["In the game", "If a foreign DLL, a foreign thread or injected code appears, the server removes the player and the game closes."],
+        ["On the server", "Every five seconds the server asks each player a new, signed question. Anyone who turns the protection off or forges answers is removed."],
+        ["In your rules", "Check speed, range and frequency with ready-made functions, in C++ or Blueprint. They also work against cheats nobody can find on the PC."],
+      ])}</section>
+<section class="teil zwei"><div><h2>Installed in four steps</h2><ol class="schritte"><li>Copy the folder <span class="datei">TitanProtect</span> into the <span class="datei">Plugins</span> folder of your project.</li><li>Package your game as usual. The defaults work without any settings.</li><li>Seal the finished game with <span class="datei">TitanProtectStart.exe --seal</span>. From then on, changed files are noticed.</li><li>Let players start <span class="datei">TitanProtectStart.exe</span>, or call it from your own launcher.</li></ol><p>The full guide is in the package, in English and German.</p></div>
+<div><h2>Requirements</h2><p>Unreal Engine 5.8 and a C++ project, because the plugin is compiled with your game.</p><p>Players: Windows 10 and 11.</p><p>Servers: Windows Server, Debian and Ubuntu.</p><p class="klein">For Linux servers you need Epic’s Linux toolchain. We have tested version 1.0.0 with Windows servers, on Windows 11 and with Wine on Debian 13. The native Linux build is still untested.</p></div></section>
+<section class="teil schmal"><h2>What it cannot do</h2><p>No anti-cheat finds everything. The Lightweight version works without a kernel driver. Cheats that run as a driver themselves, or on a second device, can slip past it. So always check hits, loot and money on the server.</p><p>Some overlays and OBS game capture are blocked in the game as well. Window capture works. You can turn this off.</p>
+<h2>What data it sees</h2><p>Titan Protect checks running programs, window titles, loaded modules and the memory of the game. All of this stays on the player's PC. If something is found, the game server receives the code and the file name. We receive nothing.</p>
+<h2 id="lizenz">License</h2><ul><li>Free, in commercial games too.</li><li>You may not modify Titan Protect.</li><li>Your credits name Titan Games.</li><li>Players can see that your game is protected by Titan Protect Lightweight. The notice at the start of the game does this.</li><li>You name ${mail} as the contact.</li><li>If we ask you to, you remove Titan Protect from your project within 3 days.</li></ul><p>The <a href="/titan-protect/LICENSE.txt">full license text</a> applies.</p>
+<h2>Verify the file</h2><p>SHA-256 of the ZIP file:</p><p class="summe">${s.sha256}</p><p><span class="datei">TitanProtectStart.exe</span> is signed with our <a href="/en/certificates/">certificate</a>.</p>
+<h2>Help</h2><p>A false alarm, a question about installing it, or a cheat that gets through? Write to ${mail}.</p></section>`;
+    },
+  },
+  {
     id: "neues", pfad: { de: "/neuigkeiten/", en: "/en/news/" }, menue: { de: "Neuigkeiten", en: "News" }, titel: { de: "Neuigkeiten", en: "News" },
     beschreibung: { de: "Alle Updates von Last Crusade und dem Titan Games Launcher.", en: "All updates to Last Crusade and the Titan Games Launcher." },
     vorspann: { de: "Was sich im Spiel und im Launcher geändert hat.", en: "What has changed in the game and the launcher." },
@@ -124,7 +163,7 @@ ${h.frage("Is the game available on Mac, Linux or consoles?", "Windows only for 
     inhalt: (l) => {
       const d = l === "de", z = (n, was, x) => { const c = h.zert(x); return `<h2>${n}</h2><p>${was}<br>${d ? "Gültig bis" : "Valid until"} ${new Intl.DateTimeFormat(d ? "de-DE" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(c.bis)}. <a href="${c.datei}" download>${d ? "Zertifikat herunterladen" : "Download certificate"}</a></p><p class="summe">${c.abdruck}</p>`; };
       return `<section class="teil schmal">
-${z("Titan Games", d ? "Für das Setup des Titan Games Launchers." : "For the Titan Games Launcher setup.", "titan-games")}
+${z("Titan Games", d ? "Für das Setup des Titan Games Launchers und für Titan Protect." : "For the Titan Games Launcher setup and for Titan Protect.", "titan-games")}
 ${z("Unwritten Echoes", d ? "Für das Spiel Unwritten Echoes, ausgestellt von Titan Games." : "For the game Unwritten Echoes, issued by Titan Games.", "unwritten-echoes")}
 ${z(d ? "Zertifizierungsstelle Titan Games" : "Titan Games certificate authority", d ? "Stellt die beiden anderen Zertifikate aus." : "Issues the two certificates above.", "titan-games-stelle")}
 <h2>${d ? "So prüfst du eine Datei" : "How to check a file"}</h2><p>${d ? "Klick mit der rechten Maustaste auf die Datei, dann auf „Eigenschaften“ und „Digitale Signaturen“. Öffne dort das Zertifikat und vergleich unter „Details“ den Fingerabdruck. Windows zeigt ihn kürzer an (SHA-1). Den langen Wert von hier siehst du, wenn du das Zertifikat in PowerShell prüfst:" : "Right-click the file, choose “Properties”, then “Digital Signatures”. Or read the long fingerprint shown here in PowerShell:"}</p><p class="summe">(Get-AuthenticodeSignature .\\TitanGamesSetup.exe).SignerCertificate.GetCertHashString("SHA256")</p>

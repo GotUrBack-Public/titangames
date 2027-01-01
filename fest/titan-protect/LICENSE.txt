@@ -1,0 +1,98 @@
+TITAN PROTECT LIGHTWEIGHT LICENSE
+Version 1.0, 1 January 2027
+Copyright Titan Games, https://titan-games.de, support@titan-games.de
+
+(Deutsche Fassung unten. The German version is authoritative.)
+
+By using Titan Protect Lightweight ("the Software") you accept this license.
+
+1. What you may do. You may use the Software free of charge in any number of
+   games, including commercial ones. You may compile it, ship it as part of your
+   game and run it on your game servers. You may pass on the complete, unchanged
+   package free of charge.
+
+2. No changes. You may not modify the Software, remove parts of it, or publish
+   modified versions. Its settings, its public functions and your own code that
+   calls them are not modifications. Compiling it unchanged is allowed.
+
+3. Credits. Your game must name Titan Games in its credits, for example:
+   "Titan Protect Lightweight by Titan Games, titan-games.de".
+
+4. Visible notice. Players must be able to see that the game is protected by
+   Titan Protect Lightweight. The notice the Software shows at the start of the
+   game does this. You may not remove, cover or shorten it.
+
+5. Contact. The credits, the help page of your game or its store page must name
+   support@titan-games.de as the contact for Titan Protect.
+
+6. Removal on request. Titan Games may demand at any time, without giving
+   reasons, that you remove the Software from your project. You must do so within
+   3 days of receiving the demand, including from versions offered for download.
+   All rights under this license end at that point.
+
+7. No sale. You may not sell the Software on its own or present it as your work.
+   The names and logos of Titan Games and Titan Protect may only be used for the
+   credits and notices required here.
+
+8. End. If you break this license, your rights under it end automatically.
+
+9. Warranty and liability. The Software is provided free of charge and as is. No
+   anti-cheat detects everything, and false alarms are possible. Titan Games is
+   liable without limit for intent and gross negligence, for injury to life, body
+   or health, and where the law requires it. Any other liability is excluded.
+
+10. Data protection. You run the Software in your game and are responsible for
+    informing your players about it. README.txt lists what it reads and sends.
+
+11. Law. German law applies. Mandatory consumer protection remains unaffected. If
+    one clause is invalid, the others stay in force.
+
+
+TITAN PROTECT LIGHTWEIGHT: LIZENZ
+Version 1.0, 1. Januar 2027
+
+Mit der Nutzung von Titan Protect Lightweight ("die Software") nimmst du diese
+Lizenz an.
+
+1. Was du darfst. Du darfst die Software kostenlos in beliebig vielen Spielen
+   nutzen, auch in kommerziellen. Du darfst sie übersetzen (kompilieren), als Teil
+   deines Spiels ausliefern und auf deinen Spielservern betreiben. Das
+   vollständige, unveränderte Paket darfst du kostenlos weitergeben.
+
+2. Keine Änderungen. Du darfst die Software nicht verändern, keine Teile entfernen
+   und keine veränderten Fassungen veröffentlichen. Einstellungen, die
+   öffentlichen Funktionen und eigener Code, der sie aufruft, gelten nicht als
+   Änderung. Unverändertes Kompilieren ist erlaubt.
+
+3. Credits. Dein Spiel muss Titan Games in den Credits nennen, zum Beispiel:
+   "Titan Protect Lightweight von Titan Games, titan-games.de".
+
+4. Sichtbarer Hinweis. Spieler müssen sehen können, dass das Spiel von Titan
+   Protect Lightweight geschützt wird. Das leistet der Hinweis, den die Software
+   beim Spielstart zeigt. Du darfst ihn nicht entfernen, verdecken oder verkürzen.
+
+5. Kontakt. Die Credits, die Hilfeseite deines Spiels oder seine Shopseite müssen
+   support@titan-games.de als Kontakt für Titan Protect nennen.
+
+6. Entfernen auf Verlangen. Titan Games kann jederzeit und ohne Angabe von Gründen
+   verlangen, dass du die Software aus deinem Projekt entfernst. Du musst das
+   binnen 3 Tagen nach Zugang der Aufforderung tun, auch in den Fassungen, die zum
+   Download stehen. Damit enden alle Rechte aus dieser Lizenz.
+
+7. Kein Verkauf. Du darfst die Software nicht einzeln verkaufen oder als dein Werk
+   ausgeben. Namen und Logos von Titan Games und Titan Protect darfst du nur für
+   die hier verlangten Credits und Hinweise verwenden.
+
+8. Ende. Verstößt du gegen diese Lizenz, enden deine Rechte daraus von selbst.
+
+9. Gewähr und Haftung. Die Software ist kostenlos und wird bereitgestellt, wie sie
+   ist. Kein Anticheat erkennt alles, und Fehlalarme sind möglich. Titan Games
+   haftet unbeschränkt für Vorsatz und grobe Fahrlässigkeit, für Schäden an Leben,
+   Körper und Gesundheit und soweit das Gesetz es zwingend vorschreibt. Jede
+   weitere Haftung ist ausgeschlossen.
+
+10. Datenschutz. Du betreibst die Software in deinem Spiel und musst deine Spieler
+    darüber informieren. Was sie liest und sendet, steht in LIESMICH.txt.
+
+11. Recht. Es gilt deutsches Recht. Zwingender Verbraucherschutz bleibt unberührt.
+    Ist eine Klausel unwirksam, gelten die übrigen weiter.

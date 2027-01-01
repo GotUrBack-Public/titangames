@@ -195,3 +195,7 @@ footer nav a:hover { text-decoration: underline; }
   .orte-text { order: 1; } .orte-liste { order: 2; margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.mit-zeichen { display: flex; align-items: center; gap: 2.5rem; }
+.zeichen { width: clamp(6rem, 14vw, 10rem); height: auto; flex: none; }
+@media (max-width: 760px) { .mit-zeichen { flex-direction: column; align-items: flex-start; gap: 1.2rem; } }
+.teil :is(ol, ul) + p { margin-top: 1rem; }

@@ -27,10 +27,11 @@ const zone = (l, z) => new Intl.DateTimeFormat(l === "de" ? "de-DE" : "en-GB", {
 
 // Das Setup liegt hier auf der Website und aendert sich nie, es holt selbst den neuesten Launcher
 const exe = readFileSync("fest/TitanGamesSetup.exe"), setup = { kb: Math.round(exe.length / 1024), sha256: createHash("sha256").update(exe).digest("hex") };
+const zip = readFileSync("fest/titan-protect/TitanProtectLightweight-1.0.0.zip"), schutz = { datei: "/titan-protect/TitanProtectLightweight-1.0.0.zip", version: "1.0.0", kb: Math.round(zip.length / 1024), sha256: createHash("sha256").update(zip).digest("hex"), lizenz: readFileSync("fest/titan-protect/LICENSE.txt", "utf8") };
 const zert = (d) => { const z = new X509Certificate(readFileSync(`fest/zertifikate/${d}.cer`)); return { datei: `/zertifikate/${d}.cer`, abdruck: z.fingerprint256.replaceAll(":", ""), bis: new Date(z.validTo) }; };
 
 const h = {
-  stand, setup, zert,
+  stand, setup, zert, schutz,
   bild: (n, alt, b, ho, extra = "") => `<img ${extra} src="/bilder/${n}.webp" srcset="/bilder/${n}-k.webp ${b === 1920 ? 960 : 800}w, /bilder/${n}.webp ${b}w" sizes="(max-width: 1240px) 100vw, 1160px" width="${b}" height="${ho}" alt="${sicher(alt)}" loading="lazy">`,
   fig: (n, text, b, ho) => `<figure>${h.bild(n, "", b, ho)}<figcaption>${text}</figcaption></figure>`,
   frage: (f, a) => `<details><summary>${f}</summary><p>${a}</p></details>`,
@@ -62,8 +63,8 @@ const seite = (s, l) => {
 <a class="sprung" href="#inhalt">${T(l, "Zum Inhalt", "Skip to content")}</a>
 ${naechstes ? `<a class="leiste" data-event href="${start}#events"><strong>${naechstes[l].kurz}</strong> <span data-vorher>${T(l, "in", "in")} <span data-kurz></span></span><span data-laeuft hidden>${T(l, "läuft, noch", "is live for another")} <span data-kurz></span></span></a>` : ""}
 <header class="kopf"><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Hauptmenü", "Main menu")}">${alle.filter((x) => x.menue).map((x) => `<a href="${x.pfad[l]}"${x.id === s.id ? ` aria-current="page"` : ""}>${x.menue[l]}</a>`).join("")}</nav><a class="sprache" href="${s.pfad[a]}" lang="${a}" hreflang="${a}">${a === "de" ? "Deutsch" : "English"}</a><a class="knopf kopf-knopf" href="${pf("download", l)}">Download</a></header>
-<main id="inhalt">${s.gross ? "" : `<div class="titel${s.bild ? " mit-bild" : ""}">${s.bild ? `<img src="/bilder/${s.bild}.webp" width="1920" height="800" alt="">` : ""}<div><h1>${s.titel[l]}</h1>${s.vorspann ? `<p>${s.vorspann[l]}</p>` : ""}</div></div>`}${s.inhalt(l)}</main>
-<footer><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Fußzeile", "Footer")}"><a href="${pf("download", l)}">Download</a><a href="${pf("support", l)}">Support</a><a href="https://www.instagram.com/titan_games.de/" rel="noopener">Instagram</a><a href="https://buymeacoffee.com/titangames" rel="noopener">${T(l, "Uns unterstützen", "Support us")}</a><a href="${pf("zertifikate", l)}">${T(l, "Zertifikate", "Certificates")}</a><a href="${pf("impressum", l)}">${T(l, "Impressum", "Legal notice")}</a><a href="${pf("datenschutz", l)}">${T(l, "Datenschutz", "Privacy")}</a></nav><p class="klein">© 2026 Titan Games</p></footer>
+<main id="inhalt">${s.gross ? "" : `<div class="titel${s.bild ? " mit-bild" : ""}${s.zeichen ? " mit-zeichen" : ""}">${s.bild ? `<img src="/bilder/${s.bild}.webp" width="1920" height="800" alt="">` : ""}${s.zeichen ? `<img class="zeichen" src="${s.zeichen}" width="150" height="150" alt="">` : ""}<div><h1>${s.titel[l]}</h1>${s.vorspann ? `<p>${s.vorspann[l]}</p>` : ""}</div></div>`}${s.inhalt(l)}</main>
+<footer><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Fußzeile", "Footer")}"><a href="${pf("download", l)}">Download</a><a href="${pf("support", l)}">Support</a><a href="https://www.instagram.com/titan_games.de/" rel="noopener">Instagram</a><a href="https://buymeacoffee.com/titangames" rel="noopener">${T(l, "Uns unterstützen", "Support us")}</a><a href="${pf("zertifikate", l)}">${T(l, "Zertifikate", "Certificates")}</a><a href="${pf("impressum", l)}">${T(l, "Impressum", "Legal notice")}</a><a href="${pf("datenschutz", l)}">${T(l, "Datenschutz", "Privacy")}</a></nav><p class="klein">© ${new Date().getFullYear()} Titan Games</p></footer>
 </body></html>`;
 };
 for (const s of alle) for (const l of ["de", "en"]) schreiben(s.pfad[l], seite(s, l));
