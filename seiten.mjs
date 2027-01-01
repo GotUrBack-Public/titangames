@@ -81,13 +81,13 @@ ${h.ruf(l)}`,
     vorspann: { de: "Der Launcher installiert Last Crusade und hält es aktuell. Du bekommst hier immer die neueste Version, direkt von unserem Server EU#1.", en: "The launcher installs Last Crusade and keeps it up to date. You always get the latest version here, straight from our EU#1 server." },
     inhalt: (l) => l === "de" ? `
 <section class="teil laden">${h.knopf(l)}<p class="fehlt" data-fehlt hidden>Der Downloadserver antwortet gerade nicht. Versuch es in ein paar Minuten noch einmal.</p></section>
-<section class="teil schmal"><h2>So kommst du ins Spiel</h2><ol class="schritte"><li><strong>Launcher starten.</strong> Öffne <span class="datei">TitanGamesLauncher.exe</span>. Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“, weil die Datei noch nicht signiert ist. Klick dann auf „Weitere Informationen“ und „Trotzdem ausführen“.</li><li><strong>Konto anlegen.</strong> Dafür brauchst du einen Namen, eine E-Mail-Adresse und ein Passwort.</li><li><strong>Spiel installieren.</strong> Es sind rund 16 GB. Wenn du zum Event pünktlich sein willst, fang früh genug an.</li><li><strong>Server wählen und spielen.</strong> Figuren und Gilden gehören immer zu einem Server, dein Konto gilt für alle.</li></ol>
+<section class="teil schmal"><h2>So kommst du ins Spiel</h2><ol class="schritte"><li><strong>Setup starten.</strong> Öffne <span class="datei">TitanGamesSetup.exe</span> und klick auf „Installieren“. Windows kennt uns noch nicht und zeigt vielleicht „Der Computer wurde durch Windows geschützt“. Vergleich dann im Zweifel die Prüfsumme unten, klick auf „Weitere Informationen“ und „Trotzdem ausführen“.</li><li><strong>Konto anlegen.</strong> Dafür brauchst du einen Namen, eine E-Mail-Adresse und ein Passwort.</li><li><strong>Spiel installieren.</strong> Es sind rund 16 GB. Wenn du zum Event pünktlich sein willst, fang früh genug an.</li><li><strong>Server wählen und spielen.</strong> Figuren und Gilden gehören immer zu einem Server, dein Konto gilt für alle.</li></ol>
 <h2>Dein PC</h2><p>Windows 10 oder 11 mit 64 Bit, eine Grafikkarte mit DirectX 12 und etwa 20 GB freier Platz. Wir entwickeln auf einer GeForce RTX 4050 mit 16 GB Arbeitsspeicher.</p>
-<h2>Datei prüfen</h2><p>Wer sichergehen will, vergleicht die SHA-256-Prüfsumme der Datei:</p><p class="summe" data-summe>${h.stand.launcher.sha256}</p></section>` : `
+<h2>Datei prüfen</h2><p>Wer sichergehen will, vergleicht die SHA-256-Prüfsumme von <span class="datei">TitanGamesSetup.exe</span>:</p><p class="summe">${h.setup.sha256}</p><p>In PowerShell zeigt sie dir <span class="datei">Get-FileHash TitanGamesSetup.exe</span>. Womit wir unterschreiben, steht unter <a href="/zertifikate/">Zertifikate</a>. Das Setup lädt nur einen Launcher, der von uns unterschrieben ist. Unter „Installierte Apps“ wirst du ihn wieder los.</p></section>` : `
 <section class="teil laden">${h.knopf(l)}<p class="fehlt" data-fehlt hidden>The download server is not responding right now. Try again in a few minutes.</p></section>
-<section class="teil schmal"><h2>How to get into the game</h2><ol class="schritte"><li><strong>Start the launcher.</strong> Open <span class="datei">TitanGamesLauncher.exe</span>. Windows may show “Windows protected your PC” because the file is not signed yet. Click “More info”, then “Run anyway”.</li><li><strong>Create an account.</strong> You need a name, an email address and a password.</li><li><strong>Install the game.</strong> It is around 16 GB. If you want to be on time for the event, start early.</li><li><strong>Pick a server and play.</strong> Characters and guilds belong to one server, your account works on all of them.</li></ol>
+<section class="teil schmal"><h2>How to get into the game</h2><ol class="schritte"><li><strong>Run the setup.</strong> Open <span class="datei">TitanGamesSetup.exe</span> and click “Install”. Windows does not know us yet and may show “Windows protected your PC”. If in doubt, compare the checksum below, then click “More info” and “Run anyway”.</li><li><strong>Create an account.</strong> You need a name, an email address and a password.</li><li><strong>Install the game.</strong> It is around 16 GB. If you want to be on time for the event, start early.</li><li><strong>Pick a server and play.</strong> Characters and guilds belong to one server, your account works on all of them.</li></ol>
 <h2>Your PC</h2><p>Windows 10 or 11, 64-bit, a graphics card with DirectX 12 and about 20 GB of free space. We develop on a GeForce RTX 4050 with 16 GB of memory.</p>
-<h2>Verify the file</h2><p>To be sure, compare the file’s SHA-256 checksum:</p><p class="summe" data-summe>${h.stand.launcher.sha256}</p></section>`,
+<h2>Verify the file</h2><p>To be sure, compare the SHA-256 checksum of <span class="datei">TitanGamesSetup.exe</span>:</p><p class="summe">${h.setup.sha256}</p><p>In PowerShell, <span class="datei">Get-FileHash TitanGamesSetup.exe</span> shows it. What we sign with is listed under <a href="/en/certificates/">Certificates</a>. The setup only accepts a launcher signed by us. You can remove it again under “Installed apps”.</p></section>`,
   },
   {
     id: "neues", pfad: { de: "/neuigkeiten/", en: "/en/news/" }, menue: { de: "Neuigkeiten", en: "News" }, titel: { de: "Neuigkeiten", en: "News" },
@@ -101,7 +101,7 @@ ${h.ruf(l)}`,
     vorspann: { de: "Am schnellsten geht es im Launcher unter „Support“. Kommst du dort nicht hinein, schreib uns eine E-Mail.", en: "The quickest way is “Support” in the launcher. If you cannot get in there, send us an email." },
     inhalt: (l) => `<section class="teil schmal"><p class="gross">${mail}</p>` + (l === "de" ? `
 <h2>Häufige Fragen</h2>
-${h.frage("Windows warnt vor dem Launcher. Ist das normal?", "Ja. Der Launcher ist noch nicht signiert, deshalb kennt Windows ihn nicht. Klick auf „Weitere Informationen“ und „Trotzdem ausführen“. Lade die Datei nur von titan-games.de.")}
+${h.frage("Windows warnt vor dem Launcher. Ist das normal?", "Ja. Wir unterschreiben mit einem eigenen Zertifikat, das Windows nicht kennt. Lade die Datei nur von titan-games.de, vergleich im Zweifel die Prüfsumme auf der Downloadseite und klick dann auf „Weitere Informationen“ und „Trotzdem ausführen“.")}
 ${h.frage("Kostet Last Crusade etwas?", "Nein, die Alpha ist kostenlos.")}
 ${h.frage("Wie lange dauert die Installation?", "Das Spiel ist rund 16 GB groß, die Dauer hängt also von deiner Leitung ab. Spätere Updates laden nur, was sich geändert hat.")}
 ${h.frage("Ich habe meine Figur gelöscht. Ist sie weg?", "Wir bewahren 30 Tage eine Kopie auf. Schreib dem Support, dann holen wir sie zurück.")}
@@ -109,13 +109,28 @@ ${h.frage("Kann ich meine Figur auf einen anderen Server mitnehmen?", "Nein. Fig
 ${h.frage("Gibt es das Spiel für Mac, Linux oder Konsolen?", "Im Moment nur für Windows.")}
 </section>` : `
 <h2>Common questions</h2>
-${h.frage("Windows warns me about the launcher. Is that normal?", "Yes. The launcher is not signed yet, so Windows does not recognise it. Click “More info”, then “Run anyway”. Only download the file from titan-games.de.")}
+${h.frage("Windows warns me about the launcher. Is that normal?", "Yes. We sign with our own certificate, which Windows does not know. Only download the file from titan-games.de, compare the checksum on the download page if in doubt, then click “More info” and “Run anyway”.")}
 ${h.frage("Does Last Crusade cost anything?", "No, the alpha is free.")}
 ${h.frage("How long does installation take?", "The game is around 16 GB, so it depends on your connection. Later updates only download what has changed.")}
 ${h.frage("I deleted my character. Is it gone?", "We keep a copy for 30 days. Write to support and we will bring it back.")}
 ${h.frage("Can I take my character to another server?", "No. Characters, guilds and the auction house belong to one server. Your account, friends and chat work everywhere.")}
 ${h.frage("Is the game available on Mac, Linux or consoles?", "Windows only for now.")}
 </section>`),
+  },
+  {
+    id: "zertifikate", pfad: { de: "/zertifikate/", en: "/en/certificates/" }, titel: { de: "Zertifikate", en: "Certificates" },
+    beschreibung: { de: "Mit diesen Zertifikaten unterschreibt Titan Games seine Programme.", en: "The certificates Titan Games signs its programs with." },
+    vorspann: { de: "Mit diesen Zertifikaten unterschreiben wir unsere Programme. So kannst du prüfen, ob eine Datei wirklich von uns kommt.", en: "We sign our programs with these certificates, so you can check whether a file really comes from us." },
+    inhalt: (l) => {
+      const d = l === "de", z = (n, was, x) => { const c = h.zert(x); return `<h2>${n}</h2><p>${was}<br>${d ? "Gültig bis" : "Valid until"} ${new Intl.DateTimeFormat(d ? "de-DE" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(c.bis)}. <a href="${c.datei}" download>${d ? "Zertifikat herunterladen" : "Download certificate"}</a></p><p class="summe">${c.abdruck}</p>`; };
+      return `<section class="teil schmal">
+${z("Titan Games", d ? "Für das Setup des Titan Games Launchers." : "For the Titan Games Launcher setup.", "titan-games")}
+${z("Unwritten Echoes", d ? "Für das Spiel Unwritten Echoes, ausgestellt von Titan Games." : "For the game Unwritten Echoes, issued by Titan Games.", "unwritten-echoes")}
+${z(d ? "Zertifizierungsstelle Titan Games" : "Titan Games certificate authority", d ? "Stellt die beiden anderen Zertifikate aus." : "Issues the two certificates above.", "titan-games-stelle")}
+<h2>${d ? "So prüfst du eine Datei" : "How to check a file"}</h2><p>${d ? "Klick mit der rechten Maustaste auf die Datei, dann auf „Eigenschaften“ und „Digitale Signaturen“. Öffne dort das Zertifikat und vergleich unter „Details“ den Fingerabdruck. Windows zeigt ihn kürzer an (SHA-1). Den langen Wert von hier siehst du, wenn du das Zertifikat in PowerShell prüfst:" : "Right-click the file, choose “Properties”, then “Digital Signatures”. Or read the long fingerprint shown here in PowerShell:"}</p><p class="summe">(Get-AuthenticodeSignature .\\TitanGamesSetup.exe).SignerCertificate.GetCertHashString("SHA256")</p>
+<h2>${d ? "Warum Windows trotzdem warnt" : "Why Windows still warns you"}</h2><p>${d ? "Wir haben die Zertifikate selbst ausgestellt. Windows vertraut von sich aus nur gekauften Zertifikaten großer Anbieter. Du musst unsere Zertifikate nicht installieren, und wir werden dich nie darum bitten." : "We issued these certificates ourselves. Out of the box, Windows only trusts certificates bought from large providers. You do not need to install ours, and we will never ask you to."}</p>
+<h2>${d ? "Fragen oder eine verdächtige Datei?" : "Questions or a suspicious file?"}</h2><p>${d ? "Schreib uns" : "Write to us"}: ${mail}</p></section>`;
+    },
   },
   {
     id: "studio", pfad: { de: "/studio/", en: "/en/studio/" }, menue: { de: "Studio", en: "Studio" }, titel: { de: "Das Studio", en: "The studio" },

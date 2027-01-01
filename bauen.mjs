@@ -1,6 +1,6 @@
 // Baut die ganze Website nach out/. Aufruf: node bauen.mjs
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, X509Certificate } from "node:crypto";
 import { events } from "./events.mjs";
 import { seiten as liste, umleitungen } from "./seiten.mjs";
 
@@ -25,12 +25,16 @@ const mb = (n) => Math.round(n / 1048576);
 const uhr = (l, klasse) => `<div class="${klasse}" data-uhr role="timer">${[["t", T(l, "Tage", "days")], ["h", T(l, "Stunden", "hours")], ["m", T(l, "Minuten", "minutes")], ["s", T(l, "Sekunden", "seconds")]].map(([k, n]) => `<div data-teil="${k}"${k === "t" ? " hidden" : ""}><b>--</b><span>${n}</span></div>`).join("")}</div>`;
 const zone = (l, z) => new Intl.DateTimeFormat(l === "de" ? "de-DE" : "en-GB", { timeZone: z, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(naechstes.beginn)) + T(l, " bis ", " to ") + new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", minute: "2-digit" }).format(new Date(naechstes.ende));
 
+// Das Setup liegt hier auf der Website und aendert sich nie, es holt selbst den neuesten Launcher
+const exe = readFileSync("fest/TitanGamesSetup.exe"), setup = { kb: Math.round(exe.length / 1024), sha256: createHash("sha256").update(exe).digest("hex") };
+const zert = (d) => { const z = new X509Certificate(readFileSync(`fest/zertifikate/${d}.cer`)); return { datei: `/zertifikate/${d}.cer`, abdruck: z.fingerprint256.replaceAll(":", ""), bis: new Date(z.validTo) }; };
+
 const h = {
-  stand,
+  stand, setup, zert,
   bild: (n, alt, b, ho, extra = "") => `<img ${extra} src="/bilder/${n}.webp" srcset="/bilder/${n}-k.webp ${b === 1920 ? 960 : 800}w, /bilder/${n}.webp ${b}w" sizes="(max-width: 1240px) 100vw, 1160px" width="${b}" height="${ho}" alt="${sicher(alt)}" loading="lazy">`,
   fig: (n, text, b, ho) => `<figure>${h.bild(n, "", b, ho)}<figcaption>${text}</figcaption></figure>`,
   frage: (f, a) => `<details><summary>${f}</summary><p>${a}</p></details>`,
-  knopf: (l) => `<div class="laden-block"><a class="knopf" href="${SERVER}/TitanGamesLauncher.exe" data-laden>${T(l, "Launcher herunterladen", "Download launcher")}</a><p class="klein">${T(l, "Für Windows 10 und 11, Version", "For Windows 10 and 11, version")} <span data-launcher>${stand.launcher.version}</span>, <span data-groesse>${mb(stand.launcher.groesse)}</span> MB</p></div>`,
+  knopf: (l) => `<div class="laden-block"><a class="knopf" href="/TitanGamesSetup.exe" download>${T(l, "Launcher herunterladen", "Download launcher")}</a><p class="klein">${T(l, `Für Windows 10 und 11. Das Setup (${setup.kb} KB) holt den neuesten Launcher, Version`, `For Windows 10 and 11. The setup (${setup.kb} KB) fetches the latest launcher, version`)} <span data-launcher>${stand.launcher.version}</span>.</p></div>`,
   held: (l, satz) => `<section class="held"><video class="held-film" autoplay muted loop playsinline poster="/bilder/ritter.webp" aria-hidden="true" tabindex="-1"><source src="/film/ritter.mp4" type="video/mp4"></video>
 <div class="held-text"><h1>Last Crusade</h1><p class="alpha">Alpha <span data-spiel>${stand.spiel}</span>${T(l, ", jetzt spielbar", ", out now")}</p><p>${satz}</p>${h.knopf(l)}</div>
 ${naechstes ? `<aside class="banner" data-event aria-labelledby="bannername"><div class="tuch"><p class="banner-was" data-vorher>${T(l, "Nächstes Event", "Next event")}</p><h2 id="bannername">${naechstes[l].name}</h2><p data-vorher>${T(l, "beginnt in", "begins in")}</p><p class="laeuft" data-laeuft hidden>${naechstes[l].laeuft}<br>${T(l, "Das Event läuft.", "The event is live.")}</p><p data-laeuft hidden>${T(l, "Der Boss bleibt noch", "The boss stays for")}</p>${uhr(l, "uhr")}<p class="banner-wann">${naechstes[l].wann}</p><a href="#events">${T(l, "Alles zum Event", "Event details")}</a></div></aside>` : ""}</section>`,
@@ -59,7 +63,7 @@ const seite = (s, l) => {
 ${naechstes ? `<a class="leiste" data-event href="${start}#events"><strong>${naechstes[l].kurz}</strong> <span data-vorher>${T(l, "in", "in")} <span data-kurz></span></span><span data-laeuft hidden>${T(l, "läuft, noch", "is live for another")} <span data-kurz></span></span></a>` : ""}
 <header class="kopf"><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Hauptmenü", "Main menu")}">${alle.filter((x) => x.menue).map((x) => `<a href="${x.pfad[l]}"${x.id === s.id ? ` aria-current="page"` : ""}>${x.menue[l]}</a>`).join("")}</nav><a class="sprache" href="${s.pfad[a]}" lang="${a}" hreflang="${a}">${a === "de" ? "Deutsch" : "English"}</a><a class="knopf kopf-knopf" href="${pf("download", l)}">Download</a></header>
 <main id="inhalt">${s.gross ? "" : `<div class="titel${s.bild ? " mit-bild" : ""}">${s.bild ? `<img src="/bilder/${s.bild}.webp" width="1920" height="800" alt="">` : ""}<div><h1>${s.titel[l]}</h1>${s.vorspann ? `<p>${s.vorspann[l]}</p>` : ""}</div></div>`}${s.inhalt(l)}</main>
-<footer><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Fußzeile", "Footer")}"><a href="${pf("download", l)}">Download</a><a href="${pf("support", l)}">Support</a><a href="https://www.instagram.com/titan_games.de/" rel="noopener">Instagram</a><a href="https://buymeacoffee.com/titangames" rel="noopener">${T(l, "Uns unterstützen", "Support us")}</a><a href="${pf("impressum", l)}">${T(l, "Impressum", "Legal notice")}</a><a href="${pf("datenschutz", l)}">${T(l, "Datenschutz", "Privacy")}</a></nav><p class="klein">© 2026 Titan Games</p></footer>
+<footer><a class="name" href="${start}">${marke}<span>Titan Games</span></a><nav aria-label="${T(l, "Fußzeile", "Footer")}"><a href="${pf("download", l)}">Download</a><a href="${pf("support", l)}">Support</a><a href="https://www.instagram.com/titan_games.de/" rel="noopener">Instagram</a><a href="https://buymeacoffee.com/titangames" rel="noopener">${T(l, "Uns unterstützen", "Support us")}</a><a href="${pf("zertifikate", l)}">${T(l, "Zertifikate", "Certificates")}</a><a href="${pf("impressum", l)}">${T(l, "Impressum", "Legal notice")}</a><a href="${pf("datenschutz", l)}">${T(l, "Datenschutz", "Privacy")}</a></nav><p class="klein">© 2026 Titan Games</p></footer>
 </body></html>`;
 };
 for (const s of alle) for (const l of ["de", "en"]) schreiben(s.pfad[l], seite(s, l));
